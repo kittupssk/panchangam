@@ -1,0 +1,46 @@
+name: New feature or change / కొత్త మార్పు
+description: Ask for something new on the page, or a change to how something looks or works.
+title: "[Feature] "
+labels: ["feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe what you want as you would to a person. Add the label **agent** when you want Claude to pick it up.
+  - type: textarea
+    id: what
+    attributes:
+      label: What should change? / ఏమి మారాలి?
+      placeholder: In the 10-day pop-up, also show Rahu kalam below Yamagandam.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where on the page? / పేజీలో ఎక్కడ?
+      multiple: true
+      options:
+        - Panchangam panel
+        - Hora band
+        - Day / night hora tables
+        - 10-day section
+        - Tarabalam
+        - Good-time rules
+        - Guidance (సూచనలు)
+        - Paste box
+        - Header / settings
+        - Whole page
+        - Not sure
+  - type: textarea
+    id: example
+    attributes:
+      label: Example of how it should look / ఉదాహరణ
+      description: Telugu wording, a sketch, a photo of the book, or a screenshot from another app all help.
+  - type: dropdown
+    id: devices
+    attributes:
+      label: Mainly for / ముఖ్యంగా
+      options:
+        - Phone and desktop
+        - Phone
+        - Desktop

@@ -77,5 +77,13 @@ Screenshots from `npm run test:ui` land in `test-output/` (git-ignored). Look at
 
 1. Edit `src/hora-chart.html` only. Keep changes small and in the style of the surrounding code.
 2. `npm run build`, then `npm test`. Fix anything that fails. Look at the screenshots for visual changes.
-3. Commit with a clear message. `index.html` and `src/hora-chart.html` are always committed together.
-4. When a rule above changes, update this file in the same commit.
+3. Work on a branch and commit with a clear message. `index.html` and `src/hora-chart.html` are always committed together.
+4. `main` is protected: push the branch and open a pull request (the `release` agent does this). The owner merges it once the `ci` checks pass. Never push to `main`.
+5. When a rule above changes, update this file in the same commit.
+
+## GitHub automation
+
+- `.github/workflows/ci.yml` runs `npm test` on every pull request and push to `main`; its `test` job must pass before merging. Screenshots are attached to each run as the `screenshots` artifact.
+- `.github/workflows/claude.yml` runs Claude on GitHub when an issue gets the `agent` label, or when someone with write access writes `@claude` in an issue, pull request comment or review. Claude works on its own branch, follows this file and `.claude/agents`, runs the tests and reports back; it never merges.
+- Issue templates (`.github/ISSUE_TEMPLATE/`): "Wrong value" (date, town, item, page value, expected value, source, photo) and "New feature". When working from a "Wrong value" issue, check the book data and photos before changing anything; the book wins over the WhatsApp channel.
+- When an issue is unclear, ask one clear question in a comment rather than guessing. Put `Fixes #<issue>` in the pull request description so merging closes the issue.

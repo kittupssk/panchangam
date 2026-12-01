@@ -1,0 +1,84 @@
+name: Wrong value / తప్పు విలువ
+description: A time or detail on the page does not match the book (or looks wrong).
+title: "[Wrong value] "
+labels: ["wrong-value"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. The more exact the details, the faster this gets fixed.
+        Add the label **agent** when you want Claude to pick it up.
+  - type: input
+    id: date
+    attributes:
+      label: Date / తేదీ
+      description: The date selected on the page (dd-mm-yyyy)
+      placeholder: 31-10-2026
+    validations:
+      required: true
+  - type: dropdown
+    id: town
+    attributes:
+      label: Town / ఊరు
+      options:
+        - Rajahmundry / రాజమండ్రి
+        - Hyderabad / హైదరాబాద్
+        - Other (write below)
+    validations:
+      required: true
+  - type: dropdown
+    id: item
+    attributes:
+      label: Which item? / ఏ వివరం?
+      options:
+        - Sunrise / Sunset (సూర్యోదయం / సూర్యాస్తమయం)
+        - Tithi (తిథి)
+        - Nakshatram (నక్షత్రం)
+        - Yogam (యోగం)
+        - Karanam (కరణం)
+        - Varjyam (వర్జ్యం)
+        - Durmuhurtham (దుర్ముహూర్తం)
+        - Amrutakalam (అమృతకాలం)
+        - Rahu kalam / Yamagandam
+        - Abhijit muhurtham / lagnam
+        - Hora times (హోర)
+        - Tarabalam (తారాబలం)
+        - Masam / Paksham / Samvatsaram
+        - Moudhyam (మౌఢ్యమి)
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: What the page shows / పేజీలో ఉన్నది
+      placeholder: వర్జ్యం రా. 9.32 ల 11.05
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: What it should be / ఉండవలసినది
+      placeholder: వర్జ్యం రా. 9.40 ల 11.13
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Source of the correct value / సరైన విలువ ఎక్కడ నుండి?
+      options:
+        - The panchangam book
+        - The WhatsApp channel
+        - Another panchangam / app
+        - My own understanding
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Photo or screenshot / ఫోటో
+      description: Drag a photo of the book page (or a screenshot) here. This settles disagreements quickly.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else / ఇంకా ఏమైనా

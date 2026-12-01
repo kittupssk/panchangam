@@ -25,3 +25,11 @@ Defined in `.claude/agents/`:
 | `release` | Build, test, commit and push to the live site |
 
 Open the folder in Claude Code (`claude`), then describe the change. Claude picks the right agent, or name one: "Use the qa-tester agent to check the 10-day section on mobile", or type `@` and choose it.
+
+## Working from GitHub issues
+
+1. Raise an issue with the **Wrong value** or **New feature** template.
+2. Add the label **agent** (or comment `@claude …`). Claude picks it up on GitHub, makes the change on a branch, runs the tests and reports back on the issue.
+3. Review the pull request (the `ci` check shows the test results; screenshots are under the run's artifacts) and merge it. The live site updates a few minutes later.
+
+Setup (once): install the Claude GitHub App on this repository, and add the repository secret `CLAUDE_CODE_OAUTH_TOKEN` (create it with `claude setup-token`).

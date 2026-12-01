@@ -1,6 +1,6 @@
 # Panchangam - Hora Chakram
 
-A Telugu panchangam and daily hora chart, calculated in the browser to match a Rajahmundry panchangam book. Live on GitHub Pages from `index.html`.
+A Telugu panchangam and daily hora chart, calculated in the browser to match Rajahmundry reference data. Live on GitHub Pages from `index.html`.
 
 ## Working on it
 
@@ -8,7 +8,7 @@ A Telugu panchangam and daily hora chart, calculated in the browser to match a R
 npm install
 npx playwright install chromium
 npm run build      # src/hora-chart.html -> index.html
-npm test           # build check, accuracy vs the book, UI and paste tests
+npm test           # build check, accuracy vs the reference data, UI and paste tests
 ```
 
 Edit `src/hora-chart.html`, never `index.html`. Project rules for people and for Claude are in [CLAUDE.md](CLAUDE.md).

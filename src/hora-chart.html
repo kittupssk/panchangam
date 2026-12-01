@@ -326,11 +326,11 @@ html.land-phone .band div, html.land-phone[lang="te"] .band div { font-size: 0.9
 .good-note p { margin: 0; line-height: 1.6; }
 .good-note ol { margin: 0 0 0 1.4em; padding: 0; display: grid; gap: 0.5em; line-height: 1.6; }
 .good-note li b { color: var(--ink); }
-/* Small headings (bottom note, book tables): accent, semi-bold, own line - like the bold labels in the reference sections */
+/* Small headings (bottom note, reference tables): accent, semi-bold, own line - like the bold labels in the reference sections */
 .sub-h { margin: 0; font: 600 0.95rem/1.5 var(--font-body); color: var(--accent); }
 html[lang="te"] .sub-h { font-family: var(--font-te), var(--font-body); }
 .note-sec { display: grid; gap: 0.35em; }
-/* Guidance (book pages): section headings, numbered list, wrapping tables that fit a 390 px phone */
+/* Guidance (reference pages): section headings, numbered list, wrapping tables that fit a 390 px phone */
 .ref-body h3 { margin: 6px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font: 600 1.05rem var(--font-body); color: var(--ink); }
 html[lang="te"] .ref-body h3 { font-family: var(--font-te), var(--font-body); }
 .ref-body ol { margin: 0 0 0 1.4em; padding: 0; display: grid; gap: 0.5em; }
@@ -727,7 +727,7 @@ const NAK = [
   ["Purvabhadra", "పూర్వాభాద్ర"], ["Uttarabhadra", "ఉత్తరాభాద్ర"], ["Revati", "రేవతి"],
 ];
 
-// ---------- Book texts ----------
+// ---------- Reference texts ----------
 // Hora results, indexed like LORDS: Surya, Sukra, Budha, Chandra, Sani, Guru, Kuja
 const HORA_FX = {
   te: [
@@ -862,7 +862,7 @@ const I18N = {
     noVarj: "వర్జ్యం లేదు", pending: "అమలు చేయడానికి ‘మళ్ళీ లెక్కించు’ నొక్కండి", nearest: " · మీకు దగ్గరలో",
     errFill: "తేదీ, సూర్యోదయం, సూర్యాస్తమయం, దేశాంతరం నింపండి.", errSet: "సూర్యాస్తమయం సూర్యోదయం తరువాత ఉండాలి. సూర్యాస్తమయ సమయం సరిచూడండి.",
     discTitle: "గమనిక",
-    discHow: "ఈ పేజీలోని సమయాలన్నీ సూర్య సిద్ధాంత గణితముతో లెక్కించబడినవి. రాజమండ్రి పంచాంగ గ్రంథములోని విలువలకు అనుగుణముగా సరిచేయబడినవి; ఇతర పట్టణములకు గ్రంథ పద్ధతిలో దేశాంతర నిమిషములను మార్చి చూపబడును. సూర్యోదయ, సూర్యాస్తమయములు సూర్య బింబ కేంద్రమును ఆధారముగా లెక్కించబడినవి. కొన్ని సమయములు గ్రంథముతో కొన్ని నిమిషములు తేడా ఉండవచ్చు.",
+    discHow: "ఈ పేజీలోని సమయాలన్నీ సూర్య సిద్ధాంత గణితముతో లెక్కించబడినవి. రాజమండ్రి సమయ విలువలకు అనుగుణముగా సరిచేయబడినవి; ఇతర పట్టణములకు దేశాంతర నిమిషములను మార్చి చూపబడును. సూర్యోదయ, సూర్యాస్తమయములు సూర్య బింబ కేంద్రమును ఆధారముగా లెక్కించబడినవి. కొన్ని సమయములు ఇతర పంచాంగములతో కొన్ని నిమిషములు తేడా ఉండవచ్చు.",
     discAdvice: "ఇది కేవలం సూచన కొరకు మాత్రమే. శుభకార్యములు, ముహూర్తముల కొరకు తప్పక మీ సిద్ధాంతులను లేదా పండితులను సంప్రదించండి.",
     goodNoteTitle: "శుభ సమయాలు (హోర పట్టీపై ఆకుపచ్చ గీతలు)",
     goodSetTitle: "శుభ సమయాల నియమాలు",
@@ -884,7 +884,7 @@ const I18N = {
     till: (t) => `<span class="when">${t}</span>`,
     purti: "పూర్తి",
     range: (a, b) => `సూర్యోదయం నుండి సూర్యోదయం · ${a} – ${b}`,
-    book: (a) => `పుస్తకంలో ${a} ని॥`, bookYou: (a, b) => `పుస్తకంలో ${a}, మీరు ${b}`,
+    stdOff: (a) => `నిర్ణీత ${a} ని॥`, stdOffYou: (a, b) => `నిర్ణీత ${a}, మీరు ${b}`,
     rel: (v) => v === 0 ? "రాజమండ్రి సమయమే" : `రాజమండ్రి కంటే ${Math.abs(v)} ని॥ ${v > 0 ? "ముందు" : "ఆలస్యం"}`,
     hm: (h, m) => `${h} గం ${m} ని`, ms: (m, s) => `${m} ని ${s} సె`,
     curTill: (l, t) => `${l} · ${t} వరకు`,
@@ -929,7 +929,7 @@ const I18N = {
     noVarj: "No Varjyam today", pending: "Press Recalculate to apply", nearest: " · nearest to you",
     errFill: "Fill in the date, sunrise, sunset and town offset.", errSet: "Sunset must be later than sunrise. Check the sunset time.",
     discTitle: "Note",
-    discHow: "All times on this page are calculated with Surya Siddhanta mathematics, fitted to the values of a Rajahmundry panchangam book. For other towns the book's desantara minutes are applied. Sunrise and sunset use the Sun's centre. Some times may differ from the book by a few minutes.",
+    discHow: "All times on this page are calculated with Surya Siddhanta mathematics, fitted to Rajahmundry reference times. For other towns the desantara minutes are applied. Sunrise and sunset use the Sun's centre. Some times may differ from other panchangams by a few minutes.",
     discAdvice: "This is for reference only. For auspicious events, functions and muhurtams, please consult your siddhanti or pandit.",
     goodNoteTitle: "Good times (green bars on the hora band)",
     goodSetTitle: "Good-time rules",
@@ -951,7 +951,7 @@ const I18N = {
     till: (t) => `till <span class="when">${t}</span>`,
     purti: "all day",
     range: (a, b) => `sunrise to sunrise · ${a} – ${b}`,
-    book: (a) => `Book offset ${a} min`, bookYou: (a, b) => `Book offset ${a}, you set ${b}`,
+    stdOff: (a) => `Standard offset ${a} min`, stdOffYou: (a, b) => `Standard offset ${a}, you set ${b}`,
     rel: (v) => v === 0 ? "Same as Rajahmundry" : `${Math.abs(v)} min ${v > 0 ? "earlier" : "later"} than Rajahmundry`,
     hm: (h, m) => `${h}h ${m}m`, ms: (m, s) => `${m}m ${s}s`,
     curTill: (l, t) => `${l} till ${t}`,
@@ -1012,8 +1012,8 @@ function applyLang() {
   markManual();
   pendingState();
 }
-// Book pages "ప్రయాణమునకు శుభ సమయములు" and "గృహోపయోగ విషయ శుభాశుభములు" (data/book-pages/p092, p106).
-// The book numbers the household list 1, 2, 3, 5, 6 (no 4); the page numbers it 1-5.
+// Reference pages "ప్రయాణమునకు శుభ సమయములు" and "గృహోపయోగ విషయ శుభాశుభములు" (data/book-pages/p092, p106).
+// The source numbers the household list 1, 2, 3, 5, 6 (no 4); the page numbers it 1-5.
 const GUIDE = {
   te: [
     { title: "ప్రయాణమునకు శుభ సమయములు",
@@ -1210,7 +1210,7 @@ const TOWNS = [
 const T_OFF = 2, T_LAT = 3, T_LON = 4;
 const townName = (t) => (LANG === "te" ? t[1] : t[0]);
 const signed = (n) => (n > 0 ? "+" + n : n < 0 ? "−" + Math.abs(n) : "0");
-let appliedOffset = -13; // book convention: local time = Rajahmundry time - offset
+let appliedOffset = -13; // standard convention: local time = Rajahmundry time - offset
 let nearestNote = false;
 
 function fillTowns() {
@@ -1222,7 +1222,7 @@ function fillTowns() {
 function townNote() {
   const t = TOWNS[+$("city").value];
   const v = appliedOffset;
-  $("cityNote").textContent = (v === t[T_OFF] ? L().book(signed(v)) : L().bookYou(signed(t[T_OFF]), signed(v))) + (nearestNote ? L().nearest : "");
+  $("cityNote").textContent = (v === t[T_OFF] ? L().stdOff(signed(v)) : L().stdOffYou(signed(t[T_OFF]), signed(v))) + (nearestNote ? L().nearest : "");
   $("offNote").textContent = L().rel(v);
 }
 function pendingState() {
@@ -1404,7 +1404,7 @@ function calLineHTML(c) {
   return p.map((x, i) => `<span class="ci">${x}${i < p.length - 1 ? " ·" : ""}</span>`).join(" ");
 }
 
-// Amrutakalam: starting ghati (of 60) from the nakshatra's start, 4 ghatis long (checked against the book)
+// Amrutakalam: starting ghati (of 60) from the nakshatra's start, 4 ghatis long (checked against the reference data)
 const AMRITA = [42, 48, 54, 52, 38, 35, 54, 44, 56, 54, 44, 42, 45, 44, 38, 38, 34, 38, 44, 48, 44, 34, 34, 42, 40, 48, 54];
 function amritaOf(seg) {
   const gh = (seg.end - seg.start) / 60, s = seg.start + AMRITA[seg.index] * gh;
@@ -1423,7 +1423,7 @@ function dayAmrit(base, naks, srMin) {
 // Yamagandam: daytime in 8 parts; part by weekday (Sun 5, Mon 4, Tue 3, Wed 2, Thu 1, Fri 7, Sat 6)
 const YAMA_PART = [5, 4, 3, 2, 1, 7, 6];
 function dayYama(base, wd, srMin, ssMin, off) {
-  // Always sunrise-to-sunset (same principle as the book's durmuhurtham); pasted 6-to-6 values are not used
+  // Always sunrise-to-sunset (same principle as the reference durmuhurtham); pasted 6-to-6 values are not used
   const part = (ssMin - srMin) / 8, s = srMin + off + (YAMA_PART[wd] - 1) * part;
   return [{ start: base + s * 60000, end: base + (s + part) * 60000 }];
 }
@@ -1456,15 +1456,15 @@ function karanaName(k) {
 // Rahu kalam: daytime in 8 parts; part by weekday (Sun 8, Mon 2, Tue 7, Wed 5, Thu 6, Fri 4, Sat 3)
 const RAHU_PART = [8, 2, 7, 5, 6, 4, 3];
 function dayRahu(base, wd, srMin, ssMin, off) {
-  // Always sunrise-to-sunset (same principle as the book's durmuhurtham); pasted 6-to-6 values are not used
+  // Always sunrise-to-sunset (same principle as the reference durmuhurtham); pasted 6-to-6 values are not used
   const part = (ssMin - srMin) / 8, s = srMin + off + (RAHU_PART[wd] - 1) * part;
   return [{ start: base + s * 60000, end: base + (s + part) * 60000 }];
 }
 // Abhijit muhurtham: 8th of the 15 day muhurtas (around midday).
-// Abhijit lagnam (book rule): the 4th lagna from the lagna at sunrise, with its full rising period that day
+// Abhijit lagnam (reference rule): the 4th lagna from the lagna at sunrise, with its full rising period that day
 // (it falls around midday). The sunrise lagna is taken at the engine's Rajahmundry sunrise, where it equals the
-// Sun's rashi; if the Sun changes rashi later in the day the sunrise lagna still decides, as the book says.
-// Times are worked out at Rajahmundry and the town offset moves them, as the book does for its muhurtham lagnas.
+// Sun's rashi; if the Sun changes rashi later in the day the sunrise lagna still decides, as the reference rule says.
+// Times are worked out at Rajahmundry and the town offset moves them, as the reference data does for muhurtham lagnas.
 const lagnaPos = (ms) => PJ.lagna(ms, REF.lat, REF.lon) / 30;
 function dayAbhijit(base, srMin, ssMin, off) {
   const part = (ssMin - srMin) / 15, s = srMin + 7 * part, a = base + s * 60000, b = base + (s + part) * 60000;
@@ -1483,7 +1483,7 @@ const abhLagnaHTML = (x, base) => {
   return l.start === null ? `<span>${name}</span>` : `<span>${name} <span class="when">${rangeHTML((l.start - base) / 60000, (l.end - base) / 60000)}</span></span>`;
 };
 
-// Yogam / Karanam for the day: pasted names and times if given, else calculated (book listing convention)
+// Yogam / Karanam for the day: pasted names and times if given, else calculated (reference listing convention)
 function dayYogaKarana(base, riseRef, nextRef, toLocal) {
   const b = bookFor(base);
   const listed = (segs, nameOf) => bookList(segs, nextRef).map((x) => `<span>${nameOf(x.s.index)} ${bookSpan(x, toLocal)}</span>`);
@@ -1522,7 +1522,7 @@ function moodhamHTML(dayStart, dayEnd) {
   });
 }
 
-// ---------- Pasted panchangam (WhatsApp channel / book) ----------
+// ---------- Pasted panchangam (WhatsApp channel / reference data) ----------
 // Saved per date as Rajahmundry times in minutes from that date's midnight (IST)
 let BOOKDATA = {};
 try { BOOKDATA = JSON.parse(localStorage.getItem("hora-book") || "{}") || {}; } catch (e) { BOOKDATA = {}; }
@@ -1782,7 +1782,7 @@ function clearPaste() {
   fillSun(); render();
 }
 
-// Book convention: list what ends before the next sunrise; if nothing ends, the running one is "purti" (all day)
+// Reference convention: list what ends before the next sunrise; if nothing ends, the running one is "purti" (all day)
 function bookList(segs, dayEndMs) {
   const ending = segs.filter((s) => s.end < dayEndMs);
   return ending.length ? ending.map((s) => ({ s, purti: false })) : [{ s: segs[0], purti: true }];

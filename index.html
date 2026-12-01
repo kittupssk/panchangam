@@ -1302,7 +1302,7 @@ function fillSun() {
 function markManual() {
   $("sunrise").classList.toggle("edited", manual.sunrise);
   $("sunset").classList.toggle("edited", manual.sunset);
-  const d = selectedDate(), b = d && BOOKDATA[isoDate(d)];
+  const d = selectedDate(), b = d && pasteOn() && BOOKDATA[isoDate(d)];
   $("srNote").textContent = manual.sunrise ? L().entered : b && b.sr !== null ? L().pasted : L().calc;
   $("ssNote").textContent = manual.sunset ? L().entered : b && b.ss !== null ? L().pasted : L().calc;
   $("recalc").hidden = !(manual.sunrise || manual.sunset);
@@ -1530,7 +1530,9 @@ let BOOKDATA = {};
 try { BOOKDATA = JSON.parse(localStorage.getItem("hora-book") || "{}") || {}; } catch (e) { BOOKDATA = {}; }
 const saveBook = () => { try { localStorage.setItem("hora-book", JSON.stringify(BOOKDATA)); } catch (e) {} };
 const isoOfBase = (base) => isoDate(istParts(base));
-const bookFor = (base) => BOOKDATA[isoOfBase(base)] || null;
+// While the paste box is hidden, saved pasted values are ignored so everyone sees the calculated times
+const pasteOn = () => !$("pasteRef").hidden;
+const bookFor = (base) => (pasteOn() && BOOKDATA[isoOfBase(base)]) || null;
 
 const PASTE_MONTHS = [
   ["జనవరి", "january", "jan"], ["ఫిబ్రవరి", "ఫిబ్రవరీ", "february", "feb"], ["మార్చి", "మార్చ్", "march", "mar"],

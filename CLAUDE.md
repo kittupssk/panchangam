@@ -48,7 +48,7 @@ Screenshots from `npm run test:ui` land in `test-output/` (git-ignored). Look at
 
 - Day hora = (sunset − sunrise)/12; night hora = (next sunrise − sunset)/12. First hora lord = weekday lord, then Chaldean order: Surya, Sukra, Budha, Chandra, Sani, Guru, Kuja.
 - Lord labels: Telugu first syllable; English two letters (Sk for Sukra). Guru/Sukra green, Sani/Kuja red.
-- Good times (green bars) use the user's rules from "శుభ సమయాల నియమాలు" (saved per device, take effect only on **Apply**). Defaults: Guru/Sukra/Budha/Chandra hora; no durmuhurtham or varjyam; tithi 2,3,5,7,10,11,13 of both pakshas + Shukla Chaturdashi, Purnima, Bahula Padyami; tara 2,4,6,8,9 when a janma nakshatra is set; windows ≥ 5 min.
+- Good times (green bars) use the user's rules from "శుభ సమయాల నియమాలు" (saved per device, take effect only on **Apply**). Defaults: Guru/Sukra/Budha/Chandra hora; no durmuhurtham or varjyam (optional extra checkboxes leave out Yamagandam and Rahu kalam too, off by default, same offset as the panchangam rows); tithi 2,3,5,7,10,11,13 of both pakshas + Shukla Chaturdashi, Purnima, Bahula Padyami; tara 2,4,6,8,9 when a janma nakshatra is set; windows ≥ 5 min.
 
 ## Telugu text conventions (follow the book everywhere)
 

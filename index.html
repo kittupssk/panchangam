@@ -568,7 +568,7 @@ button.mini { padding: 3px 10px; font-size: 0.8rem; }
   <details class="ref" id="guideRef"><summary data-i18n="guideRef">సూచనలు</summary><div class="ref-body" id="guideRefBody"></div></details>
 
   <div class="note">
-    <div class="note-sec"><h3 class="sub-h" data-i18n="noteTitle">దేశాంతర కాలము</h3><p data-i18n="note"></p></div>
+    <div class="note-sec"><h3 class="sub-h" data-i18n="noteTitle">దేశాంతర కాలము</h3><p data-i18n="note"></p><p data-i18n="noteWhen"></p></div>
     <div class="note-sec good-note"><h3 class="sub-h" data-i18n="goodNoteTitle"></h3><div id="goodNoteBody"></div></div>
     <div class="note-sec disclaimer"><h3 class="sub-h" data-i18n="discTitle"></h3><p data-i18n="discHow"></p><p data-i18n="discAdvice"></p></div>
   </div>
@@ -888,7 +888,8 @@ const I18N = {
     gnAllT: "అన్ని తిథులు", gnNone: "ఏదీ ఎంచుకోలేదు – శుభ సమయాలు చూపబడవు", gnMin: (m) => `కనీసం ${m} నిమిషాలు ఉండే సమయాలు మాత్రమే చూపబడతాయి.`,
     cleanNo: (l) => `${l.join(", ")} ${l.length > 1 ? "లేవు" : "లేదు"}`,
     noteTitle: "దేశాంతర కాలము",
-    note: "సూర్యోదయ, సూర్యాస్తమయ సమయాలను ఆయా పట్టణాల దేశాంతర నిమిషాల ప్రకారం సరిచేసుకోవాలి. ఉదాహరణకు, ఏప్రిల్ 11న రాజమండ్రిలో వృషభ లగ్నంలో శుభ ముహూర్త కాలం ఉ.\u00a08.40. విశాఖపట్టణానికి +6 ని॥ కాబట్టి అది ఉ.\u00a08.34 అవుతుంది. హైదరాబాద్‌కు −13 ని॥ కాబట్టి ఉ.\u00a08.53 అవుతుంది. (‘+’ అంటే ముందు, ‘−’ అంటే ఆలస్యం అని అర్థం.)",
+    note: "సూర్యోదయ, సూర్యాస్తమయములందు ఆయా పట్టణములకు గల దేశాంతర నిమిషములను సంస్కరించుకొనవలెను. ఉదాహరణకు రాజమండ్రికి ఏప్రిల్ 11వ తేదీ వృషభ లగ్నము ఉ.\u00a08.40 శుభ ముహూర్త కాలము. అయితే విశాఖపట్టణమునకు +6 ని॥ అనగా ఉ.\u00a08.34 అగును. హైదరాబాద్‌నకు −13 ని॥ అనగా ఉ.\u00a08.53 అగును. (‘+’ అనగా ముందు, ‘−’ అనగా ఆలస్యము అని గ్రహించవలెను.)",
+    noteWhen: "దేశాంతరము సూర్యోదయ, సూర్యాస్తమయ, హోర, దుర్ముహూర్త, రాహుకాల, యమగండ, అభిజిత్ ముహూర్త, లగ్న సమయములకు కలుపబడును; ఇవి ఆ ఊరి సూర్యోదయమును బట్టి మారును. తిథి, నక్షత్ర, వర్జ్య, అమృతకాల, యోగ, కరణ సమయములకు కలుపబడదు; ఇవి ఆకాశములో సూర్య చంద్రుల స్థితిని బట్టి ఏర్పడును గనుక అన్ని ఊర్లలో ఒకే క్షణమున మారును. కావలసినచో పైన గల గడిని ఎంచి వీటికి కూడా కలుపుకొనవచ్చును.",
     vara: (v, l, wd) => `వారం: <b>${v}</b> (${VASARA[wd]}) · మొదటి హోర ${l}`,
     till: (t) => `<span class="when">${t}</span>`,
     purti: "పూర్తి",
@@ -956,6 +957,7 @@ const I18N = {
     cleanNo: (l) => `No ${l.length > 1 ? `${l.slice(0, -1).join(", ")} or ${l[l.length - 1]}` : l[0]}`,
     noteTitle: "Town offset (desantara)",
     note: "Apply each town’s desantara minutes to sunrise and sunset. For example, on 11 April the auspicious muhurtham in Vrishabha lagna at Rajahmundry is 08:40\u00a0AM. For Visakhapatnam it is +6 min, that is 08:34\u00a0AM. For Hyderabad it is −13 min, that is 08:53\u00a0AM. (Read ‘+’ as earlier and ‘−’ as later.)",
+    noteWhen: "The offset is applied to sunrise, sunset, horas, durmuhurtham, Rahu kalam, Yamagandam, Abhijit muhurtham and lagnam, because these depend on the sunrise of the place. It is not applied to tithi, nakshatra, varjyam, amrutakalam, yogam and karanam, because they depend on the Sun and Moon positions in the sky and change at the same instant in every town. If you wish, tick the box above to apply it to these as well.",
     vara: (v, l) => `Vara: <b>${v}</b> · first hora ${l}`,
     till: (t) => `till <span class="when">${t}</span>`,
     purti: "all day",

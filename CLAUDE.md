@@ -69,7 +69,7 @@ Screenshots from `npm run test:ui` land in `test-output/` (git-ignored). Look at
 - 10-day day card (tooltip): line 1 date · day · sunrise/sunset; line 2 samvatsaram · ayanam · rutuvu · masam · paksham (each item kept on one line); then tithi, nakshatra and the other rows.
 - Tarabalam: a day can have 2–3 taras; the one running now is highlighted with a ఇప్పుడు / Now chip (panel and today's 10-day card). "Now" is inside the day from the town's sunrise to the next town sunrise.
 - సూచనలు / Guidance fold-out (after the tara section): the book's travel page (p. 92) and household page (p. 106), photos in `data/book-pages/p092_prayanam.jpg` and `p106_grihopayogam.jpg`. Telugu keeps the book's wording; the book's list 1, 2, 3, 5, 6 is shown as 1–5. Tables must fit 390 px.
-- Paste box: holds an editable sample in the page's language (the WhatsApp channel's Telugu layout, or its English translation with AM/PM times). Pasting over the untouched sample replaces it; applying the untouched sample saves nothing; the reader accepts either language.
+- Paste box: **hidden on the page** (`hidden` attribute on `#pasteRef`, both languages; code and tests kept, tests unhide it). When shown, it holds an editable sample in the page's language (the WhatsApp channel's Telugu layout, or its English translation with AM/PM times). Pasting over the untouched sample replaces it; applying the untouched sample saves nothing; the reader accepts either language.
 - No horizontal scrolling of the page itself at 390 px width.
 - The page is also published as a Claude artifact, where the frame grows to full height and blocks geolocation, so never rely on scrolling inside the page or on media queries for orientation.
 

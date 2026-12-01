@@ -1,5 +1,5 @@
 // Pasting a WhatsApp channel message (tests/sample-whatsapp.txt, 31-10-2026) overrides that day's values.
-// Rahu kalam and Yamagandam stay sunrise-based (the book's method), so the channel's 6-to-6 times must NOT be used.
+// Rahu kalam and Yamagandam stay sunrise-based (the reference method), so the channel's 6-to-6 times must NOT be used.
 const { chromium } = require("playwright");
 const path = require("path"), fs = require("fs");
 const msg = fs.readFileSync(path.join(__dirname, "sample-whatsapp.txt"), "utf8");

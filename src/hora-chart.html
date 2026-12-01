@@ -866,14 +866,14 @@ const I18N = {
     gsHora: "హోరలు", gsTithi: "తిథులు", gsTara: "తారలు", gsAvoid: "వదిలివేయవలసినవి",
     gsShukla: "శుక్ల పక్షం", gsBahula: "బహుళ పక్షం",
     gsTaraNote: "జన్మ నక్షత్రం ఎంచుకుంటేనే తారల నియమం వర్తిస్తుంది.",
-    gsNoDur: "దుర్ముహూర్తం ఉన్న సమయం వదిలేయి", gsNoVarj: "వర్జ్యం ఉన్న సమయం వదిలేయి",
+    gsNoDur: "దుర్ముహూర్తం ఉన్న సమయం వదిలేయి", gsNoVarj: "వర్జ్యం ఉన్న సమయం వదిలేయి", gsNoYama: "యమగండం ఉన్న సమయం వదిలేయి", gsNoRahu: "రాహుకాలం ఉన్న సమయం వదిలేయి",
     gsAll: "అన్నీ", gsNone: "ఏదీ వద్దు", gsReset: "సాధారణ నియమాలు",
     gsApply: "వర్తింపజేయి", gsPending: "మార్పులు అమలు కావడానికి ‘వర్తింపజేయి’ నొక్కండి", gsApplied: "నియమాలు వర్తింపజేయబడ్డాయి",
     gnIntro: (own) => `క్రింది నియమాలన్నీ ఒకేసారి వర్తించే సమయాలను శుభ సమయాలుగా చూపుతాము. ${own ? "ఇవి మీరు ఎంచుకున్న నియమాలు" : "ఇవి సాధారణ నియమాలు"}; వీటిని ‘శుభ సమయాల నియమాలు’ విభాగంలో మార్చుకోవచ్చు:`,
     gnHora: (l) => `<b>హోర:</b> ${l} హోరలు.`, gnTithi: (l) => `<b>తిథి:</b> ${l}.`, gnTara: (l) => `<b>తారాబలం:</b> జన్మ నక్షత్రం నుండి ${l}. జన్మ నక్షత్రం ఎంచుకుంటేనే ఈ నియమం వర్తిస్తుంది.`,
-    gnBoth: "దుర్ముహూర్తం, వర్జ్యం లేని సమయం.", gnDur: "దుర్ముహూర్తం లేని సమయం.", gnVarj: "వర్జ్యం లేని సమయం.",
+    gnNo: (l) => `${l.join(", ")} లేని సమయం.`,
     gnAllT: "అన్ని తిథులు", gnNone: "ఏదీ ఎంచుకోలేదు – శుభ సమయాలు చూపబడవు", gnMin: (m) => `కనీసం ${m} నిమిషాలు ఉండే సమయాలు మాత్రమే చూపబడతాయి.`,
-    cleanDur: "దుర్ముహూర్తం లేదు", cleanVarj: "వర్జ్యం లేదు",
+    cleanNo: (l) => `${l.join(", ")} ${l.length > 1 ? "లేవు" : "లేదు"}`,
     noteTitle: "దేశాంతర కాలము",
     note: "సూర్యోదయ, సూర్యాస్తమయములందు ఆయా పట్టణములకు గల దేశాంతర నిమిషములను సంస్కరించుకొనవలెను. ఉదాహరణకు రాజమండ్రికి ఏప్రిల్ 11వ తేదీ వృషభ లగ్నము ఉ.\u00a08.40 శుభ ముహూర్త కాలము. అయితే విశాఖపట్టణమునకు +6 ని॥ అనగా ఉ.\u00a08.34 అగును. హైదరాబాద్‌నకు −13 ని॥ అనగా ఉ.\u00a08.53 అగును. (‘+’ అనగా ముందు, ‘−’ అనగా ఆలస్యము అని గ్రహించవలెను.)",
     vara: (v, l, wd) => `వారం: <b>${v}</b> (${VASARA[wd]}) · మొదటి హోర ${l}`,
@@ -889,7 +889,7 @@ const I18N = {
     next: (l, t) => `తరువాత: <b>${l}</b> ${t} నుండి`,
     todayFrom: (t) => `నేటి హోరలు ${t} నుండి`,
     liveIn: (list) => `ఇప్పుడు ${list.join(", ")}`,
-    horaNo: (day, n) => `${day ? "పగటి" : "రాత్రి"} హోర ${n}`, horaL: "హోర", taraL: "తార", clean: "దుర్ముహూర్తం, వర్జ్యం లేవు",
+    horaNo: (day, n) => `${day ? "పగటి" : "రాత్రి"} హోర ${n}`, horaL: "హోర", taraL: "తార",
     pasteTitle: "ఆ రోజు పంచాంగం అతికించండి", pasteHint: "వాట్సాప్ ఛానెల్‌లోని ఆ రోజు పంచాంగం సందేశాన్ని పూర్తిగా ఇక్కడ అతికించి ‘వర్తింపజేయి’ నొక్కండి. ఆ తేదీకి లెక్కించిన విలువల బదులు ఇవే వాడబడతాయి.",
     pasteFmt: "పెట్టెలోని నమూనా లాంటి పంచాంగ సందేశాన్ని (వాట్సాప్ ఛానెల్ లేదా మరే చోటు నుండైనా) కాపీ చేసి ఇక్కడ అతికించండి. లేదా నమూనాలోనే తేదీ, వివరాలు మార్చి ‘వర్తింపజేయి’ నొక్కండి:", pasteSample: PASTE_SAMPLE,
     pasteIsSample: "ఇది నమూనా మాత్రమే. మీ సందేశాన్ని అతికించండి, లేదా నమూనాలో తేదీ, వివరాలు మార్చి ‘వర్తింపజేయి’ నొక్కండి.",
@@ -930,14 +930,14 @@ const I18N = {
     gsHora: "Horas", gsTithi: "Tithis", gsTara: "Taras", gsAvoid: "Leave out",
     gsShukla: "Shukla paksha", gsBahula: "Bahula paksha",
     gsTaraNote: "The tara rule applies only when a birth nakshatra is chosen.",
-    gsNoDur: "Leave out Durmuhurtham", gsNoVarj: "Leave out Varjyam",
+    gsNoDur: "Leave out Durmuhurtham", gsNoVarj: "Leave out Varjyam", gsNoYama: "Leave out Yamagandam", gsNoRahu: "Leave out Rahu kalam",
     gsAll: "All", gsNone: "None", gsReset: "Default rules",
     gsApply: "Apply", gsPending: "Press Apply for the changes to take effect", gsApplied: "Rules applied",
     gnIntro: (own) => `A time is shown as good only when all of these rules hold at once. ${own ? "These are the rules you chose" : "These are the default rules"}; you can change them under ‘Good-time rules’:`,
     gnHora: (l) => `<b>Hora:</b> ${l} hora.`, gnTithi: (l) => `<b>Tithi:</b> ${l}.`, gnTara: (l) => `<b>Tarabalam:</b> ${l} counted from the birth nakshatra. This applies only when a birth nakshatra is chosen.`,
-    gnBoth: "No Durmuhurtham or Varjyam.", gnDur: "No Durmuhurtham.", gnVarj: "No Varjyam.",
+    gnNo: (l) => `No ${l.length > 1 ? `${l.slice(0, -1).join(", ")} or ${l[l.length - 1]}` : l[0]}.`,
     gnAllT: "any tithi", gnNone: "none chosen, so no good times are shown", gnMin: (m) => `Only windows of at least ${m} minutes are shown.`,
-    cleanDur: "No Durmuhurtham", cleanVarj: "No Varjyam",
+    cleanNo: (l) => `No ${l.length > 1 ? `${l.slice(0, -1).join(", ")} or ${l[l.length - 1]}` : l[0]}`,
     noteTitle: "Town offset (desantara)",
     note: "Apply each town’s desantara minutes to sunrise and sunset. For example, on 11 April the auspicious muhurtham in Vrishabha lagna at Rajahmundry is 08:40\u00a0AM. For Visakhapatnam it is +6 min, that is 08:34\u00a0AM. For Hyderabad it is −13 min, that is 08:53\u00a0AM. (Read ‘+’ as earlier and ‘−’ as later.)",
     vara: (v, l) => `Vara: <b>${v}</b> · first hora ${l}`,
@@ -953,7 +953,7 @@ const I18N = {
     next: (l, t) => `Next: <b>${l}</b> from ${t}`,
     todayFrom: (t) => `Today's horas start at ${t}`,
     liveIn: (list) => `Now in ${list.join(" and ")}`,
-    horaNo: (day, n) => `${day ? "day" : "night"} hora ${n}`, horaL: "Hora", taraL: "Tara", clean: "No Durmuhurtham or Varjyam",
+    horaNo: (day, n) => `${day ? "day" : "night"} hora ${n}`, horaL: "Hora", taraL: "Tara",
     pasteTitle: "Paste the day's panchangam", pasteHint: "Paste the whole day's message from the WhatsApp channel and press Apply. For that date, the page uses these values instead of its own calculation.",
     pasteFmt: "Copy a panchangam message laid out like the sample in the box (from the WhatsApp channel or any other source) and paste it here. Or change the date and details in the sample itself and press Apply:", pasteSample: PASTE_SAMPLE_EN,
     pasteIsSample: "This is only the sample. Paste your message, or change the date and details in the sample, then press Apply.",
@@ -1938,15 +1938,15 @@ function render() {
 
 // ---------- Good times: good hora lord, no Durmuhurtham/Varjyam, good tara ----------
 const GOOD_MIN = 5; // shortest good-time window shown, minutes
-const GOOD_DEFAULT = { hora: [1, 2, 3, 5], tithi: [1, 2, 4, 6, 9, 10, 12, 13, 14, 15, 16, 17, 19, 21, 24, 25, 27], tara: [1, 3, 5, 7, 8], noDur: true, noVarj: true };
+const GOOD_DEFAULT = { hora: [1, 2, 3, 5], tithi: [1, 2, 4, 6, 9, 10, 12, 13, 14, 15, 16, 17, 19, 21, 24, 25, 27], tara: [1, 3, 5, 7, 8], noDur: true, noVarj: true, noYama: false, noRahu: false };
 let GOOD = JSON.parse(JSON.stringify(GOOD_DEFAULT));
 try {
   const g = JSON.parse(localStorage.getItem("hora-good") || "null");
-  if (g && Array.isArray(g.hora) && Array.isArray(g.tithi) && Array.isArray(g.tara)) GOOD = { hora: g.hora, tithi: g.tithi, tara: g.tara, noDur: g.noDur !== false, noVarj: g.noVarj !== false };
+  if (g && Array.isArray(g.hora) && Array.isArray(g.tithi) && Array.isArray(g.tara)) GOOD = { hora: g.hora, tithi: g.tithi, tara: g.tara, noDur: g.noDur !== false, noVarj: g.noVarj !== false, noYama: g.noYama === true, noRahu: g.noRahu === true };
 } catch (e) {}
 const cloneGood = (g) => JSON.parse(JSON.stringify(g));
 let DRAFT = cloneGood(GOOD);
-const sameGood = (a, b) => ["hora", "tithi", "tara"].every((k) => a[k].slice().sort().join() === b[k].slice().sort().join()) && a.noDur === b.noDur && a.noVarj === b.noVarj;
+const sameGood = (a, b) => ["hora", "tithi", "tara"].every((k) => a[k].slice().sort().join() === b[k].slice().sort().join()) && a.noDur === b.noDur && a.noVarj === b.noVarj && a.noYama === b.noYama && a.noRahu === b.noRahu;
 function saveGood() { try { localStorage.setItem("hora-good", JSON.stringify(GOOD)); } catch (e) {} }
 const tShort = (i) => i === 14 ? (isTe() ? "పౌర్ణమి" : "Purnima") : i === 29 ? (isTe() ? "అమావాస్య" : "Amavasya") : TITHI[i % 15][isTe() ? 1 : 0];
 function goodSetHTML() {
@@ -1961,13 +1961,19 @@ function goodSetHTML() {
     <div class="gset"><div class="ghead"><b>${L().gsTara}</b>${tools("tara")}</div><div class="gopts">${TARA_NAME[LANG].map((n, i) => box("tara", i, `${i + 1}. ${n}`, DRAFT.tara.includes(i))).join("")}</div><div class="gsub">${L().gsTaraNote}</div></div>
     <div class="gset"><div class="ghead"><b>${L().gsAvoid}</b></div><div class="gopts">
       <label class="gchk"><input type="checkbox" data-g="noDur"${DRAFT.noDur ? " checked" : ""}><span>${L().gsNoDur}</span></label>
-      <label class="gchk"><input type="checkbox" data-g="noVarj"${DRAFT.noVarj ? " checked" : ""}><span>${L().gsNoVarj}</span></label></div></div>
+      <label class="gchk"><input type="checkbox" data-g="noVarj"${DRAFT.noVarj ? " checked" : ""}><span>${L().gsNoVarj}</span></label>
+      <label class="gchk"><input type="checkbox" data-g="noYama"${DRAFT.noYama ? " checked" : ""}><span>${L().gsNoYama}</span></label>
+      <label class="gchk"><input type="checkbox" data-g="noRahu"${DRAFT.noRahu ? " checked" : ""}><span>${L().gsNoRahu}</span></label></div></div>
     <div class="btns gapply"><button type="button" id="goodApply">${L().gsApply}</button><button type="button" class="ghost" id="goodReset">${L().gsReset}</button><span class="gmsg" id="goodMsg" aria-live="polite"></span></div>`;
+}
+// Names of the periods the current rules leave out (Durmuhurtham, Varjyam, Yamagandam, Rahu kalam)
+function avoidNames() {
+  return [[GOOD.noDur, L().dur], [GOOD.noVarj, L().varj], [GOOD.noYama, L().yama], [GOOD.noRahu, L().rahu]].filter((x) => x[0]).map((x) => x[1]);
 }
 function goodNoteHTML() {
   const list = (a) => a.length ? a.join(isTe() ? ", " : ", ") : L().gnNone;
   const items = [L().gnHora(list(GOOD.hora.slice().sort((a, b) => a - b).map((i) => lordName(LORDS[i]))))];
-  if (GOOD.noDur && GOOD.noVarj) items.push(L().gnBoth); else if (GOOD.noDur) items.push(L().gnDur); else if (GOOD.noVarj) items.push(L().gnVarj);
+  const avoid = avoidNames(); if (avoid.length) items.push(L().gnNo(avoid));
   items.push(L().gnTithi(GOOD.tithi.length === 30 ? L().gnAllT : list(GOOD.tithi.slice().sort((a, b) => a - b).map(tithiName))));
   if (GOOD.tara.length < 9) items.push(L().gnTara(list(GOOD.tara.slice().sort((a, b) => a - b).map((i) => `${TARA_NAME[LANG][i]} (${i + 1})`))));
   items.push(L().gnMin(GOOD_MIN));
@@ -1996,7 +2002,7 @@ function applyGood() {
 $("goodSet").addEventListener("change", (e) => {
   const el = e.target, g = el.dataset.g;
   if (!g) return;
-  if (g === "noDur" || g === "noVarj") DRAFT[g] = el.checked;
+  if (g === "noDur" || g === "noVarj" || g === "noYama" || g === "noRahu") DRAFT[g] = el.checked;
   else { const v = +el.value; DRAFT[g] = DRAFT[g].filter((x) => x !== v); if (el.checked) DRAFT[g].push(v); }
   goodChanged();
 });
@@ -2017,7 +2023,9 @@ function goodWindows(r) {
   const toLocal = (ms) => (ms - r.base) / 60000 + shift;
   const naks = dayNaks(r.base, riseRef, nextRiseRef);
   const bad = GOOD.noVarj ? dayVarj(r.base, naks, riseMin).map((v) => [toLocal(v.start), toLocal(v.end)]) : [];
-  if (GOOD.noDur) dayDur(r.base, r.wd, r.sunrise, r.sunset, r.off).forEach((x) => bad.push([(x.start - r.base) / 60000, (x.end - r.base) / 60000]));
+  [[GOOD.noDur, dayDur], [GOOD.noYama, dayYama], [GOOD.noRahu, dayRahu]].forEach(([on, fn]) => {
+    if (on) fn(r.base, r.wd, r.sunrise, r.sunset, r.off).forEach((x) => bad.push([(x.start - r.base) / 60000, (x.end - r.base) / 60000]));
+  });
   if (janma >= 0) naks.forEach((s) => { if (!GOOD.tara.includes(taraOf(s.index).t)) bad.push([toLocal(s.start), toLocal(s.end)]); });
   const tithis = dayTithis(r.base, riseRef, nextRiseRef);
   tithis.forEach((s) => { if (!GOOD.tithi.includes(s.index)) bad.push([toLocal(s.start), toLocal(s.end)]); });
@@ -2037,10 +2045,10 @@ function goodWindows(r) {
   return out;
 }
 function tipHTML(w, r) {
-  // Order: time, no Durmuhurtham/Varjyam, tithi, hora + result, nakshatra/tara + result
+  // Order: time, left-out periods (Durmuhurtham/Varjyam/Yamagandam/Rahu kalam), tithi, hora + result, nakshatra/tara + result
   const hr = r.horas[w.i], t = w.nak !== null && janma >= 0 ? taraOf(w.nak).t : null;
   return `<div class="t">${rangeHTML(w.s, w.e)} · ${L().minsF(w.e - w.s)}</div>
-    ${GOOD.noDur && GOOD.noVarj ? `<div>${L().clean}</div>` : GOOD.noDur ? `<div>${L().cleanDur}</div>` : GOOD.noVarj ? `<div>${L().cleanVarj}</div>` : ""}
+    ${avoidNames().length ? `<div>${L().cleanNo(avoidNames())}</div>` : ""}
     ${w.tithi !== null ? `<div>${L().tithi}: <b>${tithiName(w.tithi)}</b></div>` : ""}
     <div class="sec">${L().horaL}: <b>${lordName(w.lord)}</b> (${L().horaNo(hr.isDay, hr.isDay ? hr.i + 1 : hr.i - 11)})</div>
     <div class="fx">${HORA_FX[LANG][LORDS.indexOf(w.lord)]}</div>

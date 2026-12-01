@@ -58,6 +58,7 @@ Screenshots from `npm run test:ui` land in `test-output/` (git-ignored). Look at
 - No AM/PM in Telugu. English uses `06:15 AM`.
 - No good/bad words (మంచిది/చెడ్డది) in the hora tables. Never mention the book's publisher name on the page.
 - Every user-visible string exists in both `I18N.te` and `I18N.en` (longer reference data, such as `GUIDE`, `TARA_FX`, `MASA_RULE`, keeps its own `te`/`en` pair). English is a translation of the Telugu, not a separate wording.
+- The bottom note has three sections: town offset, good times, and a disclaimer (`discTitle`/`discHow`/`discAdvice`: how values are calculated; reference only, consult a siddhanti/pandit for muhurtams). The UI test expects 3 headings.
 - Headings in the bottom note use `.sub-h` (bold orange). Noto Sans Telugu is loaded at weight 600 so Telugu bold really is bold.
 
 ## Layout rules

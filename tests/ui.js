@@ -111,7 +111,7 @@ const check = (ok, msg) => { if (!ok) { failures++; console.log("  FAIL " + msg)
     check(gd.heads === 0, `Guidance tables: ${gd.heads} column headings hidden or empty`);
     check(gd.clipped === 0 && gd.outside === 0, `Guidance tables do not fit: ${gd.clipped} scroll inside, ${gd.outside} stick out`);
     check(gd.overflow <= 1, `page scrolls sideways by ${gd.overflow}px with the Guidance section open`);
-    check(gd.noteHeads.length === 2 && gd.noteHeads.every((x) => x === "600/block"), "bottom note headings not bold on their own line: " + gd.noteHeads.join(" "));
+    check(gd.noteHeads.length === 3 && gd.noteHeads.every((x) => x === "600/block"), "bottom note headings not bold on their own line: " + gd.noteHeads.join(" "));
     await page.locator("#guideRef").screenshot({ path: path.join(OUT, `${v.name}-${lang}-guide.png`) });
     await page.locator(".note").screenshot({ path: path.join(OUT, `${v.name}-${lang}-note.png`) });
     await page.evaluate(() => { document.getElementById("guideRef").open = false; });

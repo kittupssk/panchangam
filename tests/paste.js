@@ -15,7 +15,7 @@ const check = (ok, m) => { if (!ok) { failures++; console.log("  FAIL " + m); } 
   await page.goto("file://" + path.join(__dirname, "..", "index.html"));
   await page.fill("#date", "2026-10-31");
   await page.dispatchEvent("#date", "input");
-  await page.evaluate(() => { document.getElementById("pasteRef").open = true; });
+  await page.evaluate(() => { const r = document.getElementById("pasteRef"); r.hidden = false; r.open = true; });
   await page.fill("#pasteText", msg);
   await page.click("#pasteApply");
   await page.waitForTimeout(200);

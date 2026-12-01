@@ -93,8 +93,8 @@ button.ghost:hover { border-color: var(--accent); background: transparent; color
 .panch-head span { font: 0.82rem var(--font-mono); color: var(--muted); }
 .prow { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 12px; padding: 12px 18px; border-top: 1px solid var(--line); align-items: start; }
 @media (max-width: 520px) { .prow { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
-.prow .eyebrow { padding-top: 3px; }
-.prow .eyebrow .te { display: block; font: 500 0.9rem var(--font-te); letter-spacing: 0; text-transform: none; color: var(--muted); }
+.prow .eyebrow { padding-top: 3px; color: var(--accent); }   /* field names in the page's turmeric, values stay white */
+.prow .eyebrow .te { display: block; font: 500 0.9rem var(--font-te); letter-spacing: 0; text-transform: none; color: color-mix(in srgb, var(--accent) 75%, var(--muted)); }
 .items { display: grid; gap: 6px; min-width: 0; }
 .item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .item .name { font-weight: 600; }

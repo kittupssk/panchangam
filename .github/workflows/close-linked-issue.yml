@@ -1,0 +1,34 @@
+# Safety net: when a pull request from one of Claude's issue branches
+# (claude/issue-<number>-...) is merged, close that issue, even if the
+# pull request description forgot "Fixes #<number>". The project board's
+# "Item closed -> Done" automation then moves the card to Done.
+name: close-linked-issue
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  issues: write
+
+jobs:
+  close:
+    if: github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'claude/issue-')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Close the issue this branch was made for
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const ref = context.payload.pull_request.head.ref;
+            const m = ref.match(/^claude\/issue-(\d+)-/);
+            if (!m) return core.info(`No issue number in ${ref}`);
+            const issue_number = Number(m[1]);
+            const { data: issue } = await github.rest.issues.get({ ...context.repo, issue_number });
+            if (issue.pull_request) return core.info(`#${issue_number} is a pull request, not an issue`);
+            if (issue.state === 'closed') return core.info(`#${issue_number} is already closed`);
+            const pr = context.payload.pull_request.number;
+            await github.rest.issues.createComment({ ...context.repo, issue_number,
+              body: `Done in #${pr}, which is now merged. Closing this issue.` });
+            await github.rest.issues.update({ ...context.repo, issue_number, state: 'closed', state_reason: 'completed' });
+            core.info(`Closed #${issue_number} after #${pr} was merged`);

@@ -57,6 +57,7 @@ Screenshots from `npm run test:ui` land in `test-output/` (git-ignored). Look at
 - హోర (short ఓ), not హోరా — but keep హోరాధిపతి.
 - No AM/PM in Telugu. English uses `06:15 AM`.
 - No good/bad words (మంచిది/చెడ్డది) in the hora tables. Never mention the book's publisher name on the page.
+- Never mention "the book", "పుస్తకం", "గ్రంథం" or the publisher on the page (text, tooltips, notes); say "standard offset" / "reference times" instead. In code comments prefer "reference data" to "the book". The photos in `data/book-pages/` stay for checking calculations.
 - Every user-visible string exists in both `I18N.te` and `I18N.en` (longer reference data, such as `GUIDE`, `TARA_FX`, `MASA_RULE`, keeps its own `te`/`en` pair). English is a translation of the Telugu, not a separate wording.
 - The bottom note has three sections: town offset, good times, and a disclaimer (`discTitle`/`discHow`/`discAdvice`: how values are calculated; reference only, consult a siddhanti/pandit for muhurtams). The UI test expects 3 headings.
 - Headings in the bottom note use `.sub-h` (bold orange). Noto Sans Telugu is loaded at weight 600 so Telugu bold really is bold.
@@ -88,3 +89,4 @@ Screenshots from `npm run test:ui` land in `test-output/` (git-ignored). Look at
 - `.github/workflows/claude.yml` runs Claude on GitHub when an issue gets the `agent` label, or when someone with write access writes `@claude` in an issue, pull request comment or review. Claude works on its own branch, follows this file and `.claude/agents`, runs the tests and reports back; it never merges.
 - Issue templates (`.github/ISSUE_TEMPLATE/`): "Wrong value" (date, town, item, page value, expected value, source, photo) and "New feature". When working from a "Wrong value" issue, check the book data and photos before changing anything; the book wins over the WhatsApp channel.
 - When an issue is unclear, ask one clear question in a comment rather than guessing. Put `Fixes #<issue>` in the pull request description so merging closes the issue.
+- `.github/workflows/close-linked-issue.yml` closes issue N when a pull request from a `claude/issue-N-…` branch is merged, as a safety net if `Fixes #N` was missed. Still end commit messages for issue work with `Fixes #N`.

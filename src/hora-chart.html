@@ -98,6 +98,7 @@ button.ghost:hover { border-color: var(--accent); background: transparent; color
 .items { display: grid; gap: 6px; min-width: 0; }
 .item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .item .name { font-weight: 600; }
+.item .moon { width: 22px; height: 22px; flex: none; align-self: center; }
 .item .te { font-family: var(--font-te); color: var(--muted); }
 .item .when { font: 500 0.95rem var(--font-mono); font-variant-numeric: tabular-nums; }
 .plus { color: var(--accent); font-weight: 700; font-size: 0.85em; white-space: nowrap; }
@@ -1793,6 +1794,14 @@ function bookSpan(x, toLocal) {
   return x.purti ? `<span class="when">${L().purti}</span>` : L().till(shortHTML(toLocal(x.s.end)));
 }
 
+// Moon picture for a tithi (index 0-29): lit part from the Moon-Sun angle at the middle of the tithi.
+// Waxing (Shukla) is lit on the right, waning (Bahula) on the left.
+function moonSvg(i) {
+  const e = (i + 0.5) * 12, c = Math.cos(e * Math.PI / 180), rx = (12 * Math.abs(c)).toFixed(2);
+  const lit = `M14 2A12 12 0 0 1 14 26A${rx} 12 0 0 ${c < 0 ? 1 : 0} 14 2Z`;
+  return `<svg class="moon" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="#2a2f3a" stroke="#6b7385" stroke-width="1"/><path d="${lit}" fill="#f3e9c6"${e > 180 ? ' transform="translate(28 0) scale(-1 1)"' : ""}/></svg>`;
+}
+
 function panchangam(r) {
   const { rise: riseRef, next: nextRiseRef, riseMin: fromRise } = dayWindow(r.base, r.sunrise, r.off);
   const shift = $("adjAll").checked ? r.off : 0;
@@ -1801,7 +1810,7 @@ function panchangam(r) {
 
   const tithis = dayTithis(r.base, riseRef, nextRiseRef);
   const naks = dayNaks(r.base, riseRef, nextRiseRef);
-  $("pTithi").innerHTML = bookList(tithis, nextRiseRef).map((x) => `<div class="item"><span class="name">${tithiName(x.s.index)}</span>${bookSpan(x, toLocal)}</div>`).join("");
+  $("pTithi").innerHTML = bookList(tithis, nextRiseRef).map((x) => `<div class="item">${moonSvg(x.s.index)}<span class="name">${tithiName(x.s.index)}</span>${bookSpan(x, toLocal)}</div>`).join("");
   $("pNak").innerHTML = bookList(naks, nextRiseRef).map((x) => `<div class="item"><span class="name">${nakName(x.s.index)}</span>${bookSpan(x, toLocal)}</div>`).join("");
 
   // Varjyam periods that start between this sunrise and the next (also check the nakshatra that follows)

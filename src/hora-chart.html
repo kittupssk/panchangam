@@ -1000,10 +1000,94 @@ function tithiName(i) {
   const t = TITHI[i % 15];
   return i < 15 ? (te ? "శుక్ల " + t[1] : "Shukla " + t[0]) : (te ? "బహుళ " + t[1] : "Bahula " + t[0]);
 }
+// Help texts shown on hover/long-press (title) for labels, keyed by the label's i18n key. English is a translation of the Telugu.
+const TIPS = {
+  te: {
+    date: "ఏ రోజు పంచాంగం చూడాలో ఎంచుకోండి. ఎంచుకోకపోతే ప్రస్తుత పంచాంగ దినం (ఆ ఊరి సూర్యోదయం నుండి) చూపబడుతుంది.",
+    town: "మీ ఊరు ఎంచుకుంటే సూర్యోదయ, సూర్యాస్తమయ, హోర, రాహుకాల సమయాలు ఆ ఊరికి మారుతాయి.",
+    offset: "రాజమండ్రి సమయం నుండి మీ ఊరికి గల తేడా నిమిషాలలో. ‘+’ అనగా ముందు, ‘−’ అనగా ఆలస్యం. మార్చాక ‘మళ్ళీ లెక్కించు’ నొక్కండి.",
+    recalc: "మార్చిన దేశాంతరం, సూర్యోదయ సమయాలతో అన్నీ మళ్ళీ లెక్కిస్తుంది.",
+    sunrise: "రాజమండ్రిలో ఆ రోజు సూర్యోదయ సమయం (లెక్కించినది). అవసరమైతే మార్చుకోవచ్చు.",
+    sunset: "రాజమండ్రిలో ఆ రోజు సూర్యాస్తమయ సమయం (లెక్కించినది). అవసరమైతే మార్చుకోవచ్చు.",
+    useCalc: "మీరు మార్చిన సమయాలను తీసివేసి లెక్కించిన సూర్యోదయ, సూర్యాస్తమయ సమయాలనే వాడుతుంది.",
+    varaL: "వారం, ఆ రోజు మొదటి హోర అధిపతి.",
+    srL: "ఆ ఊరిలో సూర్యుడు ఉదయించే సమయం. పంచాంగ దినం ఇక్కడ మొదలవుతుంది.",
+    ssL: "ఆ ఊరిలో సూర్యుడు అస్తమించే సమయం. పగటి, రాత్రి హోరలు ఇక్కడ మారతాయి.",
+    tithi: "చంద్రుడు సూర్యుని నుండి 12° దూరం పెరిగే కాలం. ఎప్పటి వరకు ఉందో సమయం చూపబడుతుంది.",
+    nak: "చంద్రుడు ఉన్న నక్షత్రం, అది ఎప్పటి వరకు ఉందో సమయం.",
+    varj: "శుభకార్యాలకు విడిచిపెట్టవలసిన సమయం (నక్షత్రాన్ని బట్టి, సుమారు 4 ఘడియలు).",
+    dur: "దుర్ముహూర్తం: శుభకార్యాలకు అనుకూలం కాని సమయం. సూర్యోదయం నుండి సూర్యాస్తమయం వరకు లెక్కించబడుతుంది.",
+    amrit: "అమృతకాలం: శుభకార్యాలకు అనుకూలమైన సమయం (నక్షత్రాన్ని బట్టి, సుమారు 4 ఘడియలు).",
+    yoga: "సూర్య చంద్రుల కలిపిన గమనాన్ని బట్టి వచ్చే 27 యోగాలలో ఒకటి, ఎప్పటి వరకు ఉందో సమయం.",
+    karana: "తిథిలో సగభాగం. ఒక్కో కరణం ఎప్పటి వరకు ఉందో సమయం.",
+    rahu: "రాహుకాలం: పగటిని 8 భాగాలు చేసి, వారాన్ని బట్టి వచ్చే భాగం. కొత్త పనులకు విడిచిపెట్టేది.",
+    yama: "యమగండం: పగటిని 8 భాగాలు చేసి, వారాన్ని బట్టి వచ్చే భాగం. శుభకార్యాలకు విడిచిపెట్టేది.",
+    sunRasi: "సూర్యుడు ప్రస్తుతం ఉన్న రాశి. దీనిని బట్టి మాసం పేరు వస్తుంది.",
+    moonRasi: "చంద్రుడు ప్రస్తుతం ఉన్న రాశి, ఎప్పుడు మారుతుందో సమయం.",
+    abhijit: "అభిజిత్ ముహూర్తం: పగటి 15 ముహూర్తాలలో 8వది (మధ్యాహ్నం). శుభకార్యాలకు అనుకూలం.",
+    abhLagna: "అభిజిత్ లగ్నం: సూర్యోదయ లగ్నం నుండి 4వ లగ్నం, ఆ రోజు అది ఉండే కాలం (మధ్యాహ్నం).",
+    moodh: "మౌఢ్యమి: గురు లేదా శుక్ర గ్రహం సూర్యునికి దగ్గరగా ఉండి అస్తమించిన స్థితి. శుభకార్యాలు చేయరు.",
+    adjAll: "ఎంచితే తిథి, నక్షత్ర, వర్జ్య సమయాలకు కూడా దేశాంతరం కలుపుతుంది. సాధారణంగా ఇవి అన్ని ఊర్లలో ఒకే క్షణమున మారతాయి.",
+    dayH: "సూర్యోదయం నుండి సూర్యాస్తమయం వరకు 12 సమాన హోరలు. ఆకుపచ్చ గీతలు శుభ సమయాలు; హోరను తాకితే వివరాలు.",
+    nightH: "సూర్యాస్తమయం నుండి మరుసటి సూర్యోదయం వరకు 12 సమాన హోరలు. ఆకుపచ్చ గీతలు శుభ సమయాలు; హోరను తాకితే వివరాలు.",
+    taraTitle: "మీ జన్మ నక్షత్రం నుండి ఈ రోజు నక్షత్రం ఎన్నవదో లెక్కించి వచ్చే తార, దాని ఫలితం.",
+    janma: "మీ జన్మ నక్షత్రం ఎంచుకుంటే ఈ రోజు నక్షత్రాలకు తారాబలం చూపబడుతుంది, శుభ సమయాలలో కూడా వాడబడుతుంది.",
+    goodSetTitle: "హోర పట్టీపై ఆకుపచ్చ గీతలు ఏ నియమాలతో చూపాలో ఇక్కడ ఎంచుకోవచ్చు.",
+    horaRef: "ఏడు హోరాధిపతుల ఫలితాలు.",
+    taraRef: "తారల పేర్లు, అధిపతులు, చేయవలసిన శాంతులు.",
+    guideRef: "ప్రయాణం, ఇంటి పనుల కొరకు సాంప్రదాయ సూచనలు.",
+    pasteTitle: "వాట్సాప్ పంచాంగం సందేశాన్ని అతికించి ఆ తేదీకి వాడవచ్చు.",
+  },
+  en: {
+    date: "Choose the day to view. If you don't choose, the current panchangam day (from the town's sunrise) is shown.",
+    town: "Choose your town; sunrise, sunset, hora and Rahu kalam times move to that town.",
+    offset: "Difference of your town from Rajahmundry time, in minutes. ‘+’ is earlier, ‘−’ is later. Press Recalculate after changing it.",
+    recalc: "Recalculates everything with the changed offset and sunrise/sunset times.",
+    sunrise: "Sunrise at Rajahmundry for this date (calculated). You can change it if needed.",
+    sunset: "Sunset at Rajahmundry for this date (calculated). You can change it if needed.",
+    useCalc: "Drops the times you changed and uses the calculated sunrise and sunset again.",
+    varaL: "The weekday and the lord of the day's first hora.",
+    srL: "When the Sun rises in your town. The panchangam day starts here.",
+    ssL: "When the Sun sets in your town. Day horas end and night horas begin here.",
+    tithi: "The period in which the Moon gains 12° on the Sun. The time shows when it ends.",
+    nak: "The nakshatra the Moon is in, and the time until which it lasts.",
+    varj: "A time to avoid for auspicious work (depends on the nakshatra, about 4 ghatis).",
+    dur: "Durmuhurtham: an unfavourable time for auspicious work. Counted from sunrise to sunset.",
+    amrit: "Amrutakalam: a favourable time (depends on the nakshatra, about 4 ghatis).",
+    yoga: "One of the 27 yogams from the combined motion of Sun and Moon, with the time it ends.",
+    karana: "Half of a tithi. The time shows when each karanam ends.",
+    rahu: "Rahu kalam: the part of the day (in 8 parts) set by the weekday. Avoided for new undertakings.",
+    yama: "Yamagandam: the part of the day (in 8 parts) set by the weekday. Avoided for auspicious work.",
+    sunRasi: "The rashi the Sun is in now. The month's name comes from it.",
+    moonRasi: "The rashi the Moon is in now, with the time it changes.",
+    abhijit: "Abhijit muhurtham: the 8th of the day's 15 muhurtas (around midday). Favourable for auspicious work.",
+    abhLagna: "Abhijit lagnam: the 4th lagna from the lagna at sunrise, with its full rising period that day (around midday).",
+    moodh: "Moudhyam: when Guru or Sukra is close to the Sun and set. Auspicious functions are not held.",
+    adjAll: "If ticked, the town offset is also applied to tithi, nakshatra and varjyam. Normally these change at the same instant in every town.",
+    dayH: "12 equal horas from sunrise to sunset. Green bars are good times; tap a hora for details.",
+    nightH: "12 equal horas from sunset to the next sunrise. Green bars are good times; tap a hora for details.",
+    taraTitle: "The tara you get by counting today's nakshatra from your birth nakshatra, and its result.",
+    janma: "Choose your birth nakshatra to see tarabalam for today's nakshatras; it is also used in good times.",
+    goodSetTitle: "Choose here the rules for the green good-time bars on the hora band.",
+    horaRef: "Results of the seven hora lords.",
+    taraRef: "Tara names, lords and the remedies to do.",
+    guideRef: "Traditional guidance for travel and household work.",
+    pasteTitle: "Paste the WhatsApp panchangam message to use it for that date.",
+  },
+};
+function applyTips() {
+  document.querySelectorAll("[data-i18n], [data-i18n-html]").forEach((el) => {
+    const tip = TIPS[LANG][el.dataset.i18n || el.dataset.i18nHtml];
+    if (!tip) return;
+    const host = el.closest(".prow, .field") || el;
+    host.title = tip;
+  });
+}
 function applyLang() {
   document.documentElement.lang = LANG;
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = L()[el.dataset.i18n]; });
   document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = L()[el.dataset.i18nHtml]; });
+  applyTips();
   const box = $("pasteText");
   if (!box.value.trim() || isPasteSample(box.value)) box.value = L().pasteSample;
   $("lang").value = LANG;

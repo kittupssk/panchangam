@@ -64,6 +64,7 @@ Screenshots from `npm run test:ui` land in `test-output/` (git-ignored). Look at
 
 ## Layout rules
 
+- Logo (`assets/logo.svg`): the Sun rising from a green lotus (green = good times) above two night arcs. It sits inline before the title in the header (`.brand`, 3.1rem; 2.8rem on phones) and is embedded by `tools/build.js` as the browser-tab icon. When the logo changes, update `assets/logo.svg` and the inline copy in `src/hora-chart.html` together.
 - Dark theme only. Telugu is the default language. Default date = the **current panchangam day**: today from the town's sunrise, yesterday's date before it (its night horas hold the current hora). Until the user picks a date, the page follows the clock and moves on at sunrise.
 - Panchangam: two columns on wide screens (main details left; yogam, karanam, Rahu kalam, Yamagandam, rashis, Abhijit, moudhyam right), one column on phones.
 - Main hora band and 10-day bands are the same size. On upright phones they scroll sideways and start at the current time. Phones held sideways (`html.land-phone`, set from the real screen orientation) show the band first and taller.

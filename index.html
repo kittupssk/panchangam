@@ -208,6 +208,9 @@ html[lang="te"] .tara-head h2 { font-family: var(--font-te), var(--font-display)
 .tara-pick { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .tara-pick select { font: 500 0.95rem var(--font-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; min-width: 0; max-width: 100%; }
 html[lang="te"] .tara-pick select { font-family: var(--font-te), var(--font-body); }
+.tara-pick select.attn { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; animation: attnPulse 2s ease-in-out infinite; }
+@keyframes attnPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(240,160,75,0.55); } 50% { box-shadow: 0 0 0 6px rgba(240,160,75,0); } }
+@media (prefers-reduced-motion: reduce) { .tara-pick select.attn { animation: none; box-shadow: 0 0 0 3px rgba(240,160,75,0.35); } }
 .tara-pick select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tara-item { padding: 12px 18px; border-top: 1px solid var(--line); display: grid; gap: 5px; }
 .tara-item.cur { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--now); }
@@ -1228,6 +1231,7 @@ function curNakAt(naks, base, riseMin, toLocal, nowMs) {
 }
 function renderTara(r) {
   const body = $("taraBody");
+  $("janma").classList.toggle("attn", janma < 0);
   if (janma < 0) { body.innerHTML = `<div class="hint">${L().taraHint}</div>`; return; }
   const { rise: riseRef, next: nextRiseRef } = dayWindow(r.base, r.sunrise, r.off);
   const shift = $("adjAll").checked ? r.off : 0;

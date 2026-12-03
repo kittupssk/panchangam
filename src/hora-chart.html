@@ -581,9 +581,8 @@ button.mini { padding: 3px 10px; font-size: 0.8rem; }
   <details class="ref" id="guideRef"><summary data-i18n="guideRef">సూచనలు</summary><div class="ref-body" id="guideRefBody"></div></details>
 
   <div class="note">
-    <div class="note-sec"><h3 class="sub-h" data-i18n="noteTitle">దేశాంతర కాలము</h3><p data-i18n="note"></p><p data-i18n="noteWhen"></p></div>
     <div class="note-sec good-note"><h3 class="sub-h" data-i18n="goodNoteTitle"></h3><div id="goodNoteBody"></div></div>
-    <div class="note-sec disclaimer"><h3 class="sub-h" data-i18n="discTitle"></h3><p data-i18n="discHow"></p><p class="imp-note" role="note" data-i18n="discAdvice"></p></div>
+    <div class="note-sec disclaimer"><h3 class="sub-h" data-i18n="discTitle"></h3><p data-i18n="note"></p><p data-i18n="discHow"></p><p class="imp-note" role="note" data-i18n="discAdvice"></p></div>
   </div>
 </div>
 
@@ -894,7 +893,7 @@ const I18N = {
     noVarj: "వర్జ్యం లేదు", pending: "అమలు చేయడానికి ‘మళ్ళీ లెక్కించు’ నొక్కండి",
     errFill: "తేదీ, సూర్యోదయం, సూర్యాస్తమయం, దేశాంతరం నింపండి.", errSet: "సూర్యాస్తమయం సూర్యోదయం తరువాత ఉండాలి. సూర్యాస్తమయ సమయం సరిచూడండి.",
     discTitle: "ముఖ్య గమనిక",
-    discHow: "ఈ పేజీలోని సమయాలన్నీ సూర్య సిద్ధాంత గణితముతో లెక్కించబడినవి. రాజమండ్రి సమయ విలువలకు అనుగుణముగా సరిచేయబడినవి; ఇతర పట్టణములకు దేశాంతర నిమిషములను మార్చి చూపబడును. సూర్యోదయ, సూర్యాస్తమయములు సూర్య బింబ కేంద్రమును ఆధారముగా లెక్కించబడినవి. కొన్ని సమయములు ఇతర పంచాంగములతో కొన్ని నిమిషములు తేడా ఉండవచ్చు. ఈ సమయాలు సాంప్రదాయ సూర్య సిద్ధాంత పద్ధతిలో లెక్కించబడినవి; ఆధునిక ఖగోళ (దృక్) గణితం వాడే వెబ్‌సైట్లు, యాప్‌లతో తిథి, నక్షత్రాది సమయాలలో కొన్ని నిమిషాలు, అప్పుడప్పుడు ఇంకా ఎక్కువ తేడా ఉండవచ్చు. ఇతర రాష్ట్రాల ఊర్లకు సూర్యోదయ, సూర్యాస్తమయాలు ఆ ఊరి అక్షాంశ, రేఖాంశాలతో లెక్కించబడును.",
+    discHow: "ఈ పేజీలోని సమయాలు సూర్య సిద్ధాంత గణితముతో, రాజమండ్రి ప్రామాణిక సమయాలకు అనుగుణంగా లెక్కించబడినవి (సూర్య బింబ కేంద్రం ఆధారంగా). ఆధునిక (దృక్) గణితం వాడే వెబ్‌సైట్లు, యాప్‌లతో కొన్ని నిమిషాలు తేడా ఉండవచ్చు.",
     discAdvice: "ముఖ్య గమనిక: ఈ పేజీలోని సమస్త సమాచారం కేవలం సూచన కొరకు మాత్రమే. శుభకార్యములు, ముహూర్తముల కొరకు తప్పక మీ సిద్ధాంతులను లేదా పండితులను సంప్రదించండి.",
     goodNoteTitle: "శుభ సమయాలు (హోర పట్టీపై ఆకుపచ్చ గీతలు)",
     goodSetTitle: "శుభ సమయాల నియమాలు",
@@ -910,9 +909,7 @@ const I18N = {
     gnNo: (l) => `${l.join(", ")} లేని సమయం.`,
     gnAllT: "అన్ని తిథులు", gnNone: "ఏదీ ఎంచుకోలేదు – శుభ సమయాలు చూపబడవు", gnMin: (m) => `కనీసం ${m} నిమిషాలు ఉండే సమయాలు మాత్రమే చూపబడతాయి.`,
     cleanNo: (l) => `${l.join(", ")} ${l.length > 1 ? "లేవు" : "లేదు"}`,
-    noteTitle: "దేశాంతర కాలము",
-    note: "భూమి పడమర నుండి తూర్పుకు తిరుగుతుంది కాబట్టి తూర్పున ఉన్న ఊర్లలో సూర్యుడు ముందుగా, పడమర ఊర్లలో ఆలస్యంగా ఉదయిస్తాడు; రేఖాంశంలో ఒక్కో డిగ్రీకి సుమారు 4 నిమిషాల తేడా. ఈ తేడాయే దేశాంతరం. ఈ పేజీలో రాజమండ్రి ప్రామాణికం: ‘+’ అంటే రాజమండ్రి కంటే ముందు, ‘−’ అంటే ఆలస్యం. ఉదాహరణకు రాజమండ్రిలో సూర్యోదయం ఉ.\u00a06.20 అయిన రోజు విశాఖపట్నంలో (+6 ని॥) ఉ.\u00a06.14కి, హైదరాబాద్‌లో (−13 ని॥) ఉ.\u00a06.33కి సూర్యోదయం అవుతుంది. తెలుగు రాష్ట్రాల ఊర్లకు ఈ సులభ పద్ధతినే వాడతాం; దూరంగా ఉండే ఇతర రాష్ట్రాల ఊర్లకు అక్షాంశం వల్ల వచ్చే తేడా కూడా కలిపి, ఆ ఊరి సూర్యోదయ, సూర్యాస్తమయాలు లెక్కిస్తాం.",
-    noteWhen: "దేశాంతరము సూర్యోదయ, సూర్యాస్తమయ, హోర, దుర్ముహూర్త, రాహుకాల, యమగండ, అభిజిత్ ముహూర్త, లగ్న సమయములకు కలుపబడును; ఇవి ఆ ఊరి సూర్యోదయమును బట్టి మారును. తిథి, నక్షత్ర, వర్జ్య, అమృతకాల, యోగ, కరణ సమయములకు కలుపబడదు; ఇవి ఆకాశములో సూర్య చంద్రుల స్థితిని బట్టి ఏర్పడును గనుక అన్ని ఊర్లలో ఒకే క్షణమున మారును. కావలసినచో పైన గల గడిని ఎంచి వీటికి కూడా కలుపుకొనవచ్చును.",
+    note: "రేఖాంశంలో ఒక్కో డిగ్రీకి సుమారు 4 నిమిషాల తేడాతో తూర్పు ఊర్లలో సూర్యోదయం ముందుగా, పడమర ఊర్లలో ఆలస్యంగా అవుతుంది; దీనినే దేశాంతరం అంటారు. రాజమండ్రి ప్రామాణికం: ‘+’ అంటే ముందు, ‘−’ అంటే ఆలస్యం. ఇది సూర్యోదయ, సూర్యాస్తమయ, హోర, దుర్ముహూర్త, రాహుకాల, యమగండ, అభిజిత్, లగ్న సమయములకు కలుపబడును; తిథి, నక్షత్ర, వర్జ్య, అమృతకాల, యోగ, కరణములకు కలుపబడదు (పైన గడిని ఎంచితే కలుపబడును). ఇతర రాష్ట్రాల ఊర్లకు ఆ ఊరి అక్షాంశ, రేఖాంశాలతో లెక్కిస్తాం.",
     vara: (v, l, wd) => `వారం: <b>${v}</b> (${VASARA[wd]}) · మొదటి హోర ${l}`,
     till: (t) => `<span class="when">${t}</span>`,
     purti: "పూర్తి",
@@ -963,7 +960,7 @@ const I18N = {
     noVarj: "No Varjyam today", pending: "Press Recalculate to apply",
     errFill: "Fill in the date, sunrise, sunset and town offset.", errSet: "Sunset must be later than sunrise. Check the sunset time.",
     discTitle: "Important Note",
-    discHow: "All times on this page are calculated with Surya Siddhanta mathematics, fitted to Rajahmundry reference times. For other towns the desantara minutes are applied. Sunrise and sunset use the Sun's centre. Some times may differ from other panchangams by a few minutes. These times follow the traditional Surya Siddhanta method, so tithi, nakshatra and other times can differ by a few minutes, occasionally more, from websites and apps that use modern astronomical (drik) calculation. For towns in other states, sunrise and sunset are worked out from the town's own latitude and longitude.",
+    discHow: "All times on this page are calculated with Surya Siddhanta mathematics, fitted to Rajahmundry reference times (Sun's centre). They may differ by a few minutes from websites and apps that use modern (drik) calculation.",
     discAdvice: "Important note: all information on this page is for reference only. For auspicious events, functions and muhurtams, please consult your siddhanti or pandit.",
     goodNoteTitle: "Good times (green bars on the hora band)",
     goodSetTitle: "Good-time rules",
@@ -979,9 +976,7 @@ const I18N = {
     gnNo: (l) => `No ${l.length > 1 ? `${l.slice(0, -1).join(", ")} or ${l[l.length - 1]}` : l[0]}.`,
     gnAllT: "any tithi", gnNone: "none chosen, so no good times are shown", gnMin: (m) => `Only windows of at least ${m} minutes are shown.`,
     cleanNo: (l) => `No ${l.length > 1 ? `${l.slice(0, -1).join(", ")} or ${l[l.length - 1]}` : l[0]}`,
-    noteTitle: "Town offset (desantara)",
-    note: "The Earth turns from west to east, so the Sun rises earlier in towns to the east and later in towns to the west: about 4 minutes for each degree of longitude. This difference is the desantara. This page uses Rajahmundry as the standard: ‘+’ means earlier than Rajahmundry, ‘−’ later. For example, on a day when sunrise at Rajahmundry is 06:20\u00a0AM, it is 06:14\u00a0AM at Visakhapatnam (+6 min) and 06:33\u00a0AM at Hyderabad (−13 min). Towns in the Telugu states use this simple method; for the more distant towns in other states, the difference caused by latitude is included too, so their own sunrise and sunset are used.",
-    noteWhen: "The offset is applied to sunrise, sunset, horas, durmuhurtham, Rahu kalam, Yamagandam, Abhijit muhurtham and lagnam, because these depend on the sunrise of the place. It is not applied to tithi, nakshatra, varjyam, amrutakalam, yogam and karanam, because they depend on the Sun and Moon positions in the sky and change at the same instant in every town. If you wish, tick the box above to apply it to these as well.",
+    note: "The Sun rises earlier in towns to the east and later in towns to the west, by about 4 minutes per degree of longitude; this is the desantara. Rajahmundry is the standard: ‘+’ means earlier, ‘−’ later. The offset is applied to sunrise, sunset, horas, durmuhurtham, Rahu kalam, Yamagandam, Abhijit and lagnam; not to tithi, nakshatra, varjyam, amrutakalam, yogam and karanam (unless you tick the box above). Towns in other states use their own latitude and longitude.",
     vara: (v, l) => `Vara: <b>${v}</b> · first hora ${l}`,
     till: (t) => `till <span class="when">${t}</span>`,
     purti: "all day",

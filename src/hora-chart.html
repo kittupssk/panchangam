@@ -472,12 +472,12 @@ button.mini { padding: 3px 10px; font-size: 0.8rem; }
         <small id="offNote"></small>
       </div>
       <div class="field sunf">
-        <label for="sunrise" data-i18n-html="sunrise">రాజమండ్రి<br>సూర్యోదయం</label>
+        <label for="sunrise" data-i18n-html="sunrise">సూర్యోదయం</label>
         <input type="time" id="sunrise" step="60" required>
         <small id="srNote"></small>
       </div>
       <div class="field sunf">
-        <label for="sunset" data-i18n-html="sunset">రాజమండ్రి<br>సూర్యాస్తమయం</label>
+        <label for="sunset" data-i18n-html="sunset">సూర్యాస్తమయం</label>
         <input type="time" id="sunset" step="60" required>
         <small id="ssNote"></small>
       </div>
@@ -879,7 +879,7 @@ const isPasteSample = (v) => [PASTE_SAMPLE, PASTE_SAMPLE_EN].some((x) => x.trim(
 const I18N = {
   te: {
     title: "పంచాంగం - హోర చక్రం", date: "తేదీ", town: "మీ ఊరు", offset: "రాజమండ్రి నుండి దేశాంతరం (ని॥)", recalc: "మళ్ళీ లెక్కించు",
-    sunrise: "రాజమండ్రి<br>సూర్యోదయం", sunset: "రాజమండ్రి<br>సూర్యాస్తమయం", useCalc: "లెక్కించిన సమయం వాడు", jump: "ప్రస్తుత హోర చూపు",
+    sunrise: "సూర్యోదయం", sunset: "సూర్యాస్తమయం", useCalc: "లెక్కించిన సమయం వాడు", jump: "ప్రస్తుత హోర చూపు",
     panch: "పంచాంగం", tithi: "తిథి", nak: "నక్షత్రం", varj: "వర్జ్యం", dur: "దుర్ముహూర్తం",
     adjAll: "తిథి, నక్షత్ర, వర్జ్యాలకు కూడా దేశాంతరం కలుపు", dayH: "పగటి హోరలు", nightH: "రాత్రి హోరలు",
     lordH: "హోరాధిపతి", starts: "ప్రారంభం", ends: "ముగింపు", now: "ఇప్పుడు", night: "రాత్రి",
@@ -948,7 +948,7 @@ const I18N = {
   },
   en: {
     title: "Panchangam - Hora Chakram", date: "Date", town: "Your town", offset: "Offset from Rajahmundry (min)", recalc: "Recalculate",
-    sunrise: "Rajahmundry<br>sunrise", sunset: "Rajahmundry<br>sunset", useCalc: "Use calculated sunrise", jump: "Jump to current hora",
+    sunrise: "Sunrise", sunset: "Sunset", useCalc: "Use calculated sunrise", jump: "Jump to current hora",
     panch: "Panchangam", tithi: "Tithi", nak: "Nakshatra", varj: "Varjyam", dur: "Durmuhurtham",
     adjAll: "Apply the town offset to tithi, nakshatra and Varjyam too", dayH: "Day horas", nightH: "Night horas",
     lordH: "Hora lord", starts: "Starts", ends: "Ends", now: "Now", night: "night",
@@ -1041,8 +1041,8 @@ const TIPS = {
     town: "మీ ఊరు ఎంచుకుంటే సూర్యోదయ, సూర్యాస్తమయ, హోర, రాహుకాల సమయాలు ఆ ఊరికి మారుతాయి.",
     offset: "రాజమండ్రి సమయం నుండి మీ ఊరికి గల తేడా నిమిషాలలో. ‘+’ అనగా ముందు, ‘−’ అనగా ఆలస్యం. మార్చాక ‘మళ్ళీ లెక్కించు’ నొక్కండి.",
     recalc: "మార్చిన దేశాంతరం, సూర్యోదయ సమయాలతో అన్నీ మళ్ళీ లెక్కిస్తుంది.",
-    sunrise: "రాజమండ్రిలో ఆ రోజు సూర్యోదయ సమయం (లెక్కించినది). అవసరమైతే మార్చుకోవచ్చు.",
-    sunset: "రాజమండ్రిలో ఆ రోజు సూర్యాస్తమయ సమయం (లెక్కించినది). అవసరమైతే మార్చుకోవచ్చు.",
+    sunrise: "ఎంచుకున్న ఊరిలో ఆ రోజు సూర్యోదయ సమయం (లెక్కించినది). అవసరమైతే మార్చుకోవచ్చు.",
+    sunset: "ఎంచుకున్న ఊరిలో ఆ రోజు సూర్యాస్తమయ సమయం (లెక్కించినది). అవసరమైతే మార్చుకోవచ్చు.",
     useCalc: "మీరు మార్చిన సమయాలను తీసివేసి లెక్కించిన సూర్యోదయ, సూర్యాస్తమయ సమయాలనే వాడుతుంది.",
     varaL: "వారం, ఆ రోజు మొదటి హోర అధిపతి.",
     srL: "ఆ ఊరిలో సూర్యుడు ఉదయించే సమయం. పంచాంగ దినం ఇక్కడ మొదలవుతుంది.",
@@ -1077,8 +1077,8 @@ const TIPS = {
     town: "Choose your town; sunrise, sunset, hora and Rahu kalam times move to that town.",
     offset: "Difference of your town from Rajahmundry time, in minutes. ‘+’ is earlier, ‘−’ is later. Press Recalculate after changing it.",
     recalc: "Recalculates everything with the changed offset and sunrise/sunset times.",
-    sunrise: "Sunrise at Rajahmundry for this date (calculated). You can change it if needed.",
-    sunset: "Sunset at Rajahmundry for this date (calculated). You can change it if needed.",
+    sunrise: "Sunrise in the selected town for this date (calculated). You can change it if needed.",
+    sunset: "Sunset in the selected town for this date (calculated). You can change it if needed.",
     useCalc: "Drops the times you changed and uses the calculated sunrise and sunset again.",
     varaL: "The weekday and the lord of the day's first hora.",
     srL: "When the Sun rises in your town. The panchangam day starts here.",
@@ -1614,6 +1614,8 @@ function applyOffset() {
   if (isNaN(v)) return;
   appliedOffset = v;
   placeChosen = true;
+  manual = { sunrise: false, sunset: false };
+  fillSun();
   pendingState();
   render();
 }
@@ -1656,9 +1658,10 @@ function selectedDate() {
 }
 function fillSun() {
   const d = selectedDate(); if (!d) return;
-  const s = daySun(d.Y, d.M, d.D, true);
-  if (!manual.sunrise) $("sunrise").value = hhmm(s.sunrise);
-  if (!manual.sunset) $("sunset").value = hhmm(s.sunset);
+  // The boxes hold the selected town's own times (Rajahmundry values + latitude correction + town offset)
+  const s = daySun(d.Y, d.M, d.D), off = -appliedOffset;
+  if (!manual.sunrise) $("sunrise").value = hhmm(s.sunrise + off);
+  if (!manual.sunset) $("sunset").value = hhmm(s.sunset + off);
   markManual();
 }
 function markManual() {
@@ -1712,8 +1715,8 @@ function compute() {
   const off = -appliedOffset; // minutes added to Rajahmundry times
   if (!d || !sr || !ss || isNaN(off)) return { error: L().errFill };
   if (toMin(ss) <= toMin(sr)) return { error: L().errSet };
-  const lc = bookFor(istMidnight(d.Y, d.M, d.D)) ? { dr: 0, ds: 0 } : latCorr(d.Y, d.M, d.D);
-  const sunrise = toMin(sr) + lc.dr, sunset = toMin(ss) + lc.ds;
+  // The boxes hold the town's local times; take the offset off to get the Rajahmundry-based values used everywhere
+  const sunrise = toMin(sr) - off, sunset = toMin(ss) - off;
   const dayLen = sunset - sunrise, nightLen = 1440 - dayLen;
   const dayHora = dayLen / 12, nightHora = nightLen / 12;
   const wd = new Date(Date.UTC(d.Y, d.M - 1, d.D)).getUTCDay();
@@ -2694,7 +2697,7 @@ $("sunset").addEventListener("input", () => { manual.sunset = true; markManual()
 $("offset").addEventListener("input", pendingState);
 $("offset").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); applyOffset(); } });
 $("apply").addEventListener("click", applyOffset);
-$("city").addEventListener("change", () => { placeChosen = true; chooseTown(+$("city").value); render(); });
+$("city").addEventListener("change", () => { placeChosen = true; chooseTown(+$("city").value); manual = { sunrise: false, sunset: false }; fillSun(); render(); });
 // Opening the list and keeping Rajahmundry is also a choice
 $("city").addEventListener("blur", () => { if (!placeChosen) { placeChosen = true; townNote(); save(); } });
 $("adjAll").addEventListener("change", render);

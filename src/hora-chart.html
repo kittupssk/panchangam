@@ -272,11 +272,11 @@ tr.bad .glyph { background: var(--warn-soft); border-color: var(--warn); color: 
 }
 .gbar:hover, .gbar.on, .gbar.tip-src.on { background: color-mix(in srgb, var(--good) 65%, transparent); }
 .gbar:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
-.qm { display: inline-flex; align-items: center; justify-content: center; width: 1.15rem; height: 1.15rem; margin-left: 6px; border: 1px solid var(--accent);
-  border-radius: 50%; color: var(--accent); font: 600 0.72rem/1 var(--font-body); text-transform: none; letter-spacing: 0; cursor: help; vertical-align: middle; user-select: none; }
+.qm { display: inline-flex; align-items: center; justify-content: center; width: 0.9rem; height: 0.9rem; margin-left: 6px; border: 1px solid #fff;
+  border-radius: 50%; color: #fff; font: 600 0.58rem/1 var(--font-body); text-transform: none; letter-spacing: 0; cursor: help; vertical-align: middle; user-select: none; }
 .qm { position: relative; }
 .qm::after { content: ""; position: absolute; inset: -9px; }   /* bigger tap area */
-.qm:hover, .qm:focus-visible { background: var(--accent); color: var(--bg, #000); outline: none; }
+.qm:hover, .qm:focus-visible { background: #fff; color: var(--bg, #000); outline: none; }
 .help-tip { position: fixed; z-index: 30; width: max-content; max-width: min(300px, calc(100vw - 12px)); background: var(--surface); color: var(--ink);
   border: 1px solid var(--accent); border-radius: 8px; padding: 9px 12px; font: 400 0.84rem/1.6 var(--font-body); text-transform: none; letter-spacing: 0;
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.5); pointer-events: none; }

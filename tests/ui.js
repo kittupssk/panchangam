@@ -51,6 +51,16 @@ const check = (ok, msg) => { if (!ok) { failures++; console.log("  FAIL " + msg)
     check(s.vara.includes(lang === "te" ? "శనివారం" : "Sanivara"), "31-10-2026 should be Saturday: " + s.vara);
     if (lang === "te") check(!/\b(AM|PM)\b/.test(s.panch), "Telugu panchangam shows AM/PM");
     check(s.title === (lang === "te" ? "పంచాంగం - హోర చక్రం" : "Panchangam - Hora Chakram"), "title: " + s.title);
+    // ? help icons: every icon shows its help text on hover/focus, inside the viewport
+    const qn = await page.locator(".qm").count();
+    check(qn >= 20, `${v.name} ${lang}: only ${qn} ? icons`);
+    const qm = page.locator("#pTithi").locator("xpath=preceding-sibling::*[1]").locator(".qm");
+    await qm.scrollIntoViewIfNeeded();
+    if (v.name === "desktop") await qm.hover(); else await qm.focus();
+    const ht = await page.evaluate(() => { const t = document.getElementById("helpTip"), r = t.getBoundingClientRect(); return { shown: !t.hidden, text: t.textContent, l: r.left, r: r.right, w: window.innerWidth }; });
+    check(ht.shown && ht.text.length > 10, `${v.name} ${lang}: help text not shown for tithi ?`);
+    check(ht.l >= 0 && ht.r <= ht.w + 1, `${v.name} ${lang}: help text outside the screen (${Math.round(ht.l)}..${Math.round(ht.r)} of ${ht.w})`);
+    await page.keyboard.press("Escape");
     // 10-day section
     await page.evaluate(() => { const d = document.getElementById("daysRef"); d.open = true; d.dispatchEvent(new Event("toggle")); });
     await page.waitForTimeout(200);

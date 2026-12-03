@@ -56,7 +56,9 @@ const check = (ok, msg) => { if (!ok) { failures++; console.log("  FAIL " + msg)
     check(qn >= 20, `${v.name} ${lang}: only ${qn} ? icons`);
     const qm = page.locator("#pTithi").locator("xpath=preceding-sibling::*[1]").locator(".qm");
     await qm.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(200); // let the scroll finish: a late scroll event hides the help text
     if (v.name === "desktop") await qm.hover(); else await qm.focus();
+    await page.waitForFunction(() => !document.getElementById("helpTip").hidden, null, { timeout: 2000 }).catch(() => {});
     const ht = await page.evaluate(() => { const t = document.getElementById("helpTip"), r = t.getBoundingClientRect(); return { shown: !t.hidden, text: t.textContent, l: r.left, r: r.right, w: window.innerWidth }; });
     check(ht.shown && ht.text.length > 10, `${v.name} ${lang}: help text not shown for tithi ?`);
     check(ht.l >= 0 && ht.r <= ht.w + 1, `${v.name} ${lang}: help text outside the screen (${Math.round(ht.l)}..${Math.round(ht.r)} of ${ht.w})`);

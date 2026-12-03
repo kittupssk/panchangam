@@ -918,6 +918,7 @@ const I18N = {
     purti: "పూర్తి",
     range: (a, b) => `సూర్యోదయం నుండి సూర్యోదయం · ${a} – ${b}`,
     grpTe: "తెలుగు రాష్ట్రాలు", grpIn: "ఇతర రాష్ట్రాలు", latNote: " · సూర్యోదయ, సూర్యాస్తమయాలు ఈ ఊరి అక్షాంశంతో",
+    noneNote: "మీ ఊరు లేకపోతే, కింద గడిలో దేశాంతర నిమిషాలు ఇచ్చి మళ్ళీ లెక్కించు నొక్కండి",
     stdOff: (a) => `నిర్ణీత ${a} ని॥`, stdOffYou: (a, b) => `నిర్ణీత ${a}, మీరు ${b}`,
     rel: (v) => v === 0 ? "రాజమండ్రి సమయమే" : `రాజమండ్రి కంటే ${Math.abs(v)} ని॥ ${v > 0 ? "ముందు" : "ఆలస్యం"}`,
     hm: (h, m) => `${h} గం ${m} ని`, ms: (m, s) => `${m} ని ${s} సె`,
@@ -987,6 +988,7 @@ const I18N = {
     purti: "all day",
     range: (a, b) => `sunrise to sunrise · ${a} – ${b}`,
     grpTe: "Telugu states", grpIn: "Other states", latNote: " · sunrise and sunset from this town's latitude",
+    noneNote: "If your town is not listed, enter your offset in minutes below and press Recalculate",
     stdOff: (a) => `Standard offset ${a} min`, stdOffYou: (a, b) => `Standard offset ${a}, you set ${b}`,
     rel: (v) => v === 0 ? "Same as Rajahmundry" : `${Math.abs(v)} min ${v > 0 ? "earlier" : "later"} than Rajahmundry`,
     hm: (h, m) => `${h}h ${m}m`, ms: (m, s) => `${m}m ${s}s`,
@@ -1577,6 +1579,7 @@ const TOWNS = [
   ["Udupi", "ఉడుపి", -28, 13.34, 74.75, "in"],
   ["Ujjain", "ఉజ్జయిని", -24, 23.18, 75.78, "in"],
   ["Vadodara", "వడోదర", -34, 22.31, 73.18, "in"],
+  ["None", "ఏది లేదు", 0, 17.00, 81.80, "none"], // town not listed: reader types own offset; Rajahmundry times, no latitude correction
 ];
 const T_OFF = 2, T_LAT = 3, T_LON = 4, T_GRP = 5;
 const townName = (t) => (LANG === "te" ? t[1] : t[0]);
@@ -1590,13 +1593,14 @@ function fillTowns() {
   const group = (g) => TOWNS.map((t, i) => i).filter((i) => i > 0 && TOWNS[i][T_GRP] === g)
     .sort((a, b) => townName(TOWNS[a]).localeCompare(townName(TOWNS[b]), LANG)).map(opt).join("");
   sel.innerHTML = `<optgroup label="${L().grpTe}">${opt(0)}${group("te")}</optgroup>` +
-    `<optgroup label="${L().grpIn}">${group("in")}</optgroup>`;
+    `<optgroup label="${L().grpIn}">${group("in")}</optgroup>` +
+    `<option value="${TOWNS.length - 1}">${townName(TOWNS[TOWNS.length - 1])}</option>`;
   if (keep !== "") sel.value = keep;
 }
 function townNote() {
   const t = TOWNS[+$("city").value];
   const v = appliedOffset;
-  $("cityNote").textContent = (v === t[T_OFF] ? L().stdOff(signed(v)) : L().stdOffYou(signed(t[T_OFF]), signed(v))) + (t[T_GRP] === "in" ? L().latNote : "");
+  $("cityNote").textContent = t[T_GRP] === "none" ? L().noneNote : (v === t[T_OFF] ? L().stdOff(signed(v)) : L().stdOffYou(signed(t[T_OFF]), signed(v))) + (t[T_GRP] === "in" ? L().latNote : "");
   $("city").classList.toggle("attn", !placeChosen);
   $("offNote").textContent = L().rel(v);
 }

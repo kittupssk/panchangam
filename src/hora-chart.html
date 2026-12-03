@@ -917,6 +917,7 @@ const I18N = {
     till: (t) => `<span class="when">${t}</span>`,
     purti: "పూర్తి",
     range: (a, b) => `సూర్యోదయం నుండి సూర్యోదయం · ${a} – ${b}`,
+    noTown: "ఇతర (నేనే ఇస్తాను)", noTownNote: "మీ ఊరు జాబితాలో లేకపోతే, దిగువ దేశాంతరం (ని॥) ఇచ్చి వర్తింపజేయండి",
     grpTe: "తెలుగు రాష్ట్రాలు", grpIn: "ఇతర రాష్ట్రాలు", latNote: " · సూర్యోదయ, సూర్యాస్తమయాలు ఈ ఊరి అక్షాంశంతో",
     stdOff: (a) => `నిర్ణీత ${a} ని॥`, stdOffYou: (a, b) => `నిర్ణీత ${a}, మీరు ${b}`,
     rel: (v) => v === 0 ? "రాజమండ్రి సమయమే" : `రాజమండ్రి కంటే ${Math.abs(v)} ని॥ ${v > 0 ? "ముందు" : "ఆలస్యం"}`,
@@ -986,6 +987,7 @@ const I18N = {
     till: (t) => `till <span class="when">${t}</span>`,
     purti: "all day",
     range: (a, b) => `sunrise to sunrise · ${a} – ${b}`,
+    noTown: "None (enter own)", noTownNote: "If your town is not listed, enter the desantara in minutes below and apply",
     grpTe: "Telugu states", grpIn: "Other states", latNote: " · sunrise and sunset from this town's latitude",
     stdOff: (a) => `Standard offset ${a} min`, stdOffYou: (a, b) => `Standard offset ${a}, you set ${b}`,
     rel: (v) => v === 0 ? "Same as Rajahmundry" : `${Math.abs(v)} min ${v > 0 ? "earlier" : "later"} than Rajahmundry`,
@@ -1590,13 +1592,14 @@ function fillTowns() {
   const group = (g) => TOWNS.map((t, i) => i).filter((i) => i > 0 && TOWNS[i][T_GRP] === g)
     .sort((a, b) => townName(TOWNS[a]).localeCompare(townName(TOWNS[b]), LANG)).map(opt).join("");
   sel.innerHTML = `<optgroup label="${L().grpTe}">${opt(0)}${group("te")}</optgroup>` +
-    `<optgroup label="${L().grpIn}">${group("in")}</optgroup>`;
+    `<optgroup label="${L().grpIn}">${group("in")}</optgroup>` +
+    `<option value="-1">${L().noTown}</option>`;
   if (keep !== "") sel.value = keep;
 }
 function townNote() {
   const t = TOWNS[+$("city").value];
   const v = appliedOffset;
-  $("cityNote").textContent = (v === t[T_OFF] ? L().stdOff(signed(v)) : L().stdOffYou(signed(t[T_OFF]), signed(v))) + (t[T_GRP] === "in" ? L().latNote : "");
+  $("cityNote").textContent = !t ? L().noTownNote : (v === t[T_OFF] ? L().stdOff(signed(v)) : L().stdOffYou(signed(t[T_OFF]), signed(v))) + (t[T_GRP] === "in" ? L().latNote : "");
   $("city").classList.toggle("attn", !placeChosen);
   $("offNote").textContent = L().rel(v);
 }
@@ -1619,7 +1622,7 @@ function applyOffset() {
 }
 function chooseTown(i, keepOffset) {
   $("city").value = String(i);
-  if (!keepOffset) { appliedOffset = TOWNS[i][T_OFF]; $("offset").value = appliedOffset; }
+  if (!keepOffset) { appliedOffset = TOWNS[i] ? TOWNS[i][T_OFF] : 0; $("offset").value = appliedOffset; } // "None": start from Rajahmundry's times
   pendingState();
 }
 function loadPrefs() {
@@ -1630,7 +1633,8 @@ function loadPrefs() {
   try { s = JSON.parse(localStorage.getItem("hora-place") || "null"); } catch (e) {}
   try { $("adjAll").checked = !!JSON.parse(localStorage.getItem("hora-inputs") || "{}").adjAll; } catch (e) {}
   if (s && s.name) { const k = TOWNS.findIndex((t) => t[0] === s.name); s.city = k >= 0 ? k : -1; } // saved index may predate list changes
-  if (s && TOWNS[s.city]) {
+  if (s && s.name === "-") s.city = -1; // "None of these": own offset
+  if (s && (TOWNS[s.city] || (s.city === -1 && typeof s.offset === "number"))) {
     placeChosen = true;
     appliedOffset = typeof s.offset === "number" ? s.offset : TOWNS[s.city][T_OFF];
     $("offset").value = appliedOffset;
@@ -1643,7 +1647,7 @@ function loadPrefs() {
 }
 function save() {
   try {
-    localStorage.setItem("hora-place", JSON.stringify({ city: +$("city").value, name: TOWNS[+$("city").value][0], offset: appliedOffset }));
+    localStorage.setItem("hora-place", JSON.stringify({ city: +$("city").value, name: (TOWNS[+$("city").value] || ["-"])[0], offset: appliedOffset }));
     localStorage.setItem("hora-inputs", JSON.stringify({ adjAll: $("adjAll").checked }));
     localStorage.setItem("hora-lang", LANG);
     localStorage.setItem("hora-janma", String(janma));

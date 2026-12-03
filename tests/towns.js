@@ -35,6 +35,19 @@ const check = (ok, m) => { if (!ok) { failures++; console.log("  FAIL " + m); } 
     return r.sunrise - raw.sunrise;
   });
   check(hyd === 0, "Hyderabad should use the standard offset only");
+  // "None" option: the reader's own offset moves sunrise/sunset and survives a reload
+  const none = await page.evaluate(() => {
+    const s = document.getElementById("city"), before = compute().sunrise + compute().off;
+    s.value = "-1"; s.dispatchEvent(new Event("change"));
+    const o = document.getElementById("offset"); o.value = "-20"; o.dispatchEvent(new Event("input"));
+    document.getElementById("apply").click();
+    const r = compute(), raw = daySun(2026, 12, 21, true);
+    return { last: s.options[s.options.length - 1].value, diff: r.sunrise - raw.sunrise, off: r.off, note: document.getElementById("cityNote").textContent, val: s.value };
+  });
+  check(none.last === "-1" && none.val === "-1", "None should be the last option and selectable");
+  check(none.off === 20 && none.diff === 0, "None: own offset should apply (off " + none.off + ")");
+  await page.evaluate(() => { save(); document.getElementById("city").value = "0"; loadPrefs(); });
+  check(await page.inputValue("#city") === "-1" && await page.inputValue("#offset") === "-20", "None and its offset should be kept on this device");
   check(errors.length === 0, "page errors: " + errors.join(" | "));
   await browser.close();
   console.log(failures ? `${failures} town check(s) failed` : "All town checks passed");

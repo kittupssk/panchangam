@@ -1,4 +1,4 @@
-// Town list: three groups, and towns in other states use their own latitude for sunrise/sunset.
+// Town list: two groups, and towns in other states use their own latitude for sunrise/sunset.
 const { chromium } = require("playwright");
 const path = require("path");
 let failures = 0;
@@ -14,7 +14,7 @@ const check = (ok, m) => { if (!ok) { failures++; console.log("  FAIL " + m); } 
   await page.fill("#date", "2026-12-21");
   await page.dispatchEvent("#date", "input");
   const groups = await page.evaluate(() => [...document.querySelectorAll("#city optgroup")].map((g) => g.children.length));
-  check(groups.length === 3 && groups.every((n) => n > 0), "town list should have 3 non-empty groups: " + groups.join(","));
+  check(groups.length === 2 && groups.every((n) => n > 0), "town list should have 2 non-empty groups: " + groups.join(","));
   check(await page.evaluate(() => document.querySelector("#city optgroup").children[0].textContent.startsWith("Rajahmundry")), "Rajahmundry should be first");
   const shown = (t) => page.evaluate((t) => {
     const i = TOWNS.findIndex((x) => x[0] === t), s = document.getElementById("city");

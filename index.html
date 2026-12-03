@@ -929,7 +929,7 @@ const I18N = {
     till: (t) => `<span class="when">${t}</span>`,
     purti: "పూర్తి",
     range: (a, b) => `సూర్యోదయం నుండి సూర్యోదయం · ${a} – ${b}`,
-    grpTe: "తెలుగు రాష్ట్రాలు", grpIn: "ఇతర రాష్ట్రాలు", grpAb: "ఇతర దేశాలు", latNote: " · సూర్యోదయ, సూర్యాస్తమయాలు ఈ ఊరి అక్షాంశంతో",
+    grpTe: "తెలుగు రాష్ట్రాలు", grpIn: "ఇతర రాష్ట్రాలు", latNote: " · సూర్యోదయ, సూర్యాస్తమయాలు ఈ ఊరి అక్షాంశంతో",
     stdOff: (a) => `నిర్ణీత ${a} ని॥`, stdOffYou: (a, b) => `నిర్ణీత ${a}, మీరు ${b}`,
     rel: (v) => v === 0 ? "రాజమండ్రి సమయమే" : `రాజమండ్రి కంటే ${Math.abs(v)} ని॥ ${v > 0 ? "ముందు" : "ఆలస్యం"}`,
     hm: (h, m) => `${h} గం ${m} ని`, ms: (m, s) => `${m} ని ${s} సె`,
@@ -998,7 +998,7 @@ const I18N = {
     till: (t) => `till <span class="when">${t}</span>`,
     purti: "all day",
     range: (a, b) => `sunrise to sunrise · ${a} – ${b}`,
-    grpTe: "Telugu states", grpIn: "Other states", grpAb: "Other countries", latNote: " · sunrise and sunset from this town's latitude",
+    grpTe: "Telugu states", grpIn: "Other states", latNote: " · sunrise and sunset from this town's latitude",
     stdOff: (a) => `Standard offset ${a} min`, stdOffYou: (a, b) => `Standard offset ${a}, you set ${b}`,
     rel: (v) => v === 0 ? "Same as Rajahmundry" : `${Math.abs(v)} min ${v > 0 ? "earlier" : "later"} than Rajahmundry`,
     hm: (h, m) => `${h}h ${m}m`, ms: (m, s) => `${m}m ${s}s`,
@@ -1471,7 +1471,7 @@ let manual = { sunrise: false, sunset: false };
 
 // "Desantara kalamu": minutes from Rajahmundry (+ earlier, - later), Telugu name as printed, approximate coordinates
 // [English, Telugu, standard offset (min, + = earlier than Rajahmundry), lat, lon, group]
-// group: te = Telugu states (offsets from the reference table), in = other Indian states, ab = other countries.
+// group: te = Telugu states (offsets from the reference table), in = other Indian states.
 // Offsets for added cities: 4 minutes per degree of longitude from Rajahmundry (81.78 E).
 const TOWNS = [
   ["Rajahmundry", "రాజమండ్రి", 0, 17.00, 81.80, "te"],
@@ -1532,12 +1532,10 @@ const TOWNS = [
   ["Pune", "పూనా", -31, 18.52, 73.86, "in"],
   ["Puri", "పూరి", 16, 19.81, 85.83, "in"],
   ["Rameswaram", "రామేశ్వరం", -11, 9.29, 79.31, "in"],
-  ["Rangoon (Yangon)", "రంగూన్", 54, 16.87, 96.20, "ab"],
   ["Repalle", "రేపల్లె", -4, 16.02, 80.83, "te"],
   ["Saluru", "సాలూరు", 5, 18.53, 83.21, "te"],
   ["Sattenapalli", "సత్తెనపల్లి", -7, 16.39, 80.15, "te"],
   ["Secunderabad", "సికింద్రాబాద్", -12, 17.44, 78.50, "te"],
-  ["Singapore", "సింగపూర్", 4, 1.35, 103.82, "ab"],
   ["Singareni", "సింగరేణి", -6, 17.59, 80.32, "te"],
   ["Sirpur", "సిర్పూరు", -9, 19.33, 79.47, "te"],
   ["Srikakulam", "శ్రీకాకుళం", 7, 18.30, 83.90, "te"],
@@ -1604,7 +1602,7 @@ function fillTowns() {
   const group = (g) => TOWNS.map((t, i) => i).filter((i) => i > 0 && TOWNS[i][T_GRP] === g)
     .sort((a, b) => townName(TOWNS[a]).localeCompare(townName(TOWNS[b]), LANG)).map(opt).join("");
   sel.innerHTML = `<optgroup label="${L().grpTe}">${opt(0)}${group("te")}</optgroup>` +
-    `<optgroup label="${L().grpIn}">${group("in")}</optgroup><optgroup label="${L().grpAb}">${group("ab")}</optgroup>`;
+    `<optgroup label="${L().grpIn}">${group("in")}</optgroup>`;
   if (keep !== "") sel.value = keep;
 }
 function townNote() {
@@ -1649,6 +1647,7 @@ function loadPrefs() {
   let s = null;
   try { s = JSON.parse(localStorage.getItem("hora-place") || "null"); } catch (e) {}
   try { $("adjAll").checked = !!JSON.parse(localStorage.getItem("hora-inputs") || "{}").adjAll; } catch (e) {}
+  if (s && s.name) { const k = TOWNS.findIndex((t) => t[0] === s.name); s.city = k >= 0 ? k : -1; } // saved index may predate list changes
   if (s && TOWNS[s.city]) {
     appliedOffset = typeof s.offset === "number" ? s.offset : TOWNS[s.city][T_OFF];
     $("offset").value = appliedOffset;
@@ -1667,7 +1666,7 @@ function loadPrefs() {
 }
 function save() {
   try {
-    localStorage.setItem("hora-place", JSON.stringify({ city: +$("city").value, offset: appliedOffset }));
+    localStorage.setItem("hora-place", JSON.stringify({ city: +$("city").value, name: TOWNS[+$("city").value][0], offset: appliedOffset }));
     localStorage.setItem("hora-inputs", JSON.stringify({ adjAll: $("adjAll").checked }));
     localStorage.setItem("hora-lang", LANG);
     localStorage.setItem("hora-janma", String(janma));

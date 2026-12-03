@@ -474,7 +474,7 @@ button.mini { padding: 3px 10px; font-size: 0.8rem; }
         <small id="cityNote"></small>
       </div>
       <div class="field wide">
-        <label for="offset" data-i18n="offset">రాజమండ్రి నుండి దేశాంతరం (ని॥)</label>
+        <label for="offset" data-i18n="offset">రాజమండ్రి నుండి దేశాంతరం (ని)</label>
         <div class="offset-row">
           <input type="number" id="offset" step="1" inputmode="numeric" required>
           <button type="button" id="apply" data-i18n="recalc" disabled>మళ్ళీ లెక్కించు</button>
@@ -782,7 +782,7 @@ const HORA_FX = {
       "A fierce hora; keep away from auspicious work, arguments and quarrels. Suits buying land, construction, mechanical, electrical or fire-related work, sports, competitive exams and tasks needing courage."
   ],
 };
-const HORA_TITLE = { te: ["సూర్యహోర", "శుక్రహోర", "బుధ హోర", "చంద్ర హోర", "శని హోర", "గురు హోర", "కుజ హోర"], en: ["Surya hora", "Sukra hora", "Budha hora", "Chandra hora", "Sani hora", "Guru hora", "Kuja hora"] };
+const HORA_TITLE = { te: ["సూర్య హోర", "శుక్ర హోర", "బుధ హోర", "చంద్ర హోర", "శని హోర", "గురు హోర", "కుజ హోర"], en: ["Surya hora", "Sukra hora", "Budha hora", "Chandra hora", "Sani hora", "Guru hora", "Kuja hora"] };
 const HORA_ORDER = [0, 1, 2, 3, 4, 5, 6];
 const HORA_INTRO = {
   te: [
@@ -799,13 +799,13 @@ const HORA_INTRO = {
 
 // Taras 1-9
 const TARA_NAME = {
-  te: ["జన్మతార", "సంపత్తార", "విపత్తార", "క్షేమతార", "ప్రత్యక్తార", "సాధనతార", "నైధనతార", "మిత్రతార", "పరమమిత్రతార"],
+  te: ["జన్మ తార", "సంపత్ తార", "విపత్ తార", "క్షేమ తార", "ప్రత్యక్ తార", "సాధన తార", "నైధన తార", "మిత్ర తార", "పరమమిత్ర తార"],
   en: ["Janma tara", "Sampat tara", "Vipat tara", "Kshema tara", "Pratyak tara", "Sadhana tara", "Naidhana tara", "Mitra tara", "Parama Mitra tara"],
 };
 // Tara lords as given in the Telugu panchangam tradition used for this page; some panchangams list a different set.
 const TARA_LORD = {
   te: ["రవి", "బుధుడు", "రాహువు", "గురుడు", "కేతువు", "చంద్రుడు", "శని", "శుక్రుడు", "కుజుడు"],
-  en: ["Ravi (Sun)", "Budha (Mercury)", "Rahu", "Guru (Jupiter)", "Ketu", "Chandra (Moon)", "Shani (Saturn)", "Shukra (Venus)", "Kuja (Mars)"],
+  en: ["Surya (Sun)", "Budha (Mercury)", "Rahu", "Guru (Jupiter)", "Ketu", "Chandra (Moon)", "Sani (Saturn)", "Sukra (Venus)", "Kuja (Mars)"],
 };
 const taraFx = (k, i) => `${k === "te" ? "అధిపతి" : "Lord"}: ${TARA_LORD[k][i]}. ${TARA_FX[k][i]}`;
 const TARA_GOOD = [false, true, false, true, false, true, false, true, true];
@@ -836,14 +836,14 @@ const TARA_FX = {
 };
 const TARA_INTRO = {
   te: "మీ జన్మ నక్షత్రం (లేదా నామ నక్షత్రం) నుండి ఆ రోజు నక్షత్రం వరకు, రెండింటినీ కలిపి లెక్కించి 9తో భాగించండి. శేషం తారను తెలుపుతుంది (శేషం 0 అయితే 9). 27 నక్షత్రాలలో ఈ తొమ్మిది తారలు మూడు సార్లు (మూడు నవకాలుగా) వస్తాయి. సంపత్ (2), క్షేమ (4), సాధన (6), మిత్ర (8), పరమమిత్ర (9) తారలు శుభం; విపత్ (3), ప్రత్యక్ (5), నైధన (7) అశుభం; జన్మ తార (1) మధ్యమం. తారాధిపతుల విషయంలో పంచాంగాల మధ్య భేదాలున్నాయి; కొన్నిటిలో జన్మ–శని, సంపత్–గురు, విపత్–కుజ… క్రమం కనిపిస్తుంది. (కింది ఫలితాలు పలు పంచాంగాలు, జ్యోతిష వనరులలో చెప్పిన దాని సారాంశం.)",
-  en: "Count from your birth (or name) nakshatra to the day's nakshatra, counting both, and divide by 9. The remainder gives the tara (a remainder of 0 means 9). Across the 27 nakshatras the nine taras come three times (three navakams). Sampat (2), Kshema (4), Sadhana (6), Mitra (8) and Parama Mitra (9) are auspicious; Vipat (3), Pratyak (5) and Naidhana (7) are inauspicious; Janma (1) is middling. Panchangams differ on the tara lords; some give Janma–Shani, Sampat–Guru, Vipat–Kuja and so on. (The results below summarise what several panchangams and astrology references say.)",
+  en: "Count from your birth (or name) nakshatra to the day's nakshatra, counting both, and divide by 9. The remainder gives the tara (a remainder of 0 means 9). Across the 27 nakshatras the nine taras come three times (three navakams). Sampat (2), Kshema (4), Sadhana (6), Mitra (8) and Parama Mitra (9) are auspicious; Vipat (3), Pratyak (5) and Naidhana (7) are inauspicious; Janma (1) is middling. Panchangams differ on the tara lords; some give Janma–Sani, Sampat–Guru, Vipat–Kuja and so on. (The results below summarise what several panchangams and astrology references say.)",
 };
 const TARA_RULE = {
-  te: "ముహూర్తాలకు వీటిని పూర్తిగా విడిచిపెట్టాలి: మొదటి నవకంలోని జన్మ తార, రెండవ నవకంలోని విపత్తార, మూడవ నవకంలోని ప్రత్యక్తార, ఏ నవకంలో వచ్చినా నైధన తార. ఈ తారలు మిగిలిన నవకాలలో వచ్చినప్పుడు, పైన చెప్పిన దానంతో శాంతి చేసుకొని పని చేయవచ్చని చెబుతారు. తారాబలం ముహూర్తంలో ఒక అంశం మాత్రమే; తిథి, వారం, లగ్నం వంటివి కూడా చూడాలి.",
+  te: "ముహూర్తాలకు వీటిని పూర్తిగా విడిచిపెట్టాలి: మొదటి నవకంలోని జన్మ తార, రెండవ నవకంలోని విపత్ తార, మూడవ నవకంలోని ప్రత్యక్ తార, ఏ నవకంలో వచ్చినా నైధన తార. ఈ తారలు మిగిలిన నవకాలలో వచ్చినప్పుడు, పైన చెప్పిన దానంతో శాంతి చేసుకొని పని చేయవచ్చని చెబుతారు. తారాబలం ముహూర్తంలో ఒక అంశం మాత్రమే; తిథి, వారం, లగ్నం వంటివి కూడా చూడాలి.",
   en: "For muhurthams these are avoided completely: Janma tara in the first navakam, Vipat tara in the second, Pratyak tara in the third, and Naidhana tara in any navakam. When these taras fall in the other navakams, work can go ahead after the remedy donation listed above. Tarabalam is only one part of a muhurtham; tithi, weekday, lagna and the rest also matter.",
 };
 const MASA_RULE = {
-  te: "శుద్ధ పాడ్యమి మొదలయ్యే సమయంలో ఏ నక్షత్రం ఉందో, ఆ నక్షత్రం నుండి మీ నక్షత్రం వరకు లెక్కించి, వచ్చిన సంఖ్యను 9తో భాగించండి. మిగిలిన శేషాన్ని బట్టి ఫలితం: 1. ప్రయాణం 2. మృష్టాన్న భోజనం 3. తనుతాపం 4. శౌర్యం 5. విద్య 6. వస్త్ర లాభం 7. శోకం 8. అనంత పుణ్యం 9. మహాఫలం.",
+  te: "శుక్ల పాడ్యమి మొదలయ్యే సమయంలో ఏ నక్షత్రం ఉందో, ఆ నక్షత్రం నుండి మీ నక్షత్రం వరకు లెక్కించి, వచ్చిన సంఖ్యను 9తో భాగించండి. మిగిలిన శేషాన్ని బట్టి ఫలితం: 1. ప్రయాణం 2. మృష్టాన్న భోజనం 3. తనుతాపం 4. శౌర్యం 5. విద్య 6. వస్త్ర లాభం 7. శోకం 8. అనంత పుణ్యం 9. మహాఫలం.",
   en: "Count from the nakshatra running when Shukla Padyami begins up to your own nakshatra, and divide the number by 9. The remainder gives: 1. travel 2. a fine meal 3. bodily suffering 4. valour 5. learning 6. gain of clothes 7. sorrow 8. endless merit 9. great results.",
 };
 const MASA_FX = {
@@ -888,7 +888,7 @@ Sunset: 5:29 PM`;
 const isPasteSample = (v) => [PASTE_SAMPLE, PASTE_SAMPLE_EN].some((x) => x.trim() === v.replace(/\r/g, "").trim());
 const I18N = {
   te: {
-    title: "పంచాంగం - హోర చక్రం", date: "తేదీ", town: "మీ ఊరు", offset: "రాజమండ్రి నుండి దేశాంతరం (ని॥)", recalc: "మళ్ళీ లెక్కించు",
+    title: "పంచాంగం - హోర చక్రం", date: "తేదీ", town: "మీ ఊరు", offset: "రాజమండ్రి నుండి దేశాంతరం (ని)", recalc: "మళ్ళీ లెక్కించు",
     sunrise: "సూర్యోదయం", sunset: "సూర్యాస్తమయం", useCalc: "లెక్కించిన సమయం వాడు", jump: "ప్రస్తుత హోర చూపు",
     panch: "పంచాంగం", tithi: "తిథి", nak: "నక్షత్రం", varj: "వర్జ్యం", dur: "దుర్ముహూర్తం",
     adjAll: "తిథి, నక్షత్ర, వర్జ్యాలకు కూడా దేశాంతరం కలుపు", dayH: "పగటి హోరలు", nightH: "రాత్రి హోరలు",
@@ -915,21 +915,21 @@ const I18N = {
     gsNoDur: "దుర్ముహూర్తం ఉన్న సమయం వదిలేయి", gsNoVarj: "వర్జ్యం ఉన్న సమయం వదిలేయి", gsNoYama: "యమగండం ఉన్న సమయం వదిలేయి", gsNoRahu: "రాహుకాలం ఉన్న సమయం వదిలేయి",
     gsAll: "అన్నీ", gsNone: "ఏదీ వద్దు", gsReset: "సాధారణ నియమాలు",
     gsApply: "వర్తింపజేయి", gsPending: "మార్పులు అమలు కావడానికి ‘వర్తింపజేయి’ నొక్కండి", gsApplied: "నియమాలు వర్తింపజేయబడ్డాయి",
-    gnIntro: (own) => `క్రింది నియమాలన్నీ ఒకేసారి వర్తించే సమయాలను శుభ సమయాలుగా చూపుతాము. ${own ? "ఇవి మీరు ఎంచుకున్న నియమాలు" : "ఇవి సాధారణ నియమాలు"}; వీటిని ‘శుభ సమయాల నియమాలు’ విభాగంలో మార్చుకోవచ్చు:`,
+    gnIntro: (own) => `కింది నియమాలన్నీ ఒకేసారి వర్తించే సమయాలను శుభ సమయాలుగా చూపుతాము. ${own ? "ఇవి మీరు ఎంచుకున్న నియమాలు" : "ఇవి సాధారణ నియమాలు"}; వీటిని ‘శుభ సమయాల నియమాలు’ విభాగంలో మార్చుకోవచ్చు:`,
     gnHora: (l) => `<b>హోర:</b> ${l} హోరలు.`, gnTithi: (l) => `<b>తిథి:</b> ${l}.`, gnTara: (l) => `<b>తారాబలం:</b> జన్మ నక్షత్రం నుండి ${l}. జన్మ నక్షత్రం ఎంచుకుంటేనే ఈ నియమం వర్తిస్తుంది.`,
     gnNo: (l) => `${l.join(", ")} లేని సమయం.`,
     gnAllT: "అన్ని తిథులు", gnNone: "ఏదీ ఎంచుకోలేదు – శుభ సమయాలు చూపబడవు", gnMin: (m) => `కనీసం ${m} నిమిషాలు ఉండే సమయాలు మాత్రమే చూపబడతాయి.`,
     cleanNo: (l) => `${l.join(", ")} ${l.length > 1 ? "లేవు" : "లేదు"}`,
     noteTitle: "దేశాంతర కాలము",
-    note: "భూమి పడమర నుండి తూర్పుకు తిరుగుతుంది కాబట్టి తూర్పున ఉన్న ఊర్లలో సూర్యుడు ముందుగా, పడమర ఊర్లలో ఆలస్యంగా ఉదయిస్తాడు; రేఖాంశంలో ఒక్కో డిగ్రీకి సుమారు 4 నిమిషాల తేడా. ఈ తేడాయే దేశాంతరం. ఈ పేజీలో రాజమండ్రి ప్రామాణికం: ‘+’ అంటే రాజమండ్రి కంటే ముందు, ‘−’ అంటే ఆలస్యం. ఉదాహరణకు రాజమండ్రిలో సూర్యోదయం ఉ.\u00a06.20 అయిన రోజు విశాఖపట్నంలో (+6 ని॥) ఉ.\u00a06.14కి, హైదరాబాద్‌లో (−13 ని॥) ఉ.\u00a06.33కి సూర్యోదయం అవుతుంది. తెలుగు రాష్ట్రాల ఊర్లకు ఈ సులభ పద్ధతినే వాడతాం; దూరంగా ఉండే ఇతర రాష్ట్రాల ఊర్లకు అక్షాంశం వల్ల వచ్చే తేడా కూడా కలిపి, ఆ ఊరి సూర్యోదయ, సూర్యాస్తమయాలు లెక్కిస్తాం.",
+    note: "భూమి పడమర నుండి తూర్పుకు తిరుగుతుంది కాబట్టి తూర్పున ఉన్న ఊర్లలో సూర్యుడు ముందుగా, పడమర ఊర్లలో ఆలస్యంగా ఉదయిస్తాడు; రేఖాంశంలో ఒక్కో డిగ్రీకి సుమారు 4 నిమిషాల తేడా. ఈ తేడాయే దేశాంతరం. ఈ పేజీలో రాజమండ్రి ప్రామాణికం: ‘+’ అంటే రాజమండ్రి కంటే ముందు, ‘−’ అంటే ఆలస్యం. ఉదాహరణకు రాజమండ్రిలో సూర్యోదయం ఉ.\u00a06.20 అయిన రోజు విశాఖపట్నంలో (+6 ని) ఉ.\u00a06.14కి, హైదరాబాద్‌లో (−13 ని) ఉ.\u00a06.33కి సూర్యోదయం అవుతుంది. తెలుగు రాష్ట్రాల ఊర్లకు ఈ సులభ పద్ధతినే వాడతాం; దూరంగా ఉండే ఇతర రాష్ట్రాల ఊర్లకు అక్షాంశం వల్ల వచ్చే తేడా కూడా కలిపి, ఆ ఊరి సూర్యోదయ, సూర్యాస్తమయాలు లెక్కిస్తాం.",
     noteWhen: "దేశాంతరము సూర్యోదయ, సూర్యాస్తమయ, హోర, దుర్ముహూర్త, రాహుకాల, యమగండ, అభిజిత్ ముహూర్త, లగ్న సమయములకు కలుపబడును; ఇవి ఆ ఊరి సూర్యోదయమును బట్టి మారును. తిథి, నక్షత్ర, వర్జ్య, అమృతకాల, యోగ, కరణ సమయములకు కలుపబడదు; ఇవి ఆకాశములో సూర్య చంద్రుల స్థితిని బట్టి ఏర్పడును గనుక అన్ని ఊర్లలో ఒకే క్షణమున మారును. కావలసినచో పైన గల గడిని ఎంచి వీటికి కూడా కలుపుకొనవచ్చును.",
     vara: (v, l, wd) => `వారం: <b>${v}</b> (${VASARA[wd]}) · మొదటి హోర ${l}`,
     till: (t) => `<span class="when">${t}</span>`,
     purti: "పూర్తి",
-    range: (a, b) => `సూర్యోదయం నుండి సూర్యోదయం · ${a} – ${b}`,
+    range: (a, b) => `సూర్యోదయం నుండి సూర్యోదయం · ${a} ల ${b}`,
     grpTe: "తెలుగు రాష్ట్రాలు", grpIn: "ఇతర రాష్ట్రాలు", latNote: " · సూర్యోదయ, సూర్యాస్తమయాలు ఈ ఊరి అక్షాంశంతో",
-    stdOff: (a) => `నిర్ణీత ${a} ని॥`, stdOffYou: (a, b) => `నిర్ణీత ${a}, మీరు ${b}`,
-    rel: (v) => v === 0 ? "రాజమండ్రి సమయమే" : `రాజమండ్రి కంటే ${Math.abs(v)} ని॥ ${v > 0 ? "ముందు" : "ఆలస్యం"}`,
+    stdOff: (a) => `నిర్ణీత ${a} ని`, stdOffYou: (a, b) => `నిర్ణీత ${a}, మీరు ${b}`,
+    rel: (v) => v === 0 ? "రాజమండ్రి సమయమే" : `రాజమండ్రి కంటే ${Math.abs(v)} ని ${v > 0 ? "ముందు" : "ఆలస్యం"}`,
     hm: (h, m) => `${h} గం ${m} ని`, ms: (m, s) => `${m} ని ${s} సె`,
     curTill: (l, t) => `${l} · ${t} వరకు`,
     cardLbl: (day, n) => `ప్రస్తుత హోర · ${day ? "పగటి" : "రాత్రి"} హోర ${n}`,
@@ -945,7 +945,7 @@ const I18N = {
     parsedOk: (d) => `${d} కి వివరాలు భద్రపరచబడ్డాయి:`, parseFail: "సందేశంలో తేదీ కనిపించలేదు. సందేశం మొత్తాన్ని అతికించండి.", cleared: "ఈ తేదీకి అతికించిన వివరాలు తొలగించబడ్డాయి. లెక్కించిన విలువలు చూపబడుతున్నాయి.",
     goodTitle: "శుభ సమయాలు", noGood: "ఈ రోజు శుభ సమయాలు లేవు", goodNow: "శుభ సమయం",
     goodRule: "గురు, శుక్ర, బుధ, చంద్ర హోరలు · దుర్ముహూర్తం, వర్జ్యం లేని సమయం · తారాబలం 2, 4, 6, 8, 9",
-    needJanma: "తారాబలం కూడా చూడాలంటే క్రింద జన్మ నక్షత్రం ఎంచుకోండి.",
+    needJanma: "తారాబలం కూడా చూడాలంటే కింద జన్మ నక్షత్రం ఎంచుకోండి.",
     goodTotalF: (n, m) => `${n} సమయాలు · మొత్తం ${Math.floor(m / 60)} గం ${pad(Math.round(m % 60))} ని`,
     minsF: (m) => `${Math.round(m)} ని`,
     tenDays: (d) => `${pad(d.D)}/${pad(d.M)} నుండి 10 రోజుల పంచాంగం`, srS: "సూ.ఉ", ssS: "సూ.అ", varaS: ["ఆది", "సోమ", "మంగళ", "బుధ", "గురు", "శుక్ర", "శని"], today: "ఈ రోజు",
@@ -954,7 +954,7 @@ const I18N = {
     guideRef: "సూచనలు",
     horaRef: "హోరాధిపతులు - ఫలితాలు", taraRef: "తారలు, అధిపతులు - ఫలితాలు, శాంతులు", masaRef: "మాసఫలం చూసే పద్ధతి",
     count: (n, nav) => `జన్మ నక్షత్రం నుండి ${n}వ నక్షత్రం · ${nav}వ నవకం`,
-    padyami: (d, t, nk) => `శుద్ధ పాడ్యమి ప్రవేశం ${d} ${t} · ${nk} నక్షత్రం`,
+    padyami: (d, t, nk) => `శుక్ల పాడ్యమి ప్రవేశం ${d} ${t} · ${nk} నక్షత్రం`,
   },
   en: {
     title: "Panchangam - Hora Chakram", date: "Date", town: "Your town", offset: "Offset from Rajahmundry (min)", recalc: "Recalculate",
@@ -965,8 +965,8 @@ const I18N = {
     calc: "Calculated", entered: "Entered by you",
     dayLen: "Day length", dayHora: "Day hora duration", nightHora: "Night hora duration", curHora: "Current hora", notIn: "Not in this chart",
     varaL: "Varam", srL: "Sunrise", ssL: "Sunset",
-    moodh: "Moudhyam", moodhName: { guru: "Guru moudhyam", sukra: "Sukra moudhyam" }, moodhNone: "none",
-    moodhRange: (a, b) => `from ${a} to ${b}`, moodhNext: (a, b) => `next from ${a} to ${b}`,
+    moodh: "Moudhyam", moodhName: { guru: "Guru moudhyam", sukra: "Sukra moudhyam" }, moodhNone: "None",
+    moodhRange: (a, b) => `From ${a} to ${b}`, moodhNext: (a, b) => `Next from ${a} to ${b}`,
     yoga: "Yogam", karana: "Karanam", rahu: "Rahu kalam", sunRasi: "Surya rashi", moonRasi: "Chandra rashi",
     amrit: "Amrutakalam", yama: "Yamagandam", noAmrit: "No Amrutakalam today",
     abhijit: "Abhijit muhurtham", abhLagna: "Abhijit lagnam", abhS: "Abhijit",
@@ -974,7 +974,7 @@ const I18N = {
     errFill: "Fill in the date, sunrise, sunset and town offset.", errSet: "Sunset must be later than sunrise. Check the sunset time.",
     discTitle: "Important Note",
     discHow: "All times on this page are calculated with Surya Siddhanta mathematics, fitted to Rajahmundry reference times. For other towns the desantara minutes are applied. Sunrise and sunset use the Sun's centre. Some times may differ from other panchangams by a few minutes. These times follow the traditional Surya Siddhanta method, so tithi, nakshatra and other times can differ by a few minutes, occasionally more, from websites and apps that use modern astronomical (drik) calculation. For towns in other states, sunrise and sunset are worked out from the town's own latitude and longitude.",
-    discAdvice: "Important note: all information on this page is for reference only. For auspicious events, functions and muhurtams, please consult your siddhanti or pandit.",
+    discAdvice: "Important Note: All Information On This Page Is For Reference Only. For Auspicious Events, Functions And Muhurthams, Please Consult Your Siddhanti Or Pandit.",
     goodNoteTitle: "Good times (green bars on the hora band)",
     goodSetTitle: "Good-time rules",
     gsHint: "Choose the rules for the green good-time bars, then press Apply. A time is shown as good only when everything you choose holds at once. Your choices are saved on this device.",
@@ -992,7 +992,7 @@ const I18N = {
     noteTitle: "Town offset (desantara)",
     note: "The Earth turns from west to east, so the Sun rises earlier in towns to the east and later in towns to the west: about 4 minutes for each degree of longitude. This difference is the desantara. This page uses Rajahmundry as the standard: ‘+’ means earlier than Rajahmundry, ‘−’ later. For example, on a day when sunrise at Rajahmundry is 06:20\u00a0AM, it is 06:14\u00a0AM at Visakhapatnam (+6 min) and 06:33\u00a0AM at Hyderabad (−13 min). Towns in the Telugu states use this simple method; for the more distant towns in other states, the difference caused by latitude is included too, so their own sunrise and sunset are used.",
     noteWhen: "The offset is applied to sunrise, sunset, horas, durmuhurtham, Rahu kalam, Yamagandam, Abhijit muhurtham and lagnam, because these depend on the sunrise of the place. It is not applied to tithi, nakshatra, varjyam, amrutakalam, yogam and karanam, because they depend on the Sun and Moon positions in the sky and change at the same instant in every town. If you wish, tick the box above to apply it to these as well.",
-    vara: (v, l) => `Vara: <b>${v}</b> · first hora ${l}`,
+    vara: (v, l) => `Varam: <b>${v}</b> · first hora ${l}`,
     till: (t) => `till <span class="when">${t}</span>`,
     purti: "all day",
     range: (a, b) => `sunrise to sunrise · ${a} – ${b}`,
@@ -1180,15 +1180,15 @@ const GUIDE = {
       "title": "ప్రయాణానికి శుభ సమయాలు",
       "paras": [
         [
-          "శుభ నక్షత్రాలు :-",
+          "శుభ నక్షత్రాలు :",
           "అశ్విని, మృగశిర, పునర్వసు, పుష్యమి, హస్త, అనూరాధ, శ్రవణం, ధనిష్ఠ, రేవతి ప్రయాణానికి ఉత్తమం. భరణి, కృత్తిక, ఆర్ద్ర, ఆశ్లేష, జ్యేష్ఠ, మూల నక్షత్రాలలో, మీ జన్మ నక్షత్రం రోజున దూర ప్రయాణం మొదలుపెట్టవద్దు."
         ],
         [
-          "శుభ తిథులు :-",
+          "శుభ తిథులు :",
           "రెండు పక్షాలలోని విదియ, తదియ, పంచమి, సప్తమి, దశమి, ఏకాదశి, త్రయోదశి; బహుళ పాడ్యమి కూడా మంచిది."
         ],
         [
-          "శుభ వారాలు, హోరలు :-",
+          "శుభ వారాలు, హోరలు :",
           "సోమ, బుధ, గురు, శుక్రవారాలు; గురు, శుక్ర, బుధ, చంద్ర హోరలు. రాహుకాలం, వర్జ్యం, దుర్ముహూర్తం, విష్టి (భద్ర) కరణం ఉన్నప్పుడు బయలుదేరవద్దు."
         ]
       ],
@@ -1284,15 +1284,15 @@ const GUIDE = {
       "title": "Good times for travel",
       "paras": [
         [
-          "Good nakshatras :-",
+          "Good nakshatras:",
           "Ashwini, Mrigashira, Punarvasu, Pushyami, Hasta, Anuradha, Shravanam, Dhanishta and Revati are best for travel. Do not start a long journey in Bharani, Krittika, Ardra, Ashlesha, Jyeshtha or Moola, or on the day of your own birth nakshatra."
         ],
         [
-          "Good tithis :-",
-          "Vidiya, Tadiya, Panchami, Saptami, Dashami, Ekadashi and Trayodashi of both pakshas; Bahula Padyami is good too."
+          "Good tithis:",
+          "Dwitiya, Tritiya, Panchami, Saptami, Dashami, Ekadashi and Trayodashi of both pakshas; Bahula Padyami is good too."
         ],
         [
-          "Good weekdays and horas :-",
+          "Good weekdays and horas:",
           "Somavara (Mon), Budhavara (Wed), Guruvara (Thu) and Sukravara (Fri); the Guru, Sukra, Budha and Chandra horas. Do not set out during Rahu kalam, Varjyam, Durmuhurtham or Vishti (Bhadra) karanam."
         ]
       ],
@@ -1347,23 +1347,23 @@ const GUIDE = {
       "title": "Good times for household matters",
       "list": [
         [
-          "To buy or start using a new vehicle :",
-          "Punarvasu, Swati, Shravanam, Dhanishta and Shatabhisham are best; Ashwini, Rohini, Mrigashira, Pushyami, Hasta, Chitta, Anuradha and Revati are also good. Monday, Wednesday, Thursday and Friday; the Budha, Guru and Sukra horas. Avoid the rikta tithis (Chavithi, Navami, Chaturdashi), Amavasya and Rahu kalam."
+          "To buy or start using a new vehicle:",
+          "Punarvasu, Swati, Shravanam, Dhanishta and Shatabhisham are best; Ashwini, Rohini, Mrigashira, Pushyami, Hasta, Chitta, Anuradha and Revati are also good. Monday, Wednesday, Thursday and Friday; the Budha, Guru and Sukra horas. Avoid the rikta tithis (Chaturthi, Navami, Chaturdashi), Amavasya and Rahu kalam."
         ],
         [
-          "To buy or register a house or land :",
+          "To buy or register a house or land:",
           "The fixed nakshatras Rohini, Uttara, Uttarashadha and Uttarabhadra are best; Mrigashira, Pushyami, Chitta, Swati, Anuradha, Dhanishta, Shatabhisham and Revati are also good. Monday, Wednesday, Thursday, Friday and Shukla paksha are good. Avoid registering on rikta tithis, Amavasya or Purnima."
         ],
         [
-          "To buy gold, jewellery or valuables :",
+          "To buy gold, jewellery or valuables:",
           "Thursday and Friday, and the Guru and Sukra horas, are good. Pushyami nakshatra, especially Pushyami on a Thursday (Guru Pushya yoga), is highly prized."
         ],
         [
-          "To begin study, a new skill or writing :",
-          "Wednesday and Thursday, the Budha and Guru horas, and the Shukla paksha Vidiya, Tadiya, Panchami, Saptami, Dashami, Ekadashi and Trayodashi are good."
+          "To begin study, a new skill or writing:",
+          "Wednesday and Thursday, the Budha and Guru horas, and the Shukla paksha Dwitiya, Tritiya, Panchami, Saptami, Dashami, Ekadashi and Trayodashi are good."
         ],
         [
-          "To join a job or start a business :",
+          "To join a job or start a business:",
           "Guru hora is best; Budha, Sukra and Chandra horas are also good. Better still if your tara that day is Sampat, Kshema, Sadhana, Mitra or Parama Mitra."
         ]
       ]
@@ -1372,11 +1372,11 @@ const GUIDE = {
       "title": "Everyday matters",
       "list": [
         [
-          "Wearing new clothes or jewellery for the first time :",
+          "Wearing new clothes or jewellery for the first time:",
           "Wednesday, Thursday and Friday are good. Ashwini, Rohini, Pushyami, Hasta, Chitta, Swati, Anuradha, Uttara, Uttarashadha, Uttarabhadra and Revati are favourable; avoid Bharani and Krittika. For gold jewellery, Thursday and Guru hora; for diamonds, silver and adornments, Friday and Sukra hora are best. The custom is to wear them first on a festival day, after placing them before the deity."
         ],
         [
-          "Borrowing and lending money :",
+          "Borrowing and lending money:",
           "Do not take a loan on a Tuesday; but Tuesday is said to be good for repaying one. Wednesday is good for borrowing, but do not lend money on a Wednesday. Avoid money dealings on Sankranti, in Vriddhi yoga, on your birth nakshatra and after sunset."
         ]
       ],
@@ -1401,10 +1401,10 @@ function fillJanma() {
 function buildRefs() {
   const k = LANG;
   $("horaRefBody").innerHTML = HORA_INTRO[k].map((p) => `<p class="muted">${p}</p>`).join("") +
-    HORA_ORDER.map((i, n) => `<p><b>${n + 1}. ${HORA_TITLE[k][i]} :</b> ${HORA_FX[k][i]}</p>`).join("");
+    HORA_ORDER.map((i, n) => `<p><b>${n + 1}. ${HORA_TITLE[k][i]}${k === "te" ? " :" : ":"}</b> ${HORA_FX[k][i]}</p>`).join("");
   $("taraRefBody").innerHTML = `<p class="muted">${TARA_INTRO[k]}</p>` +
-    TARA_NAME[k].map((t, i) => `<p><b>${i + 1}. ${t} :-</b> ${taraFx(k, i)}</p>`).join("") +
-    `<p>${TARA_RULE[k]}</p><p><b>10. ${L().masaRef} :-</b> ${MASA_RULE[k]}</p>`;
+    TARA_NAME[k].map((t, i) => `<p><b>${i + 1}. ${t}${k === "te" ? " :" : ":"}</b> ${taraFx(k, i)}</p>`).join("") +
+    `<p>${TARA_RULE[k]}</p><p><b>10. ${L().masaRef}${k === "te" ? " :" : ":"}</b> ${MASA_RULE[k]}</p>`;
   $("guideRefBody").innerHTML = guideHTML(k);
 }
 function taraOf(nak) {
@@ -1705,16 +1705,17 @@ function tePre(mod) {
 // "+1" only for times past the next sunrise (a time before it belongs to the same Hindu day)
 const teShift = (f) => (f.shift > 0 && f.mod >= TE_SUNRISE) || f.shift > 1 ? ` <span class="plus">(+${f.shift})</span>` : f.shift < 0 ? ` <span class="plus">(${f.shift})</span>` : "";
 const isTe = () => LANG === "te";
+const rngT = (a, b) => isTe() ? `${a} ల ${b}` : `${a} – ${b}`;
 function rangeHTML(a, b, bare) {
   if (!isTe()) return bare ? `${bareTime(a)} – ${bareTime(b)}` : `${shortHTML(a)} – ${shortHTML(b)}`;
   const fa = fmt(a, false), fb = fmt(b, false), pa = tePre(fa.mod), pb = tePre(fb.mod);
   return `${pa}\u00a0${fa.te}${bare ? "" : teShift(fa)} ల ${fb.te}${bare ? "" : teShift(fb)}`;
 }
 const shiftHTML = (f) => f.shift > 0 ? ` <span class="plus">(+${f.shift})</span>` : f.shift < 0 ? ` <span class="plus">(${f.shift})</span>` : "";
-function timeHTML(mins) { const f = fmt(mins, true); return isTe() ? `${tePre(f.mod)}\u00a0${f.te}<span class="s">:${f.sec}</span>${teShift(f)}` : `${f.hm}<span class="s">:${f.sec}</span> <span class="s">${f.ap}</span>${shiftHTML(f)}`; }
+function timeHTML(mins) { const f = fmt(mins, true); return isTe() ? `${tePre(f.mod)}\u00a0${f.te}<span class="s">.${f.sec}</span>${teShift(f)}` : `${f.hm}<span class="s">:${f.sec}</span> <span class="s">${f.ap}</span>${shiftHTML(f)}`; }
 function shortHTML(mins) { const f = fmt(mins, false); return isTe() ? `${tePre(f.mod)}\u00a0${f.te}${teShift(f)}` : `${f.hm} ${f.ap}${shiftHTML(f)}`; }
 const teShiftText = (f) => (f.shift > 0 && f.mod >= TE_SUNRISE) || f.shift > 1 ? `\u00a0(+${f.shift})` : "";
-function plain(mins) { const f = fmt(mins, true); return isTe() ? `${tePre(f.mod)}\u00a0${f.te}:${f.sec}${teShiftText(f)}` : `${f.hm}:${f.sec} ${f.ap}${f.shift > 0 ? " (+1)" : ""}`; }
+function plain(mins) { const f = fmt(mins, true); return isTe() ? `${tePre(f.mod)}\u00a0${f.te}.${f.sec}${teShiftText(f)}` : `${f.hm}:${f.sec} ${f.ap}${f.shift > 0 ? " (+1)" : ""}`; }
 function plainShort(mins) { const f = fmt(mins, false); return isTe() ? `${tePre(f.mod)}\u00a0${f.te}${teShiftText(f)}` : `${f.hm} ${f.ap}${f.shift > 0 ? " (+1)" : ""}`; }
 const bandTime = (mins) => { const f = fmt(mins, false); return isTe() ? f.te : f.hm.replace(/^0/, ""); };
 const bareTime = (mins) => { const f = fmt(mins, false); return isTe() ? `${tePre(f.mod)}\u00a0${f.te}` : `${f.hm} ${f.ap}`; };
@@ -1898,7 +1899,7 @@ function moodhamHTML(dayStart, dayEnd) {
     const cur = MOODHAM[k].find(([a, b]) => a < dayEnd && b > dayStart);
     if (cur) return `${name}<span>${L().moodhRange(w(cur[0]), w(cur[1]))}</span>`;
     const next = MOODHAM[k].find(([a]) => a >= dayEnd);
-    return `${name}<span>${L().moodhNone}</span>${next ? `<span class="muted">· ${L().moodhNext(w(next[0]), w(next[1]))}</span>` : ""}`;
+    return `${name}<span>${L().moodhNone}</span>${next ? `<span class="muted">${L().moodhNext(w(next[0]), w(next[1]))}</span>` : ""}`;
   });
 }
 
@@ -2140,13 +2141,13 @@ function pasteSummary(p) {
   if (p.sr !== null || p.ss !== null) rows.push(`${L().srS}: ${p.sr !== null ? t(p.sr) : "–"} · ${L().ssS}: ${p.ss !== null ? t(p.ss) : "–"}`);
   if (p.tithi.length) rows.push(`${L().tithi}: ${p.tithi.map((x) => `${x.v === 15 ? (isTe() ? "పౌర్ణమి" : "Purnima") : x.v === 30 ? (isTe() ? "అమావాస్య" : "Amavasya") : tithiName((p.bahula ? 15 : 0) + x.v - 1)} ${t(x.end)}`).join(", ")}`);
   if (p.nak.length) rows.push(`${L().nak}: ${p.nak.map((x) => `${nakName(x.v)} ${t(x.end)}`).join(", ")}`);
-  if (p.varj) rows.push(`${L().varj}: ${p.varj.length ? p.varj.map(([s, e]) => `${t(s)} – ${t(e)}`).join(", ") : L().noVarj}`);
-  if (p.dur) rows.push(`${L().dur}: ${p.dur.map(([s, e]) => `${t(s)} – ${t(e)}`).join(", ")}`);
-  if (p.amrit) rows.push(`${L().amrit}: ${p.amrit.length ? p.amrit.map(([s, e]) => `${t(s)} – ${t(e)}`).join(", ") : L().noAmrit}`);
+  if (p.varj) rows.push(`${L().varj}: ${p.varj.length ? p.varj.map(([s, e]) => rngT(t(s), t(e))).join(", ") : L().noVarj}`);
+  if (p.dur) rows.push(`${L().dur}: ${p.dur.map(([s, e]) => rngT(t(s), t(e))).join(", ")}`);
+  if (p.amrit) rows.push(`${L().amrit}: ${p.amrit.length ? p.amrit.map(([s, e]) => rngT(t(s), t(e))).join(", ") : L().noAmrit}`);
   if (p.yoga.length) rows.push(`${L().yoga}: ${p.yoga.map((x) => `${x.name} ${t(x.end)}`).join(", ")}`);
   if (p.karana.length) rows.push(`${L().karana}: ${p.karana.map((x) => `${x.name} ${t(x.end)}`).join(", ")}`);
-  if (p.rahu) rows.push(`${L().rahu}: ${p.rahu.map(([s, e]) => `${t(s)} – ${t(e)}`).join(", ")}`);
-  if (p.yama) rows.push(`${L().yama}: ${p.yama.map(([s, e]) => `${t(s)} – ${t(e)}`).join(", ")}`);
+  if (p.rahu) rows.push(`${L().rahu}: ${p.rahu.map(([s, e]) => rngT(t(s), t(e))).join(", ")}`);
+  if (p.yama) rows.push(`${L().yama}: ${p.yama.map(([s, e]) => rngT(t(s), t(e))).join(", ")}`);
   return `<p><b>${L().parsedOk(`${pad(p.date.D)}/${pad(p.date.M)}/${p.date.Y}`)}</b></p>` + rows.map((r) => `<p>${r}</p>`).join("");
 }
 function applyPaste() {
@@ -2320,7 +2321,7 @@ function render() {
     <div class="stat now"><span>${L().curHora}</span><b>${cur ? L().curTill(lordName(cur.lord), bareTime(cur.end)) : prev ? L().curTill(lordName(prev.h.lord), bareTime(prev.h.end)) : "-"}</b></div>`;
 
   $("band").innerHTML = r.horas.map((h, i) =>
-    `<div class="${h.isDay ? "d" : "n"} ${qual(h.lord)}${i === curIdx ? " cur" : ""}" title="${lordName(h.lord)}: ${plain(h.start)} – ${plain(h.end)}"><span>${abbr(h.lord)}</span><span class="bt">${bandTime(h.start)}</span></div>`
+    `<div class="${h.isDay ? "d" : "n"} ${qual(h.lord)}${i === curIdx ? " cur" : ""}" title="${lordName(h.lord)}: ${rngT(plain(h.start), plain(h.end))}"><span>${abbr(h.lord)}</span><span class="bt">${bandTime(h.start)}</span></div>`
   ).join("");
   // Vertical line at the current time (system clock), placed within its hora's segment
   const nl = $("nowLine");
@@ -2337,8 +2338,8 @@ function render() {
   }
   $("bandLegend").innerHTML = `<span>${plainShort(r.horas[0].start)}</span><span>${plainShort(r.horas[12].start)}</span><span>${plainShort(r.horas[23].end)}</span>`;
 
-  $("dayRange").textContent = `${plain(r.horas[0].start)} – ${plain(r.horas[11].end)}`;
-  $("nightRange").textContent = `${plain(r.horas[12].start)} – ${plain(r.horas[23].end)}`;
+  $("dayRange").textContent = rngT(plain(r.horas[0].start), plain(r.horas[11].end));
+  $("nightRange").textContent = rngT(plain(r.horas[12].start), plain(r.horas[23].end));
   $("dayTbl").innerHTML = head() + "<tbody>" + r.horas.slice(0, 12).map((h) => rowHTML(h, h.i === curIdx)).join("") + "</tbody>";
   $("nightTbl").innerHTML = head() + "<tbody>" + r.horas.slice(12).map((h) => rowHTML(h, h.i === curIdx)).join("") + "</tbody>";
 }
@@ -2504,7 +2505,7 @@ function barsHTML(list, r) {
   return list.map((w, k) => {
     const hr = r.horas[w.i], len = hr.end - hr.start;
     const left = (w.i + (w.s - hr.start) / len) * W, width = ((w.e - w.s) / len) * W;
-    return `<button type="button" class="gbar" data-k="${k}" style="left:${left}%;width:${width}%" aria-label="${plainShort(w.s)} – ${plainShort(w.e)}"></button>`;
+    return `<button type="button" class="gbar" data-k="${k}" style="left:${left}%;width:${width}%" aria-label="${rngT(plainShort(w.s), plainShort(w.e))}"></button>`;
   }).join("");
 }
 let barsKey = "";

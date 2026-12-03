@@ -180,6 +180,9 @@ tr.cur.flash td { animation: flash 1.6s ease-out; }
   html[lang="te"] .band div { font-size: 0.66rem; }
 }
 header.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+header.top .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+header.top .logo { flex: none; width: 3.1rem; height: 3.1rem; }
+@media (max-width: 520px) { header.top .logo { width: 2.8rem; height: 2.8rem; } header.top .brand { gap: 8px; } }
 .lang {
   font: 600 0.9rem var(--font-body); color: var(--ink); background: var(--surface);
   border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; flex: 0 0 auto;
@@ -438,7 +441,11 @@ button.mini { padding: 3px 10px; font-size: 0.8rem; }
 
 <div class="wrap">
   <header class="top">
-    <h1 data-i18n="title">పంచాంగం - హోర చక్రం</h1>
+    <div class="brand">
+      <!-- Logo: the Sun rising from a green lotus (good times) above the night -->
+      <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><line x1="17.38" y1="30.66" x2="8.60" y2="28.66" stroke="#f0a04b" stroke-width="3.2" stroke-linecap="round"/><line x1="20.27" y1="24.65" x2="13.24" y2="19.04" stroke="#f0a04b" stroke-width="3.2" stroke-linecap="round"/><line x1="25.49" y1="20.49" x2="21.59" y2="12.38" stroke="#f0a04b" stroke-width="3.2" stroke-linecap="round"/><line x1="32.00" y1="19.00" x2="32.00" y2="10.00" stroke="#f0a04b" stroke-width="3.2" stroke-linecap="round"/><line x1="38.51" y1="20.49" x2="42.41" y2="12.38" stroke="#f0a04b" stroke-width="3.2" stroke-linecap="round"/><line x1="43.73" y1="24.65" x2="50.76" y2="19.04" stroke="#f0a04b" stroke-width="3.2" stroke-linecap="round"/><line x1="46.62" y1="30.66" x2="55.40" y2="28.66" stroke="#f0a04b" stroke-width="3.2" stroke-linecap="round"/><path d="M20,34 A12,12 0 0 1 44,34 Z" fill="#f0a04b"/><path d="M32.00,44.00 Q27.60,36.61 19.01,36.50 Q23.40,43.89 32.00,44.00Z" fill="#1f8a46"/><path d="M32.00,44.00 Q32.21,34.52 24.82,28.59 Q24.60,38.07 32.00,44.00Z" fill="#2fb35f" opacity="0.95"/><path d="M32.00,44.00 Q39.40,38.07 39.18,28.59 Q31.79,34.52 32.00,44.00Z" fill="#2fb35f" opacity="0.95"/><path d="M32.00,44.00 Q40.60,43.89 44.99,36.50 Q36.40,36.61 32.00,44.00Z" fill="#1f8a46"/><path d="M14,50 A22,10 0 0 0 50,50" fill="none" stroke="#7b78d6" stroke-width="3" stroke-linecap="round"/><path d="M22,57 A12,5 0 0 0 42,57" fill="none" stroke="#4a4890" stroke-width="3" stroke-linecap="round"/></svg>
+      <h1 data-i18n="title">పంచాంగం - హోర చక్రం</h1>
+    </div>
     <select id="lang" class="lang" aria-label="Language / భాష">
       <option value="te">తెలుగు</option>
       <option value="en">English</option>

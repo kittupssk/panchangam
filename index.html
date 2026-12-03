@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cline%20x1%3D%2217.38%22%20y1%3D%2230.66%22%20x2%3D%228.60%22%20y2%3D%2228.66%22%20stroke%3D%22%23f0a04b%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2220.27%22%20y1%3D%2224.65%22%20x2%3D%2213.24%22%20y2%3D%2219.04%22%20stroke%3D%22%23f0a04b%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2225.49%22%20y1%3D%2220.49%22%20x2%3D%2221.59%22%20y2%3D%2212.38%22%20stroke%3D%22%23f0a04b%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2232.00%22%20y1%3D%2219.00%22%20x2%3D%2232.00%22%20y2%3D%2210.00%22%20stroke%3D%22%23f0a04b%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2238.51%22%20y1%3D%2220.49%22%20x2%3D%2242.41%22%20y2%3D%2212.38%22%20stroke%3D%22%23f0a04b%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2243.73%22%20y1%3D%2224.65%22%20x2%3D%2250.76%22%20y2%3D%2219.04%22%20stroke%3D%22%23f0a04b%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2246.62%22%20y1%3D%2230.66%22%20x2%3D%2255.40%22%20y2%3D%2228.66%22%20stroke%3D%22%23f0a04b%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M20%2C34%20A12%2C12%200%200%201%2044%2C34%20Z%22%20fill%3D%22%23f0a04b%22%2F%3E%3Cpath%20d%3D%22M32.00%2C44.00%20Q27.60%2C36.61%2019.01%2C36.50%20Q23.40%2C43.89%2032.00%2C44.00Z%22%20fill%3D%22%231f8a46%22%2F%3E%3Cpath%20d%3D%22M32.00%2C44.00%20Q32.21%2C34.52%2024.82%2C28.59%20Q24.60%2C38.07%2032.00%2C44.00Z%22%20fill%3D%22%232fb35f%22%20opacity%3D%220.95%22%2F%3E%3Cpath%20d%3D%22M32.00%2C44.00%20Q39.40%2C38.07%2039.18%2C28.59%20Q31.79%2C34.52%2032.00%2C44.00Z%22%20fill%3D%22%232fb35f%22%20opacity%3D%220.95%22%2F%3E%3Cpath%20d%3D%22M32.00%2C44.00%20Q40.60%2C43.89%2044.99%2C36.50%20Q36.40%2C36.61%2032.00%2C44.00Z%22%20fill%3D%22%231f8a46%22%2F%3E%3Cpath%20d%3D%22M14%2C50%20A22%2C10%200%200%200%2050%2C50%22%20fill%3D%22none%22%20stroke%3D%22%237b78d6%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2C57%20A12%2C5%200%200%200%2042%2C57%22%20fill%3D%22none%22%20stroke%3D%22%234a4890%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;background:#12111d;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -189,6 +190,9 @@ tr.cur.flash td { animation: flash 1.6s ease-out; }
   html[lang="te"] .band div { font-size: 0.66rem; }
 }
 header.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+header.top .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+header.top .logo { flex: none; width: 3.1rem; height: 3.1rem; }
+@media (max-width: 520px) { header.top .logo { width: 2.8rem; height: 2.8rem; } header.top .brand { gap: 8px; } }
 .lang {
   font: 600 0.9rem var(--font-body); color: var(--ink); background: var(--surface);
   border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; flex: 0 0 auto;
@@ -447,7 +451,11 @@ button.mini { padding: 3px 10px; font-size: 0.8rem; }
 
 <div class="wrap">
   <header class="top">
-    <h1 data-i18n="title">పంచాంగం - హోర చక్రం</h1>
+    <div class="brand">
+      <!-- Logo: the Sun rising from a green lotus (good times) above the night -->
+      <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><line x1="17.38" y1="30.66" x2="8.60" y2="28.66" stroke="#f0a04b" stroke-width="3.2" stroke-linecap="round"/><line x1="20.27" y1="24.65" x2="13.24" y2="19.04" stroke="#f0a04b" stroke-width="3.2" stroke-linecap="round"/><line x1="25.49" y1="20.49" x2="21.59" y2="12.38" stroke="#f0a04b" stroke-width="3.2" stroke-linecap="round"/><line x1="32.00" y1="19.00" x2="32.00" y2="10.00" stroke="#f0a04b" stroke-width="3.2" stroke-linecap="round"/><line x1="38.51" y1="20.49" x2="42.41" y2="12.38" stroke="#f0a04b" stroke-width="3.2" stroke-linecap="round"/><line x1="43.73" y1="24.65" x2="50.76" y2="19.04" stroke="#f0a04b" stroke-width="3.2" stroke-linecap="round"/><line x1="46.62" y1="30.66" x2="55.40" y2="28.66" stroke="#f0a04b" stroke-width="3.2" stroke-linecap="round"/><path d="M20,34 A12,12 0 0 1 44,34 Z" fill="#f0a04b"/><path d="M32.00,44.00 Q27.60,36.61 19.01,36.50 Q23.40,43.89 32.00,44.00Z" fill="#1f8a46"/><path d="M32.00,44.00 Q32.21,34.52 24.82,28.59 Q24.60,38.07 32.00,44.00Z" fill="#2fb35f" opacity="0.95"/><path d="M32.00,44.00 Q39.40,38.07 39.18,28.59 Q31.79,34.52 32.00,44.00Z" fill="#2fb35f" opacity="0.95"/><path d="M32.00,44.00 Q40.60,43.89 44.99,36.50 Q36.40,36.61 32.00,44.00Z" fill="#1f8a46"/><path d="M14,50 A22,10 0 0 0 50,50" fill="none" stroke="#7b78d6" stroke-width="3" stroke-linecap="round"/><path d="M22,57 A12,5 0 0 0 42,57" fill="none" stroke="#4a4890" stroke-width="3" stroke-linecap="round"/></svg>
+      <h1 data-i18n="title">పంచాంగం - హోర చక్రం</h1>
+    </div>
     <select id="lang" class="lang" aria-label="Language / భాష">
       <option value="te">తెలుగు</option>
       <option value="en">English</option>

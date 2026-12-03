@@ -586,9 +586,9 @@ button.mini { padding: 3px 10px; font-size: 0.8rem; }
   <details class="ref" id="goodRef"><summary data-i18n="goodSetTitle">శుభ సమయాల నియమాలు</summary><div class="ref-body" id="goodSet"></div></details>
   <details class="ref" id="daysRef"><summary id="daysTitle">10 రోజుల పంచాంగం</summary><div class="days tip-host" id="daysBody"></div></details>
   <details class="ref" id="horaRef"><summary data-i18n="horaRef">హోరాధిపతులు - ఫలితములు</summary><div class="ref-body" id="horaRefBody"></div></details>
-  <details class="ref" id="taraRef"><summary data-i18n="taraRef">తారలు - ఫలితాలు, శాంతులు</summary><div class="ref-body" id="taraRefBody"></div></details>
+  <details class="ref" id="taraRef"><summary data-i18n="taraRef">తారలు, అధిపతులు - ఫలితాలు, శాంతులు</summary><div class="ref-body" id="taraRefBody"></div></details>
 
-  <details class="ref" id="guideRef" hidden><summary data-i18n="guideRef">సూచనలు</summary><div class="ref-body" id="guideRefBody"></div></details>
+  <details class="ref" id="guideRef"><summary data-i18n="guideRef">సూచనలు</summary><div class="ref-body" id="guideRefBody"></div></details>
 
   <div class="note">
     <div class="note-sec"><h3 class="sub-h" data-i18n="noteTitle">దేశాంతర కాలము</h3><p data-i18n="note"></p><p data-i18n="noteWhen"></p></div>
@@ -802,6 +802,12 @@ const TARA_NAME = {
   te: ["జన్మతార", "సంపత్తార", "విపత్తార", "క్షేమతార", "ప్రత్యక్తార", "సాధనతార", "నైధనతార", "మిత్రతార", "పరమమిత్రతార"],
   en: ["Janma tara", "Sampat tara", "Vipat tara", "Kshema tara", "Pratyak tara", "Sadhana tara", "Naidhana tara", "Mitra tara", "Parama Mitra tara"],
 };
+// Tara lords as given in the Telugu panchangam tradition used for this page; some panchangams list a different set.
+const TARA_LORD = {
+  te: ["రవి", "బుధుడు", "రాహువు", "గురుడు", "కేతువు", "చంద్రుడు", "శని", "శుక్రుడు", "కుజుడు"],
+  en: ["Ravi (Sun)", "Budha (Mercury)", "Rahu", "Guru (Jupiter)", "Ketu", "Chandra (Moon)", "Shani (Saturn)", "Shukra (Venus)", "Kuja (Mars)"],
+};
+const taraFx = (k, i) => `${k === "te" ? "అధిపతి" : "Lord"}: ${TARA_LORD[k][i]}. ${TARA_FX[k][i]}`;
 const TARA_GOOD = [false, true, false, true, false, true, false, true, true];
 // Summarised from several panchangams and astrology references (not copied from any one source).
 const TARA_FX = {
@@ -829,8 +835,8 @@ const TARA_FX = {
   ],
 };
 const TARA_INTRO = {
-  te: "మీ జన్మ నక్షత్రం (లేదా నామ నక్షత్రం) నుండి ఆ రోజు నక్షత్రం వరకు, రెండింటినీ కలిపి లెక్కించి 9తో భాగించండి. శేషం తారను తెలుపుతుంది (శేషం 0 అయితే 9). 27 నక్షత్రాలలో ఈ తొమ్మిది తారలు మూడు సార్లు (మూడు నవకాలుగా) వస్తాయి. సంపత్ (2), క్షేమ (4), సాధన (6), మిత్ర (8), పరమమిత్ర (9) తారలు శుభం; విపత్ (3), ప్రత్యక్ (5), నైధన (7) అశుభం; జన్మ తార (1) మధ్యమం. (కింది ఫలితాలు పలు పంచాంగాలు, జ్యోతిష వనరులలో చెప్పిన దాని సారాంశం.)",
-  en: "Count from your birth (or name) nakshatra to the day's nakshatra, counting both, and divide by 9. The remainder gives the tara (a remainder of 0 means 9). Across the 27 nakshatras the nine taras come three times (three navakams). Sampat (2), Kshema (4), Sadhana (6), Mitra (8) and Parama Mitra (9) are auspicious; Vipat (3), Pratyak (5) and Naidhana (7) are inauspicious; Janma (1) is middling. (The results below summarise what several panchangams and astrology references say.)",
+  te: "మీ జన్మ నక్షత్రం (లేదా నామ నక్షత్రం) నుండి ఆ రోజు నక్షత్రం వరకు, రెండింటినీ కలిపి లెక్కించి 9తో భాగించండి. శేషం తారను తెలుపుతుంది (శేషం 0 అయితే 9). 27 నక్షత్రాలలో ఈ తొమ్మిది తారలు మూడు సార్లు (మూడు నవకాలుగా) వస్తాయి. సంపత్ (2), క్షేమ (4), సాధన (6), మిత్ర (8), పరమమిత్ర (9) తారలు శుభం; విపత్ (3), ప్రత్యక్ (5), నైధన (7) అశుభం; జన్మ తార (1) మధ్యమం. తారాధిపతుల విషయంలో పంచాంగాల మధ్య భేదాలున్నాయి; కొన్నిటిలో జన్మ–శని, సంపత్–గురు, విపత్–కుజ… క్రమం కనిపిస్తుంది. (కింది ఫలితాలు పలు పంచాంగాలు, జ్యోతిష వనరులలో చెప్పిన దాని సారాంశం.)",
+  en: "Count from your birth (or name) nakshatra to the day's nakshatra, counting both, and divide by 9. The remainder gives the tara (a remainder of 0 means 9). Across the 27 nakshatras the nine taras come three times (three navakams). Sampat (2), Kshema (4), Sadhana (6), Mitra (8) and Parama Mitra (9) are auspicious; Vipat (3), Pratyak (5) and Naidhana (7) are inauspicious; Janma (1) is middling. Panchangams differ on the tara lords; some give Janma–Shani, Sampat–Guru, Vipat–Kuja and so on. (The results below summarise what several panchangams and astrology references say.)",
 };
 const TARA_RULE = {
   te: "ముహూర్తాలకు వీటిని పూర్తిగా విడిచిపెట్టాలి: మొదటి నవకంలోని జన్మ తార, రెండవ నవకంలోని విపత్తార, మూడవ నవకంలోని ప్రత్యక్తార, ఏ నవకంలో వచ్చినా నైధన తార. ఈ తారలు మిగిలిన నవకాలలో వచ్చినప్పుడు, పైన చెప్పిన దానంతో శాంతి చేసుకొని పని చేయవచ్చని చెబుతారు. తారాబలం ముహూర్తంలో ఒక అంశం మాత్రమే; తిథి, వారం, లగ్నం వంటివి కూడా చూడాలి.",
@@ -945,7 +951,7 @@ const I18N = {
     taraTitle: "తారాబలం", janma: "జన్మ నక్షత్రం", choose: "ఎంచుకోండి", taraHint: "జన్మ నక్షత్రం ఎంచుకుంటే, ఈ రోజు నక్షత్రాలకు తారాబలం చూపుతుంది.",
     good: "మంచిది", bad: "చెడ్డది", avoid: "పూర్తిగా విసర్జించాలి", masa: "మాసఫలం",
     guideRef: "సూచనలు",
-    horaRef: "హోరాధిపతులు - ఫలితాలు", taraRef: "తారలు - ఫలితాలు, శాంతులు", masaRef: "మాసఫలం చూసే పద్ధతి",
+    horaRef: "హోరాధిపతులు - ఫలితాలు", taraRef: "తారలు, అధిపతులు - ఫలితాలు, శాంతులు", masaRef: "మాసఫలం చూసే పద్ధతి",
     count: (n, nav) => `జన్మ నక్షత్రం నుండి ${n}వ నక్షత్రం · ${nav}వ నవకం`,
     padyami: (d, t, nk) => `శుద్ధ పాడ్యమి ప్రవేశం ${d} ${t} · ${nk} నక్షత్రం`,
   },
@@ -1013,7 +1019,7 @@ const I18N = {
     taraTitle: "Tarabalam", janma: "Birth nakshatra", choose: "Choose…", taraHint: "Choose a birth nakshatra to see the tara for each of today's nakshatras.",
     good: "Good", bad: "Bad", avoid: "Avoid completely", masa: "Month's result",
     guideRef: "Guidance",
-    horaRef: "Hora lords – results", taraRef: "Taras – results and remedies", masaRef: "How to see the month's result",
+    horaRef: "Hora lords – results", taraRef: "Taras, lords – results and remedies", masaRef: "How to see the month's result",
     count: (n, nav) => `${n}${["th","st","nd","rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : (n % 10 < 4 ? n % 10 : 0)]} from birth nakshatra · set ${nav} of 3`,
     padyami: (d, t, nk) => `Shukla Padyami began ${d} ${t} in ${nk}`,
   },
@@ -1070,7 +1076,7 @@ const TIPS = {
     janma: "మీ జన్మ నక్షత్రం ఎంచుకుంటే ఈ రోజు నక్షత్రాలకు తారాబలం చూపబడుతుంది, శుభ సమయాలలో కూడా వాడబడుతుంది.",
     goodSetTitle: "హోర పట్టీపై ఆకుపచ్చ గీతలు ఏ నియమాలతో చూపాలో ఇక్కడ ఎంచుకోవచ్చు.",
     horaRef: "ఏడు హోరాధిపతుల ఫలితాలు.",
-    taraRef: "తారల ఫలితాలు, చేయవలసిన శాంతులు.",
+    taraRef: "తారలు, వాటి అధిపతులు, ఫలితాలు, చేయవలసిన శాంతులు.",
     guideRef: "ప్రయాణం, ఇంటి పనుల కొరకు సాంప్రదాయ సూచనలు.",
     pasteTitle: "వాట్సాప్ పంచాంగం సందేశాన్ని అతికించి ఆ తేదీకి వాడవచ్చు.",
   },
@@ -1106,7 +1112,7 @@ const TIPS = {
     janma: "Choose your birth nakshatra to see tarabalam for today's nakshatras; it is also used in good times.",
     goodSetTitle: "Choose here the rules for the green good-time bars on the hora band.",
     horaRef: "Results of the seven hora lords.",
-    taraRef: "Tara results and the remedies to do.",
+    taraRef: "Taras, their lords, results and the remedies to do.",
     guideRef: "Traditional guidance for travel and household work.",
     pasteTitle: "Paste the WhatsApp panchangam message to use it for that date.",
   },
@@ -1165,85 +1171,264 @@ function applyLang() {
 }
 // Reference pages "ప్రయాణమునకు శుభ సమయములు" and "గృహోపయోగ విషయ శుభాశుభములు" (data/book-pages/p092, p106).
 // The source numbers the household list 1, 2, 3, 5, 6 (no 4); the page numbers it 1-5.
+// Summarised from several panchangams and astrology references (not copied from any one source).
 const GUIDE = {
-  te: [
-    { title: "ప్రయాణానికి శుభ సమయాలు",
-      paras: [
-        ["శుభ తారలు :-", "అశ్విని, మృగశిర, పునర్వసు, పుష్యమి, హస్త, అనూరాధ, మూల, శ్రవణం, ధనిష్ఠ, రేవతి నక్షత్రాలు అత్యుత్తమం. రోహిణి, ఉత్తర, ఉత్తరాషాఢ, ఉత్తరాభాద్ర, శతభిషం మధ్యమం. మిగిలిన తారలు నిషిద్ధం. మంచి నక్షత్రాలలో కూడా వార శూలలు, ఆనందాది యోగాలు చూసుకుని ప్రయాణించాలి. రెండు పక్షాలలోని 2, 3, 5, 7, 10, 11, 13 తిథులు, కృష్ణ పక్షం 1 (బహుళ పాడ్యమి) శుభం."],
-        ["శుభ వారాలు :-", "తూర్పు దిశకు మంగళవారం, దక్షిణానికి సోమ, శనివారాలు, పడమరకు బుధ, గురువారాలు, ఉత్తరానికి ఆది, శుక్రవారాలు శుభం."],
+  "te": [
+    {
+      "title": "ప్రయాణానికి శుభ సమయాలు",
+      "paras": [
+        [
+          "శుభ నక్షత్రాలు :-",
+          "అశ్విని, మృగశిర, పునర్వసు, పుష్యమి, హస్త, అనూరాధ, శ్రవణం, ధనిష్ఠ, రేవతి ప్రయాణానికి ఉత్తమం. భరణి, కృత్తిక, ఆర్ద్ర, ఆశ్లేష, జ్యేష్ఠ, మూల నక్షత్రాలలో, మీ జన్మ నక్షత్రం రోజున దూర ప్రయాణం మొదలుపెట్టవద్దు."
+        ],
+        [
+          "శుభ తిథులు :-",
+          "రెండు పక్షాలలోని విదియ, తదియ, పంచమి, సప్తమి, దశమి, ఏకాదశి, త్రయోదశి; బహుళ పాడ్యమి కూడా మంచిది."
+        ],
+        [
+          "శుభ వారాలు, హోరలు :-",
+          "సోమ, బుధ, గురు, శుక్రవారాలు; గురు, శుక్ర, బుధ, చంద్ర హోరలు. రాహుకాలం, వర్జ్యం, దుర్ముహూర్తం, విష్టి (భద్ర) కరణం ఉన్నప్పుడు బయలుదేరవద్దు."
+        ]
       ],
-      table: { cap: "ప్రయాణానికి కూడని తిథి, వార శూలలు",
-        head: ["దిక్కు", "తిథులు", "వారాలు", "నక్షత్రాలు", "లగ్నాలు"],
-        rows: [
-          ["తూర్పు", "1-9", "శని-సోమ", "జ్యేష్ఠ-ధనిష్ఠ", "తుల-కుంభం"],
-          ["ఆగ్నేయం", "3-11", "శని-గురు", "—", "మకరం"],
-          ["దక్షిణం", "5-13", "గురు", "శ్రవణం-అశ్విని", "మీనం-వృశ్చికం"],
-          ["నైఋతి", "4-12", "సోమ-శుక్ర", "—", "కర్కాటకం"],
-          ["పడమర", "6-14", "ఆది-శుక్ర", "రోహిణి-పుష్యమి", "ధనుస్సు, సింహం"],
-          ["వాయవ్యం", "7-15", "ఆది-మంగళ", "—", "మేషం"],
-          ["ఉత్తరం", "2-10", "బుధ-మంగళ", "పుబ్బ-హస్త", "కన్య, వృషభం"],
-          ["ఈశాన్యం", "8-30", "బుధ", "—", "మిధునం"],
-        ] },
-      after: "పై పట్టికలో చెప్పిన శూలలలో ప్రయాణం చేయకూడదు. అలాగే సోమవారం ఏకాదశి, శనివారం ద్వాదశి, గురువారం షష్ఠి, బుధవారం తదియ, శుక్రవారం అష్టమి, ఆదివారం నవమి, మంగళవారం పంచమి వస్తే అవి దగ్ధ యోగాలు. కాబట్టి ఆ రోజులలో అసలు ప్రయాణం చేయకూడదు." },
-    { title: "ఇంటి వినియోగ విషయాలలో శుభాశుభాలు",
-      list: [
-        ["బంగారం, వెండి, స్టీలు పాత్రలు వాడడానికి :", "బుధ, గురు, శుక్రవారాలలో; అశ్విని, రోహిణి, మృగశిర, పునర్వసు, పుష్యమి, ఉత్తరాత్రయం (ఉత్తర, ఉత్తరాషాఢ, ఉత్తరాభాద్ర), హస్త, చిత్త, స్వాతి, అనూరాధ, శ్రవణం, శతభిషం, రేవతి తారలు ఉన్నప్పుడు, అమృత యోగ ఘడియలలో వాటిలో భోజనం చేయడం ప్రారంభించాలి."],
-        ["కొత్త వాహనాలు వాడడం ప్రారంభించడానికి :", "తిథులు 2, 3, 5, 7, 10, శుక్ల 11, 13; సోమ, బుధ, గురు, శుక్రవారాలు; రోహిణి, పునర్వసు, పుష్యమి, ఉత్తరాత్రయం, హస్త, చిత్త, స్వాతి, అనూరాధ, జ్యేష్ఠ, శ్రవణం, రేవతి తారలు; అష్టమ శుద్ధి ఉన్న వృషభ, మిథున, కర్కాటక, కన్య, తుల, ధనుస్సు, మీన లగ్నాలు శుభం. బుధ హోర అత్యంత ప్రశస్తమైనదని చెప్పబడింది."],
-        ["గ్యాస్ స్టౌ, ఫ్రిజ్, మిక్సీ వంటి ఆధునిక పరికరాల వాడకం మొదలుపెట్టడానికి :", "తిథులు 2, 3, 5, 7, 10, 11, 13; మంగళ, బుధ, గురు, శుక్రవారాలు శుభం. వర్జ్యం, దుర్ముహూర్తం లేని కుజ హోరలో చేయాలి."],
-        ["ఇళ్లు, స్థలాలు, భూమి రిజిస్ట్రేషన్‌కు :", "భద్ర, పూర్ణ తిథులు; 2, 3, 5, 7, 10, 13, 15 తిథులు; అశ్విని, రోహిణి, మృగశిర, పుష్యమి, ఆశ్లేష, ఉత్తరాత్రయం, చిత్త, అనూరాధ, మూల, రేవతి నక్షత్రాలు శుభం. బుధ, గురు, శుక్రవారాలు అత్యుత్తమం."],
-        ["ఇతర వస్తువులు కొనడానికి :", "అశ్విని, చిత్త, స్వాతి, శ్రవణం, శతభిషం, రేవతి నక్షత్రాలతో కూడిన గురువారం సర్వశ్రేష్ఠం. ఇతర తారలు శ్రేయస్కరం కాదు."],
+      "table": {
+        "cap": "వార శూల – ఆ రోజు ప్రయాణం మొదలుపెట్టకూడని దిక్కు",
+        "head": [
+          "వారం",
+          "కూడని దిక్కు",
+          "తప్పనిసరైతే తిని వెళ్ళేది"
+        ],
+        "rows": [
+          [
+            "ఆదివారం",
+            "పడమర",
+            "నెయ్యి"
+          ],
+          [
+            "సోమవారం",
+            "తూర్పు",
+            "పాలు"
+          ],
+          [
+            "మంగళవారం",
+            "ఉత్తరం",
+            "బెల్లం"
+          ],
+          [
+            "బుధవారం",
+            "ఉత్తరం",
+            "నువ్వులు"
+          ],
+          [
+            "గురువారం",
+            "దక్షిణం",
+            "పెరుగు"
+          ],
+          [
+            "శుక్రవారం",
+            "పడమర",
+            "యవలు"
+          ],
+          [
+            "శనివారం",
+            "తూర్పు",
+            "మినుములు"
+          ]
+        ]
+      },
+      "after": "వార శూల ఉన్న దిక్కుకు తప్పనిసరిగా వెళ్ళవలసి వస్తే, బయలుదేరే ముందు పై పట్టికలో ఆ వారానికి చెప్పిన పదార్థం కొద్దిగా తిని వెళ్ళడం, లేదా ముందుగా కొద్ది దూరం వేరే దిక్కుకు వెళ్ళి అక్కడి నుండి బయలుదేరడం ఆచారం. ఈ నియమాలు ముఖ్యంగా దూర ప్రయాణాలకు; రోజువారీ చిన్న పనులకు కాదు."
+    },
+    {
+      "title": "ఇంటి విషయాలలో శుభ సమయాలు",
+      "list": [
+        [
+          "కొత్త వాహనం కొనడానికి, వాడడం మొదలుపెట్టడానికి :",
+          "పునర్వసు, స్వాతి, శ్రవణం, ధనిష్ఠ, శతభిషం నక్షత్రాలు ఉత్తమం; అశ్విని, రోహిణి, మృగశిర, పుష్యమి, హస్త, చిత్త, అనూరాధ, రేవతి కూడా మంచివి. సోమ, బుధ, గురు, శుక్రవారాలు; బుధ, గురు, శుక్ర హోరలు. రిక్త తిథులు (చవితి, నవమి, చతుర్దశి), అమావాస్య, రాహుకాలం వదలాలి."
+        ],
+        [
+          "ఇల్లు, స్థలం కొనడానికి, రిజిస్ట్రేషన్‌కు :",
+          "స్థిర నక్షత్రాలైన రోహిణి, ఉత్తర, ఉత్తరాషాఢ, ఉత్తరాభాద్ర ఉత్తమం; మృగశిర, పుష్యమి, చిత్త, స్వాతి, అనూరాధ, ధనిష్ఠ, శతభిషం, రేవతి కూడా మంచివి. సోమ, బుధ, గురు, శుక్రవారాలు, శుక్ల పక్షం మంచిది. రిక్త తిథులు, అమావాస్య, పౌర్ణమి రోజు రిజిస్ట్రేషన్ వదలాలి."
+        ],
+        [
+          "బంగారం, నగలు, విలువైన వస్తువులు కొనడానికి :",
+          "గురు, శుక్రవారాలు, గురు, శుక్ర హోరలు మంచివి. పుష్యమి నక్షత్రం, అందులోనూ గురువారం పుష్యమి (గురుపుష్య యోగం) చాలా ప్రశస్తం."
+        ],
+        [
+          "చదువు, కొత్త విద్య, రాత పనులు మొదలుపెట్టడానికి :",
+          "బుధ, గురువారాలు, బుధ, గురు హోరలు; శుక్ల పక్ష విదియ, తదియ, పంచమి, సప్తమి, దశమి, ఏకాదశి, త్రయోదశి మంచివి."
+        ],
+        [
+          "ఉద్యోగంలో చేరడానికి, కొత్త వ్యాపారానికి :",
+          "గురు హోర ఉత్తమం; బుధ, శుక్ర, చంద్ర హోరలు కూడా మంచివి. ఆ రోజు మీ తార సంపత్, క్షేమ, సాధన, మిత్ర, పరమమిత్ర లలో ఒకటైతే మరింత శుభం."
+        ]
       ],
-      table: { cap: "తలంటు, మంచం నేత, కొత్త బట్టలు కట్టుకోవడం – వారాల ఫలితాలు",
-        head: ["వారం", "తలంటు", "మంచం నేత", "కొత్త బట్టలు"],
-        rows: [
-          ["ఆదివారము", "సంతానం", "ధనలాభం", "చిరుగుట"],
-          ["సోమవారము", "శాంతి", "సౌఖ్యం", "చింతన"],
-          ["మంగళవారము", "అల్పాయువు", "దుఃఖం", "శుభహాని"],
-          ["బుధవారము", "ధనలాభం", "పీడ", "ధనప్రాప్తి"],
-          ["గురువారము", "ధననష్టం", "సౌఖ్యం", "జ్ఞానవృద్ధి"],
-          ["శుక్రవారము", "సౌఖ్యహాని", "రాజ్యలాభం", "మిత్రప్రాప్తి"],
-          ["శనివారము", "సర్వలాభం", "నాశనం", "మాలిన్యత"],
-        ] } },
+      "table": {
+        "cap": "తలంటు (నూనె స్నానం) – వారాల ఫలితాలు",
+        "head": [
+          "వారం",
+          "ఫలితం"
+        ],
+        "rows": [
+          [
+            "ఆదివారం",
+            "అనారోగ్యం"
+          ],
+          [
+            "సోమవారం",
+            "కాంతి, తేజస్సు"
+          ],
+          [
+            "మంగళవారం",
+            "అనారోగ్యం"
+          ],
+          [
+            "బుధవారం",
+            "అదృష్టం, అభివృద్ధి"
+          ],
+          [
+            "గురువారం",
+            "ధన నష్టం"
+          ],
+          [
+            "శుక్రవారం",
+            "ధన నష్టం"
+          ],
+          [
+            "శనివారం",
+            "ధన లాభం"
+          ]
+        ]
+      },
+      "after": "సాధారణంగా సోమ, బుధ, శనివారాలు తలంటుకు మంచివి; కొన్ని ఆచారాలలో స్త్రీలకు మంగళ, శుక్రవారాలు చెబుతారు. ఏకాదశి, పర్వదినాలలో తలంటు వద్దంటారు. (ఈ సూచనలు పలు పంచాంగాలు, జ్యోతిష వనరులలో చెప్పిన దాని సారాంశం. ముఖ్యమైన కార్యాలకు పండితులను సంప్రదించండి.)"
+    }
   ],
-  en: [
-    { title: "Auspicious times for travel",
-      paras: [
-        ["Auspicious nakshatras :-", "Ashwini, Mrigashira, Punarvasu, Pushyami, Hasta, Anuradha, Moola, Shravanam, Dhanishta and Revati are the best. Rohini, Uttara Phalguni, Uttarashadha, Uttarabhadra and Shatabhisham are middling. The other nakshatras are forbidden. On a good nakshatra, check the weekday shoolas and the Anandadi yogas too before setting out. Tithis 2, 3, 5, 7, 10, 11 and 13 of both pakshas, and Krishna (Bahula) 1, are good."],
-        ["Auspicious weekdays :-", "For the east Mangalavara (Tue); for the south Somavara (Mon) and Sanivara (Sat); for the west Budhavara (Wed) and Guruvara (Thu); for the north Ravivara (Sun) and Sukravara (Fri) are good."],
+  "en": [
+    {
+      "title": "Good times for travel",
+      "paras": [
+        [
+          "Good nakshatras :-",
+          "Ashwini, Mrigashira, Punarvasu, Pushyami, Hasta, Anuradha, Shravanam, Dhanishta and Revati are best for travel. Do not start a long journey in Bharani, Krittika, Ardra, Ashlesha, Jyeshtha or Moola, or on the day of your own birth nakshatra."
+        ],
+        [
+          "Good tithis :-",
+          "Vidiya, Tadiya, Panchami, Saptami, Dashami, Ekadashi and Trayodashi of both pakshas; Bahula Padyami is good too."
+        ],
+        [
+          "Good weekdays and horas :-",
+          "Somavara (Mon), Budhavara (Wed), Guruvara (Thu) and Sukravara (Fri); the Guru, Sukra, Budha and Chandra horas. Do not set out during Rahu kalam, Varjyam, Durmuhurtham or Vishti (Bhadra) karanam."
+        ]
       ],
-      table: { cap: "Tithi and weekday shoolas unfit for travel",
-        head: ["Direction", "Tithis", "Weekdays", "Nakshatras", "Lagnas"],
-        rows: [
-          ["East", "1, 9", "Sat, Mon", "Jyeshtha, Dhanishta", "Tula, Kumbha"],
-          ["South-east", "3, 11", "Sat, Thu", "—", "Makara"],
-          ["South", "5, 13", "Thu", "Shravanam, Ashwini", "Meena, Vrischika"],
-          ["South-west", "4, 12", "Mon, Fri", "—", "Karkataka"],
-          ["West", "6, 14", "Sun, Fri", "Rohini, Pushyami", "Dhanus, Simha"],
-          ["North-west", "7, 15", "Sun, Tue", "—", "Mesha"],
-          ["North", "2, 10", "Wed, Tue", "Purva Phalguni, Hasta", "Kanya, Vrishabha"],
-          ["North-east", "8, 30", "Wed", "—", "Mithuna"],
-        ] },
-      after: "Do not travel in the shoolas given in the table above. Also Ekadashi on a Somavara (Mon), Dwadashi on a Sanivara (Sat), Shashthi on a Guruvara (Thu), Tritiya on a Budhavara (Wed), Ashtami on a Sukravara (Fri), Navami on a Ravivara (Sun) and Panchami on a Mangalavara (Tue): these are dagdha yogas, so do not travel at all on those days." },
-    { title: "Household matters – auspicious and inauspicious",
-      list: [
-        ["To use gold, silver and steel vessels :", "On a Budhavara (Wed), Guruvara (Thu) or Sukravara (Fri), while Ashwini, Rohini, Mrigashira, Punarvasu, Pushyami, the three Uttaras (Uttara Phalguni, Uttarashadha, Uttarabhadra), Hasta, Chitta, Swati, Anuradha, Shravanam, Shatabhisham or Revati is running, begin eating from them in the ghatis of Amruta yoga."],
-        ["To start using a new vehicle :", "Tithis 2, 3, 5, 7, 10, Shukla 11 and 13; Somavara (Mon), Budhavara (Wed), Guruvara (Thu) and Sukravara (Fri); the nakshatras Rohini, Punarvasu, Pushyami, the three Uttaras, Hasta, Chitta, Swati, Anuradha, Jyeshtha, Shravanam and Revati; and the Vrishabha, Mithuna, Karkataka, Kanya, Tula, Dhanus and Meena lagnas with a clear 8th house are good. Budha hora is said to be the best."],
-        ["To start using modern appliances such as a gas stove, fridge or mixer :", "Tithis 2, 3, 5, 7, 10, 11 and 13, and Mangalavara (Tue), Budhavara (Wed), Guruvara (Thu) and Sukravara (Fri), are good, in a Kuja hora free of Varjyam and Durmuhurtham."],
-        ["To register a house, site or land :", "Bhadra and Purna tithis, tithis 2, 3, 5, 7, 10, 13 and 15, and the nakshatras Ashwini, Rohini, Mrigashira, Pushyami, Ashlesha, the three Uttaras, Chitta, Anuradha, Moola and Revati are good. Budhavara (Wed), Guruvara (Thu) and Sukravara (Fri) are the best."],
-        ["To buy other things :", "A Guruvara (Thu) with Ashwini, Chitta, Swati, Shravanam, Shatabhisham or Revati is the very best. The other nakshatras are not auspicious."],
+      "table": {
+        "cap": "Vara shoola – the direction not to set out in on each weekday",
+        "head": [
+          "Weekday",
+          "Avoid",
+          "If unavoidable, eat"
+        ],
+        "rows": [
+          [
+            "Ravivara (Sun)",
+            "West",
+            "Ghee"
+          ],
+          [
+            "Somavara (Mon)",
+            "East",
+            "Milk"
+          ],
+          [
+            "Mangalavara (Tue)",
+            "North",
+            "Jaggery"
+          ],
+          [
+            "Budhavara (Wed)",
+            "North",
+            "Sesame"
+          ],
+          [
+            "Guruvara (Thu)",
+            "South",
+            "Curd"
+          ],
+          [
+            "Sukravara (Fri)",
+            "West",
+            "Barley"
+          ],
+          [
+            "Sanivara (Sat)",
+            "East",
+            "Black gram"
+          ]
+        ]
+      },
+      "after": "If you must travel towards the day's shoola direction, the custom is to eat a little of the item given for that weekday before leaving, or first go a short way in another direction and set out from there. These rules are mainly for long journeys, not everyday errands."
+    },
+    {
+      "title": "Good times for household matters",
+      "list": [
+        [
+          "To buy or start using a new vehicle :",
+          "Punarvasu, Swati, Shravanam, Dhanishta and Shatabhisham are best; Ashwini, Rohini, Mrigashira, Pushyami, Hasta, Chitta, Anuradha and Revati are also good. Monday, Wednesday, Thursday and Friday; the Budha, Guru and Sukra horas. Avoid the rikta tithis (Chavithi, Navami, Chaturdashi), Amavasya and Rahu kalam."
+        ],
+        [
+          "To buy or register a house or land :",
+          "The fixed nakshatras Rohini, Uttara, Uttarashadha and Uttarabhadra are best; Mrigashira, Pushyami, Chitta, Swati, Anuradha, Dhanishta, Shatabhisham and Revati are also good. Monday, Wednesday, Thursday, Friday and Shukla paksha are good. Avoid registering on rikta tithis, Amavasya or Purnima."
+        ],
+        [
+          "To buy gold, jewellery or valuables :",
+          "Thursday and Friday, and the Guru and Sukra horas, are good. Pushyami nakshatra, especially Pushyami on a Thursday (Guru Pushya yoga), is highly prized."
+        ],
+        [
+          "To begin study, a new skill or writing :",
+          "Wednesday and Thursday, the Budha and Guru horas, and the Shukla paksha Vidiya, Tadiya, Panchami, Saptami, Dashami, Ekadashi and Trayodashi are good."
+        ],
+        [
+          "To join a job or start a business :",
+          "Guru hora is best; Budha, Sukra and Chandra horas are also good. Better still if your tara that day is Sampat, Kshema, Sadhana, Mitra or Parama Mitra."
+        ]
       ],
-      table: { cap: "Weekday results for an oil bath, weaving a cot and wearing new clothes",
-        head: ["Weekday", "Oil bath", "Weaving a cot", "New clothes"],
-        rows: [
-          ["Ravivara (Sun)", "Children", "Gain of wealth", "Tearing"],
-          ["Somavara (Mon)", "Peace", "Comfort", "Worry"],
-          ["Mangalavara (Tue)", "Short life", "Sorrow", "Loss of good fortune"],
-          ["Budhavara (Wed)", "Gain of wealth", "Affliction", "Getting wealth"],
-          ["Guruvara (Thu)", "Loss of wealth", "Comfort", "Growth of knowledge"],
-          ["Sukravara (Fri)", "Loss of comfort", "Gain of power", "Gaining friends"],
-          ["Sanivara (Sat)", "Gain in everything", "Ruin", "Soiling"],
-        ] } },
-  ],
+      "table": {
+        "cap": "Oil bath (talantu) – results by weekday",
+        "head": [
+          "Weekday",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Ravivara (Sun)",
+            "Ill health"
+          ],
+          [
+            "Somavara (Mon)",
+            "Radiance and glow"
+          ],
+          [
+            "Mangalavara (Tue)",
+            "Ill health"
+          ],
+          [
+            "Budhavara (Wed)",
+            "Good luck and growth"
+          ],
+          [
+            "Guruvara (Thu)",
+            "Loss of money"
+          ],
+          [
+            "Sukravara (Fri)",
+            "Loss of money"
+          ],
+          [
+            "Sanivara (Sat)",
+            "Gain of money"
+          ]
+        ]
+      },
+      "after": "Monday, Wednesday and Saturday are generally good for an oil bath; some traditions name Tuesday and Friday for women. An oil bath is usually avoided on Ekadashi and festival days. (These notes summarise what several panchangams and astrology references say. Consult a pandit for important events.)"
+    }
+  ]
 };
 function guideHTML(k) {
   const tbl = (t) => `<p class="sub-h">${t.cap}</p><div class="tbl-wrap"><table class="btbl"><thead><tr>${t.head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead>` +
@@ -1264,7 +1449,7 @@ function buildRefs() {
   $("horaRefBody").innerHTML = HORA_INTRO[k].map((p) => `<p class="muted">${p}</p>`).join("") +
     HORA_ORDER.map((i, n) => `<p><b>${n + 1}. ${HORA_TITLE[k][i]} :</b> ${HORA_FX[k][i]}</p>`).join("");
   $("taraRefBody").innerHTML = `<p class="muted">${TARA_INTRO[k]}</p>` +
-    TARA_NAME[k].map((t, i) => `<p><b>${i + 1}. ${t} :-</b> ${TARA_FX[k][i]}</p>`).join("") +
+    TARA_NAME[k].map((t, i) => `<p><b>${i + 1}. ${t} :-</b> ${taraFx(k, i)}</p>`).join("") +
     `<p>${TARA_RULE[k]}</p><p><b>10. ${L().masaRef} :-</b> ${MASA_RULE[k]}</p>`;
   $("guideRefBody").innerHTML = guideHTML(k);
 }
@@ -1295,7 +1480,7 @@ function renderTara(r) {
     return `<div class="tara-item${i === curI ? " cur" : ""}">
       <div class="tara-top"><b>${nakName(s.index)}</b>${L().till(shortHTML(toLocal(s.end)))}<span class="arrow">→</span><b>${TARA_NAME[LANG][x.t]} (${x.t + 1})</b>
         <span class="chip ${good ? "good" : "bad"}">${good ? L().good : L().bad}</span>${x.avoid ? `<span class="chip bad">${L().avoid}</span>` : ""}${i === curI ? `<span class="chip live">${L().now}</span>` : ""}</div>
-      <div class="fx">${TARA_FX[LANG][x.t]}</div>
+      <div class="fx">${taraFx(LANG, x.t)}</div>
       <div class="meta">${L().count(x.n, x.nav)}</div>
     </div>`;
   }).join("");
@@ -2220,7 +2405,7 @@ function tipHTML(w, r) {
     <div class="sec">${L().horaL}: <b>${lordName(w.lord)}</b> (${L().horaNo(hr.isDay, hr.isDay ? hr.i + 1 : hr.i - 11)})</div>
     <div class="fx">${HORA_FX[LANG][LORDS.indexOf(w.lord)]}</div>
     ${w.nak !== null ? `<div class="sec">${L().nak}: <b>${nakName(w.nak)}</b>${t !== null ? ` · ${L().taraL}: <b>${TARA_NAME[LANG][t]} (${t + 1})</b>` : ""}</div>` : ""}
-    ${t !== null ? `<div class="fx">${TARA_FX[LANG][t]}</div>` : ""}`;
+    ${t !== null ? `<div class="fx">${taraFx(LANG, t)}</div>` : ""}`;
 }
 // ---------- Tooltips (shared by the main band and the 10-day bands) ----------
 let pinned = null;

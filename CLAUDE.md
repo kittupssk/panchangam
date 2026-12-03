@@ -59,6 +59,7 @@ Screenshots from `npm run test:ui` land in `test-output/` (git-ignored). Look at
 - No good/bad words (మంచిది/చెడ్డది) in the hora tables. Never mention the book's publisher name on the page.
 - Never mention "the book", "పుస్తకం", "గ్రంథం" or the publisher on the page (text, tooltips, notes); say "standard offset" / "reference times" instead. In code comments prefer "reference data" to "the book". The photos in `data/book-pages/` stay for checking calculations.
 - Every user-visible string exists in both `I18N.te` and `I18N.en` (longer reference data, such as `GUIDE`, `TARA_FX`, `MASA_RULE`, keeps its own `te`/`en` pair). English is a translation of the Telugu, not a separate wording.
+- Hora results (`HORA_FX`, `HORA_INTRO`), tara results and remedies (`TARA_FX`, `TARA_INTRO`, `TARA_RULE`) and the desantara note (`note`) are **our own summaries of several panchangams and astrology references**, not any one book's wording. Tara lords and vehicles are not shown (sources disagree). Keep new reference text in the same spirit: combine sources, write it fresh, Telugu first, English as its translation.
 - The bottom note has three sections: town offset, good times, and a disclaimer (`discTitle`/`discHow`/`discAdvice`: how values are calculated; reference only, consult a siddhanti/pandit for muhurtams). The UI test expects 3 headings.
 - Headings in the bottom note use `.sub-h` (bold orange). Noto Sans Telugu is loaded at weight 600 so Telugu bold really is bold.
 

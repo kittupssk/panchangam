@@ -51,6 +51,16 @@ const check = (ok, msg) => { if (!ok) { failures++; console.log("  FAIL " + msg)
     check(s.vara.includes(lang === "te" ? "శనివారం" : "Sanivara"), "31-10-2026 should be Saturday: " + s.vara);
     if (lang === "te") check(!/\b(AM|PM)\b/.test(s.panch), "Telugu panchangam shows AM/PM");
     check(s.title === (lang === "te" ? "పంచాంగం - హోర చక్రం" : "Panchangam - Hora Chakram"), "title: " + s.title);
+    // ? help icons: every icon shows its help text on hover/focus, inside the viewport
+    const qn = await page.locator(".qm").count();
+    check(qn >= 20, `${v.name} ${lang}: only ${qn} ? icons`);
+    const qm = page.locator("#pTithi").locator("xpath=preceding-sibling::*[1]").locator(".qm");
+    await qm.scrollIntoViewIfNeeded();
+    if (v.name === "desktop") await qm.hover(); else await qm.focus();
+    const ht = await page.evaluate(() => { const t = document.getElementById("helpTip"), r = t.getBoundingClientRect(); return { shown: !t.hidden, text: t.textContent, l: r.left, r: r.right, w: window.innerWidth }; });
+    check(ht.shown && ht.text.length > 10, `${v.name} ${lang}: help text not shown for tithi ?`);
+    check(ht.l >= 0 && ht.r <= ht.w + 1, `${v.name} ${lang}: help text outside the screen (${Math.round(ht.l)}..${Math.round(ht.r)} of ${ht.w})`);
+    await page.keyboard.press("Escape");
     // 10-day section
     await page.evaluate(() => { const d = document.getElementById("daysRef"); d.open = true; d.dispatchEvent(new Event("toggle")); });
     await page.waitForTimeout(200);
@@ -96,7 +106,8 @@ const check = (ok, msg) => { if (!ok) { failures++; console.log("  FAIL " + msg)
     await page.click("#goodReset"); await page.click("#goodApply");
     check((await bars()) === before, "Default rules + Apply should restore the original bars");
     // Guidance (book pages): two headings, two tables, five list items; tables fit without the page scrolling sideways
-    await page.evaluate(() => { document.getElementById("guideRef").open = true; });
+    check(await page.evaluate(() => { const g = document.getElementById("guideRef"); return g.hidden && getComputedStyle(g).display === "none"; }), "Guidance fold-out should be hidden by default");
+    await page.evaluate(() => { const g = document.getElementById("guideRef"); g.hidden = false; g.open = true; });
     const gd = await page.evaluate(() => {
       const b = document.getElementById("guideRefBody"), W = (el) => el.getBoundingClientRect();
       return { h3: b.querySelectorAll("h3").length, tables: b.querySelectorAll("table").length, items: b.querySelectorAll("ol > li").length,
@@ -114,7 +125,7 @@ const check = (ok, msg) => { if (!ok) { failures++; console.log("  FAIL " + msg)
     check(gd.noteHeads.length === 3 && gd.noteHeads.every((x) => x === "600/block"), "bottom note headings not bold on their own line: " + gd.noteHeads.join(" "));
     await page.locator("#guideRef").screenshot({ path: path.join(OUT, `${v.name}-${lang}-guide.png`) });
     await page.locator(".note").screenshot({ path: path.join(OUT, `${v.name}-${lang}-note.png`) });
-    await page.evaluate(() => { document.getElementById("guideRef").open = false; });
+    await page.evaluate(() => { const g = document.getElementById("guideRef"); g.open = false; g.hidden = true; });
     await page.screenshot({ path: path.join(OUT, `${v.name}-${lang}.png`), fullPage: true });
     // Current tara: with a janma nakshatra and the current Hindu day, exactly one tara is marked
     await page.selectOption("#janma", "0");

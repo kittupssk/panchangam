@@ -282,6 +282,15 @@ tr.bad .glyph { background: var(--warn-soft); border-color: var(--warn); color: 
 }
 .gbar:hover, .gbar.on, .gbar.tip-src.on { background: color-mix(in srgb, var(--good) 65%, transparent); }
 .gbar:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.qm { display: inline-flex; align-items: center; justify-content: center; width: 1.15rem; height: 1.15rem; margin-left: 6px; border: 1px solid var(--accent);
+  border-radius: 50%; color: var(--accent); font: 600 0.72rem/1 var(--font-body); text-transform: none; letter-spacing: 0; cursor: help; vertical-align: middle; user-select: none; }
+.qm { position: relative; }
+.qm::after { content: ""; position: absolute; inset: -9px; }   /* bigger tap area */
+.qm:hover, .qm:focus-visible { background: var(--accent); color: var(--bg, #000); outline: none; }
+.help-tip { position: fixed; z-index: 30; width: max-content; max-width: min(300px, calc(100vw - 12px)); background: var(--surface); color: var(--ink);
+  border: 1px solid var(--accent); border-radius: 8px; padding: 9px 12px; font: 400 0.84rem/1.6 var(--font-body); text-transform: none; letter-spacing: 0;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.5); pointer-events: none; }
+.help-tip[hidden] { display: none; }
 .gtip {
   position: absolute; top: calc(var(--bh) + 22px); z-index: 6; width: max-content; max-width: min(320px, 100%);
   background: var(--surface); color: var(--ink); border: 1px solid var(--good); border-radius: 8px;
@@ -550,6 +559,8 @@ button.mini { padding: 3px 10px; font-size: 0.8rem; }
     <div id="taraBody"></div>
   </div>
 
+  <div class="help-tip" id="helpTip" role="tooltip" hidden></div>
+
   <div class="stats" id="stats"></div>
 
   <div class="band-wrap tip-host" id="bandWrap">
@@ -577,7 +588,7 @@ button.mini { padding: 3px 10px; font-size: 0.8rem; }
   <details class="ref" id="horaRef"><summary data-i18n="horaRef">హోరాధిపతులు - ఫలితములు</summary><div class="ref-body" id="horaRefBody"></div></details>
   <details class="ref" id="taraRef"><summary data-i18n="taraRef">తారలు, అధిపతులు - శాంతులు</summary><div class="ref-body" id="taraRefBody"></div></details>
 
-  <details class="ref" id="guideRef"><summary data-i18n="guideRef">సూచనలు</summary><div class="ref-body" id="guideRefBody"></div></details>
+  <details class="ref" id="guideRef" hidden><summary data-i18n="guideRef">సూచనలు</summary><div class="ref-body" id="guideRefBody"></div></details>
 
   <div class="note">
     <div class="note-sec"><h3 class="sub-h" data-i18n="noteTitle">దేశాంతర కాలము</h3><p data-i18n="note"></p><p data-i18n="noteWhen"></p></div>
@@ -1021,7 +1032,7 @@ function tithiName(i) {
   const t = TITHI[i % 15];
   return i < 15 ? (te ? "శుక్ల " + t[1] : "Shukla " + t[0]) : (te ? "బహుళ " + t[1] : "Bahula " + t[0]);
 }
-// Help texts shown on hover/long-press (title) for labels, keyed by the label's i18n key. English is a translation of the Telugu.
+// Help texts shown from the ? icon next to labels, keyed by the label's i18n key. English is a translation of the Telugu.
 const TIPS = {
   te: {
     date: "ఏ రోజు పంచాంగం చూడాలో ఎంచుకోండి. ఎంచుకోకపోతే ప్రస్తుత పంచాంగ దినం (ఆ ఊరి సూర్యోదయం నుండి) చూపబడుతుంది.",
@@ -1096,14 +1107,43 @@ const TIPS = {
     pasteTitle: "Paste the WhatsApp panchangam message to use it for that date.",
   },
 };
+// "?" icons: each labelled field gets a small ? that shows its help text on hover, keyboard focus or tap.
 function applyTips() {
+  document.querySelectorAll(".qm").forEach((q) => q.remove());
   document.querySelectorAll("[data-i18n], [data-i18n-html]").forEach((el) => {
     const tip = TIPS[LANG][el.dataset.i18n || el.dataset.i18nHtml];
-    if (!tip) return;
-    const host = el.closest(".prow, .field") || el;
-    host.title = tip;
+    if (!tip || el.matches("button")) return;   // buttons explain themselves; their field label has the icon
+    const q = document.createElement("span");
+    q.className = "qm"; q.textContent = "?"; q.tabIndex = 0; q.setAttribute("role", "button");
+    q.setAttribute("aria-label", tip); q.dataset.help = tip;
+    const lab = el.closest("label");
+    if (lab && lab !== el) lab.append(q);
+    else if (el.parentElement.matches("h2")) el.after(q);
+    else el.append(q);
+    q.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") showHelp(q); });
+    q.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && helpPinned !== q) hideHelp(); });
+    q.addEventListener("focus", () => showHelp(q));
+    q.addEventListener("blur", () => { if (helpPinned !== q) hideHelp(); });
+    q.addEventListener("click", (e) => {
+      e.preventDefault(); e.stopPropagation();
+      if (helpPinned === q) hideHelp(); else { showHelp(q); helpPinned = q; }
+    });
+    q.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); q.click(); } });
   });
 }
+let helpPinned = null;
+function showHelp(q) {
+  const t = $("helpTip");
+  t.textContent = q.dataset.help; t.hidden = false;
+  const r = q.getBoundingClientRect(), w = t.offsetWidth, vw = document.documentElement.clientWidth;
+  t.style.left = Math.max(6, Math.min(vw - w - 6, r.left + r.width / 2 - w / 2)) + "px";
+  const below = r.bottom + 8, h = t.offsetHeight;
+  t.style.top = (below + h > window.innerHeight && r.top - h - 8 > 0 ? r.top - h - 8 : below) + "px";
+}
+function hideHelp() { helpPinned = null; $("helpTip").hidden = true; }
+document.addEventListener("click", hideHelp);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideHelp(); });
+window.addEventListener("scroll", hideHelp, { passive: true, capture: true });
 function applyLang() {
   document.documentElement.lang = LANG;
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = L()[el.dataset.i18n]; });

@@ -105,7 +105,7 @@ const check = (ok, msg) => { if (!ok) { failures++; console.log("  FAIL " + msg)
     check((await bars()) >= before, "Apply with all horas should not reduce good times");
     await page.click("#goodReset"); await page.click("#goodApply");
     check((await bars()) === before, "Default rules + Apply should restore the original bars");
-    // Guidance: three headings, three tables, nine list items; tables fit without the page scrolling sideways
+    // Guidance: three headings, three tables, eight list items; tables fit without the page scrolling sideways
     check(await page.evaluate(() => { const g = document.getElementById("guideRef"); return !g.hidden && getComputedStyle(g).display !== "none"; }), "Guidance fold-out should be shown");
     await page.evaluate(() => { document.getElementById("guideRef").open = true; });
     const gd = await page.evaluate(() => {
@@ -118,7 +118,7 @@ const check = (ok, msg) => { if (!ok) { failures++; console.log("  FAIL " + msg)
         overflow: document.documentElement.scrollWidth - window.innerWidth,
         noteHeads: [...document.querySelectorAll(".note .sub-h")].map((h) => getComputedStyle(h).fontWeight + "/" + getComputedStyle(h).display) };
     });
-    check(gd.h3 === 3 && gd.tables === 3 && gd.items === 9 && gd.rows === "7,7,7", "Guidance section content: " + JSON.stringify(gd));
+    check(gd.h3 === 3 && gd.tables === 3 && gd.items === 8 && gd.rows === "7,7,7", "Guidance section content: " + JSON.stringify(gd));
     check(gd.heads === 0, `Guidance tables: ${gd.heads} column headings hidden or empty`);
     check(gd.clipped === 0 && gd.outside === 0, `Guidance tables do not fit: ${gd.clipped} scroll inside, ${gd.outside} stick out`);
     check(gd.overflow <= 1, `page scrolls sideways by ${gd.overflow}px with the Guidance section open`);

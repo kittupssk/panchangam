@@ -203,9 +203,9 @@ html[lang="te"] .tara-head h2 { font-family: var(--font-te), var(--font-display)
 .tara-pick { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .tara-pick select { font: 500 0.95rem var(--font-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; min-width: 0; max-width: 100%; }
 html[lang="te"] .tara-pick select { font-family: var(--font-te), var(--font-body); }
-.tara-pick select.attn { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; animation: attnPulse 2s ease-in-out infinite; }
+.tara-pick select.attn, .field select.attn { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; animation: attnPulse 2s ease-in-out infinite; }
 @keyframes attnPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(240,160,75,0.55); } 50% { box-shadow: 0 0 0 6px rgba(240,160,75,0); } }
-@media (prefers-reduced-motion: reduce) { .tara-pick select.attn { animation: none; box-shadow: 0 0 0 3px rgba(240,160,75,0.35); } }
+@media (prefers-reduced-motion: reduce) { .tara-pick select.attn, .field select.attn { animation: none; box-shadow: 0 0 0 3px rgba(240,160,75,0.35); } }
 .tara-pick select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tara-item { padding: 12px 18px; border-top: 1px solid var(--line); display: grid; gap: 5px; }
 .tara-item.cur { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--now); }
@@ -247,8 +247,6 @@ tr.cur td:first-child { box-shadow: inset 3px 0 0 var(--now); }
 tr.good .glyph { background: var(--good-soft); border-color: var(--good); color: var(--good); }
 tr.bad .glyph { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
 .lord .chip { margin-left: 2px; font-size: 0.62rem; padding: 1px 5px; }
-.band .good { box-shadow: inset 0 -4px 0 var(--good); }
-.band .bad { box-shadow: inset 0 -4px 0 var(--warn); }
 .now-card.good .big-glyph { border-color: var(--good); color: var(--good); background: var(--good-soft); }
 .now-card.bad .big-glyph { border-color: var(--warn); color: var(--warn); background: var(--warn-soft); }
 .now-card .main .chip { font-family: var(--font-body); font-size: 0.65rem; vertical-align: middle; }
@@ -886,14 +884,14 @@ const I18N = {
     adjAll: "తిథి, నక్షత్ర, వర్జ్యాలకు కూడా దేశాంతరం కలుపు", dayH: "పగటి హోరలు", nightH: "రాత్రి హోరలు",
     lordH: "హోరాధిపతి", starts: "ప్రారంభం", ends: "ముగింపు", now: "ఇప్పుడు", night: "రాత్రి",
     calc: "లెక్కించినది", entered: "మీరు మార్చినది",
-    dayLen: "పగటి కాలం", dayHora: "పగటి హోర", nightHora: "రాత్రి హోర", curHora: "ప్రస్తుత హోర", notIn: "ఈ పట్టికలో లేదు",
+    dayLen: "పగటి కాలం", dayHora: "పగటి హోర సమయం", nightHora: "రాత్రి హోర సమయం", curHora: "ప్రస్తుత హోర", notIn: "ఈ పట్టికలో లేదు",
     varaL: "వారం", srL: "సూర్యోదయం", ssL: "సూర్యాస్తమయం",
     moodh: "మౌఢ్యమి", moodhName: { guru: "గురు మౌఢ్యమి", sukra: "శుక్ర మౌఢ్యమి" }, moodhNone: "లేదు",
     moodhRange: (a, b) => `${a} నుండి ${b} వరకు`, moodhNext: (a, b) => `తదుపరి ${a} నుండి ${b} వరకు`,
     yoga: "యోగం", karana: "కరణం", rahu: "రాహుకాలం", sunRasi: "సూర్యరాశి", moonRasi: "చంద్రరాశి",
     amrit: "అమృతకాలం", yama: "యమగండం", noAmrit: "అమృతకాలం లేదు",
     abhijit: "అభిజిత్ ముహూర్తం", abhLagna: "అభిజిత్ లగ్నం", abhS: "అభిజిత్",
-    noVarj: "వర్జ్యం లేదు", pending: "అమలు చేయడానికి ‘మళ్ళీ లెక్కించు’ నొక్కండి", nearest: " · మీకు దగ్గరలో",
+    noVarj: "వర్జ్యం లేదు", pending: "అమలు చేయడానికి ‘మళ్ళీ లెక్కించు’ నొక్కండి",
     errFill: "తేదీ, సూర్యోదయం, సూర్యాస్తమయం, దేశాంతరం నింపండి.", errSet: "సూర్యాస్తమయం సూర్యోదయం తరువాత ఉండాలి. సూర్యాస్తమయ సమయం సరిచూడండి.",
     discTitle: "ముఖ్య గమనిక",
     discHow: "ఈ పేజీలోని సమయాలన్నీ సూర్య సిద్ధాంత గణితముతో లెక్కించబడినవి. రాజమండ్రి సమయ విలువలకు అనుగుణముగా సరిచేయబడినవి; ఇతర పట్టణములకు దేశాంతర నిమిషములను మార్చి చూపబడును. సూర్యోదయ, సూర్యాస్తమయములు సూర్య బింబ కేంద్రమును ఆధారముగా లెక్కించబడినవి. కొన్ని సమయములు ఇతర పంచాంగములతో కొన్ని నిమిషములు తేడా ఉండవచ్చు. ఈ సమయాలు సాంప్రదాయ సూర్య సిద్ధాంత పద్ధతిలో లెక్కించబడినవి; ఆధునిక ఖగోళ (దృక్) గణితం వాడే వెబ్‌సైట్లు, యాప్‌లతో తిథి, నక్షత్రాది సమయాలలో కొన్ని నిమిషాలు, అప్పుడప్పుడు ఇంకా ఎక్కువ తేడా ఉండవచ్చు. ఇతర రాష్ట్రాల ఊర్లకు సూర్యోదయ, సూర్యాస్తమయాలు ఆ ఊరి అక్షాంశ, రేఖాంశాలతో లెక్కించబడును.",
@@ -955,14 +953,14 @@ const I18N = {
     adjAll: "Apply the town offset to tithi, nakshatra and Varjyam too", dayH: "Day horas", nightH: "Night horas",
     lordH: "Hora lord", starts: "Starts", ends: "Ends", now: "Now", night: "night",
     calc: "Calculated", entered: "Entered by you",
-    dayLen: "Day length", dayHora: "Day hora", nightHora: "Night hora", curHora: "Current hora", notIn: "Not in this chart",
+    dayLen: "Day length", dayHora: "Day hora duration", nightHora: "Night hora duration", curHora: "Current hora", notIn: "Not in this chart",
     varaL: "Varam", srL: "Sunrise", ssL: "Sunset",
     moodh: "Moudhyam", moodhName: { guru: "Guru moudhyam", sukra: "Sukra moudhyam" }, moodhNone: "none",
     moodhRange: (a, b) => `from ${a} to ${b}`, moodhNext: (a, b) => `next from ${a} to ${b}`,
     yoga: "Yogam", karana: "Karanam", rahu: "Rahu kalam", sunRasi: "Surya rashi", moonRasi: "Chandra rashi",
     amrit: "Amrutakalam", yama: "Yamagandam", noAmrit: "No Amrutakalam today",
     abhijit: "Abhijit muhurtham", abhLagna: "Abhijit lagnam", abhS: "Abhijit",
-    noVarj: "No Varjyam today", pending: "Press Recalculate to apply", nearest: " · nearest to you",
+    noVarj: "No Varjyam today", pending: "Press Recalculate to apply",
     errFill: "Fill in the date, sunrise, sunset and town offset.", errSet: "Sunset must be later than sunrise. Check the sunset time.",
     discTitle: "Important Note",
     discHow: "All times on this page are calculated with Surya Siddhanta mathematics, fitted to Rajahmundry reference times. For other towns the desantara minutes are applied. Sunrise and sunset use the Sun's centre. Some times may differ from other panchangams by a few minutes. These times follow the traditional Surya Siddhanta method, so tithi, nakshatra and other times can differ by a few minutes, occasionally more, from websites and apps that use modern astronomical (drik) calculation. For towns in other states, sunrise and sunset are worked out from the town's own latitude and longitude.",
@@ -1584,7 +1582,7 @@ const T_OFF = 2, T_LAT = 3, T_LON = 4, T_GRP = 5;
 const townName = (t) => (LANG === "te" ? t[1] : t[0]);
 const signed = (n) => (n > 0 ? "+" + n : n < 0 ? "−" + Math.abs(n) : "0");
 let appliedOffset = -13; // standard convention: local time = Rajahmundry time - offset
-let nearestNote = false;
+let placeChosen = false; // true once the reader has picked a town (saved on this device)
 
 function fillTowns() {
   const sel = $("city"), keep = sel.value;
@@ -1598,7 +1596,8 @@ function fillTowns() {
 function townNote() {
   const t = TOWNS[+$("city").value];
   const v = appliedOffset;
-  $("cityNote").textContent = (v === t[T_OFF] ? L().stdOff(signed(v)) : L().stdOffYou(signed(t[T_OFF]), signed(v))) + (t[T_GRP] === "in" ? L().latNote : "") + (nearestNote ? L().nearest : "");
+  $("cityNote").textContent = (v === t[T_OFF] ? L().stdOff(signed(v)) : L().stdOffYou(signed(t[T_OFF]), signed(v))) + (t[T_GRP] === "in" ? L().latNote : "");
+  $("city").classList.toggle("attn", !placeChosen);
   $("offNote").textContent = L().rel(v);
 }
 function pendingState() {
@@ -1614,6 +1613,7 @@ function applyOffset() {
   const v = parseFloat($("offset").value);
   if (isNaN(v)) return;
   appliedOffset = v;
+  placeChosen = true;
   pendingState();
   render();
 }
@@ -1621,14 +1621,6 @@ function chooseTown(i, keepOffset) {
   $("city").value = String(i);
   if (!keepOffset) { appliedOffset = TOWNS[i][T_OFF]; $("offset").value = appliedOffset; }
   pendingState();
-}
-function nearestTown(lat, lon) {
-  let best = 0, bd = Infinity;
-  TOWNS.forEach((t, i) => {
-    const dy = t[T_LAT] - lat, dx = (t[T_LON] - lon) * Math.cos(lat * Math.PI / 180), d = dx * dx + dy * dy;
-    if (d < bd) { bd = d; best = i; }
-  });
-  return best;
 }
 function loadPrefs() {
   try { const l = localStorage.getItem("hora-lang"); if (l === "en" || l === "te") LANG = l; } catch (e) {}
@@ -1639,20 +1631,15 @@ function loadPrefs() {
   try { $("adjAll").checked = !!JSON.parse(localStorage.getItem("hora-inputs") || "{}").adjAll; } catch (e) {}
   if (s && s.name) { const k = TOWNS.findIndex((t) => t[0] === s.name); s.city = k >= 0 ? k : -1; } // saved index may predate list changes
   if (s && TOWNS[s.city]) {
+    placeChosen = true;
     appliedOffset = typeof s.offset === "number" ? s.offset : TOWNS[s.city][T_OFF];
     $("offset").value = appliedOffset;
     chooseTown(s.city, true);
     return;
   }
-  chooseTown(TOWNS.findIndex((t) => t[0] === "Hyderabad"));
-  // First visit: pick the nearest town when the browser shares a location (Claude's viewer does not)
-  try {
-    if (navigator.geolocation) navigator.geolocation.getCurrentPosition((pos) => {
-      nearestNote = true;
-      chooseTown(nearestTown(pos.coords.latitude, pos.coords.longitude));
-      render();
-    }, () => {}, { timeout: 8000, maximumAge: 3600000 });
-  } catch (e) {}
+  // First visit: Rajahmundry, with the town box blinking until the reader chooses. The device location is never read.
+  placeChosen = false;
+  chooseTown(0);
 }
 function save() {
   try {
@@ -2707,7 +2694,9 @@ $("sunset").addEventListener("input", () => { manual.sunset = true; markManual()
 $("offset").addEventListener("input", pendingState);
 $("offset").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); applyOffset(); } });
 $("apply").addEventListener("click", applyOffset);
-$("city").addEventListener("change", () => { nearestNote = false; chooseTown(+$("city").value); render(); });
+$("city").addEventListener("change", () => { placeChosen = true; chooseTown(+$("city").value); render(); });
+// Opening the list and keeping Rajahmundry is also a choice
+$("city").addEventListener("blur", () => { if (!placeChosen) { placeChosen = true; townNote(); save(); } });
 $("adjAll").addEventListener("change", render);
 $("bandScroll").addEventListener("scroll", () => { if (!$("gtip").hidden) hideTip(); }, { passive: true });
 $("pasteApply").addEventListener("click", applyPaste);

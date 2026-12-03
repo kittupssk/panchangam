@@ -100,6 +100,7 @@ button.ghost:hover { border-color: var(--accent); background: transparent; color
 .item .name { font-weight: 600; }
 .item .moon { width: 22px; height: 22px; flex: none; align-self: center; }
 .item .te { font-family: var(--font-te); color: var(--muted); }
+.item .muted { color: var(--muted); }
 .item .when { font: 500 0.95rem var(--font-mono); font-variant-numeric: tabular-nums; }
 .plus { color: var(--accent); font-weight: 700; font-size: 0.85em; white-space: nowrap; }
 .chip { font: 700 0.65rem var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; border-radius: 4px; padding: 2px 6px; }
@@ -2050,10 +2051,12 @@ function moodhamFmt(ms) {
 }
 function moodhamHTML(dayStart, dayEnd) {
   return ["guru", "sukra"].map((k) => {
-    const name = L().moodhName[k], cur = MOODHAM[k].find(([a, b]) => a < dayEnd && b > dayStart);
-    if (cur) return `<span><b>${name}</b> ${L().moodhRange(moodhamFmt(cur[0]), moodhamFmt(cur[1]))}</span>`;
+    // same look as the other rows: name in .name, date-times in .when
+    const name = `<span class="name">${L().moodhName[k]}</span>`, w = (ms) => `<span class="when" style="white-space:nowrap">${moodhamFmt(ms)}</span>`;
+    const cur = MOODHAM[k].find(([a, b]) => a < dayEnd && b > dayStart);
+    if (cur) return `${name}<span>${L().moodhRange(w(cur[0]), w(cur[1]))}</span>`;
     const next = MOODHAM[k].find(([a]) => a >= dayEnd);
-    return `<span>${name}: ${L().moodhNone}${next ? ` <span class="muted">· ${L().moodhNext(moodhamFmt(next[0]), moodhamFmt(next[1]))}</span>` : ""}</span>`;
+    return `${name}<span>${L().moodhNone}</span>${next ? `<span class="muted">· ${L().moodhNext(w(next[0]), w(next[1]))}</span>` : ""}`;
   });
 }
 

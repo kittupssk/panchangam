@@ -8,8 +8,9 @@
     "test:accuracy": "node tests/accuracy.js",
     "test:ui": "node tests/ui.js",
     "test:paste": "node tests/paste.js",
-    "test": "node tools/build.js --check && node tests/accuracy.js && node tests/ui.js && node tests/paste.js",
-    "moodham": "node tools/moodham-gen.js"
+    "test": "node tools/build.js --check && node tests/accuracy.js && node tests/ui.js && node tests/paste.js && node tests/towns.js",
+    "moodham": "node tools/moodham-gen.js",
+    "test:towns": "node tests/towns.js"
   },
   "devDependencies": {
     "astronomy-engine": "2.1.19",

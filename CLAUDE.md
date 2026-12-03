@@ -11,7 +11,7 @@ Owner: Krishna. Users read it mostly in Telugu, often on phones.
 | `index.html` | **Built file. Never edit by hand.** `npm run build` wraps `src/hora-chart.html` in a full HTML document. GitHub Pages serves it. |
 | `data/book-data.js` | Times transcribed from the reference book (30 Oct 2026 – 7 Apr 2027): tithi, nakshatra, yogam end times, varjyam starts, sunrise/sunset, lagna end times (14 Oct 2026 – 6 Apr 2027). |
 | `data/book-pages/` | Photos of the book pages the data came from. Check these when a book value looks wrong. |
-| `tests/` | `accuracy.js` (engine vs book), `ui.js` (layout/behaviour on desktop, phone, phone sideways, te/en), `paste.js` (WhatsApp paste). |
+| `tests/` | `accuracy.js` (engine vs book), `ui.js` (layout/behaviour on desktop, phone, phone sideways, te/en), `paste.js` (WhatsApp paste), `towns.js` (town groups, latitude sunrise for other states). |
 | `tools/build.js` | Build / `--check` that `index.html` matches the source. |
 | `tools/moodham-gen.js` | Regenerates the Guru/Sukra moudhyam table (uses `astronomy-engine`). |
 
@@ -42,7 +42,8 @@ Screenshots from `npm run test:ui` land in `test-output/` (git-ignored). Look at
 - The offset applies to sunrise, sunset, horas, durmuhurtham, Rahu kalam, Yamagandam, Abhijit muhurtham and lagnam.
 - It does **not** apply to tithi, nakshatra, varjyam, amrutakalam, yogam, karanam (they are the same instant everywhere) unless the user ticks the "apply to all" box.
 - The day is the **town's** sunrise to its next sunrise (`dayWindow`): it decides which tithis, nakshatras, yogams, karanams, varjyams and amrutakalams are listed for a date, the taras, the masam/paksham line and the green bars. With "apply to all" ticked the shown times already move by the offset, so the real window stays Rajahmundry's.
-- Sunrise/sunset for a town = Rajahmundry's minus the offset (the book's method), not calculated from the town's latitude.
+- Towns are in three groups (`T_GRP`): `te` Telugu states, `in` other Indian states, `ab` other countries; the town list shows them as తెలుగు రాష్ట్రాలు / ఇతర రాష్ట్రాలు / ఇతర దేశాలు, Rajahmundry first. Offsets for added cities = 4 min per degree of longitude from Rajahmundry (81.78 E).
+- Sunrise/sunset for a Telugu-state or foreign town = Rajahmundry's minus the offset (the book's method). For other-state towns (`in`) the sunrise and sunset come from the town's own latitude and longitude (`latCorr`, added to the Rajahmundry values so `+ offset` still gives the town's time), because far north/south cities can be 30+ minutes off with the offset alone. The Rajahmundry sunrise/sunset fields still show Rajahmundry's values. `tests/towns.js` checks this.
 
 ## Hora
 
@@ -60,7 +61,7 @@ Screenshots from `npm run test:ui` land in `test-output/` (git-ignored). Look at
 - Never mention "the book", "పుస్తకం", "గ్రంథం" or the publisher on the page (text, tooltips, notes); say "standard offset" / "reference times" instead. In code comments prefer "reference data" to "the book". The photos in `data/book-pages/` stay for checking calculations.
 - Every user-visible string exists in both `I18N.te` and `I18N.en` (longer reference data, such as `GUIDE`, `TARA_FX`, `MASA_RULE`, keeps its own `te`/`en` pair). English is a translation of the Telugu, not a separate wording.
 - Hora results (`HORA_FX`, `HORA_INTRO`), tara results and remedies (`TARA_FX`, `TARA_INTRO`, `TARA_RULE`), the Guidance section (`GUIDE`) and the desantara note (`note`) are **our own summaries of several panchangams and astrology references**, not any one book's wording. Tara lords (`TARA_LORD`) are shown as in the Telugu panchangam tradition used for this page, with a note that some panchangams give a different set; tara vehicles and dosha ghadiyas are not shown. The month-result method (`MASA_RULE`) is still the reference panchangam's; no other source for it was found. Keep new reference text in the same spirit: combine sources, write it fresh, Telugu first, English as its translation.
-- The bottom note has three sections: town offset, good times, and a disclaimer (`discTitle`/`discHow`/`discAdvice`: how values are calculated; reference only, consult a siddhanti/pandit for muhurtams). The UI test expects 3 headings.
+- The bottom note has three sections: town offset, good times, and a disclaimer (`discTitle`/`discHow`/`discAdvice`: how values are calculated, that they follow Surya Siddhanta so may differ from drik websites/apps, and that other-state towns use their own latitude; reference only, consult a siddhanti/pandit for muhurtams). The UI test expects 3 headings.
 - Headings in the bottom note use `.sub-h` (bold orange). Noto Sans Telugu is loaded at weight 600 so Telugu bold really is bold.
 
 ## Layout rules

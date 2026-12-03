@@ -894,7 +894,7 @@ const I18N = {
     noVarj: "వర్జ్యం లేదు", pending: "అమలు చేయడానికి ‘మళ్ళీ లెక్కించు’ నొక్కండి", nearest: " · మీకు దగ్గరలో",
     errFill: "తేదీ, సూర్యోదయం, సూర్యాస్తమయం, దేశాంతరం నింపండి.", errSet: "సూర్యాస్తమయం సూర్యోదయం తరువాత ఉండాలి. సూర్యాస్తమయ సమయం సరిచూడండి.",
     discTitle: "గమనిక",
-    discHow: "ఈ పేజీలోని సమయాలన్నీ సూర్య సిద్ధాంత గణితముతో లెక్కించబడినవి. రాజమండ్రి సమయ విలువలకు అనుగుణముగా సరిచేయబడినవి; ఇతర పట్టణములకు దేశాంతర నిమిషములను మార్చి చూపబడును. సూర్యోదయ, సూర్యాస్తమయములు సూర్య బింబ కేంద్రమును ఆధారముగా లెక్కించబడినవి. కొన్ని సమయములు ఇతర పంచాంగములతో కొన్ని నిమిషములు తేడా ఉండవచ్చు.",
+    discHow: "ఈ పేజీలోని సమయాలన్నీ సూర్య సిద్ధాంత గణితముతో లెక్కించబడినవి. రాజమండ్రి సమయ విలువలకు అనుగుణముగా సరిచేయబడినవి; ఇతర పట్టణములకు దేశాంతర నిమిషములను మార్చి చూపబడును. సూర్యోదయ, సూర్యాస్తమయములు సూర్య బింబ కేంద్రమును ఆధారముగా లెక్కించబడినవి. కొన్ని సమయములు ఇతర పంచాంగములతో కొన్ని నిమిషములు తేడా ఉండవచ్చు. ఈ సమయాలు సాంప్రదాయ సూర్య సిద్ధాంత పద్ధతిలో లెక్కించబడినవి; ఆధునిక ఖగోళ (దృక్) గణితం వాడే వెబ్‌సైట్లు, యాప్‌లతో తిథి, నక్షత్రాది సమయాలలో కొన్ని నిమిషాలు, అప్పుడప్పుడు ఇంకా ఎక్కువ తేడా ఉండవచ్చు. ఇతర రాష్ట్రాల ఊర్లకు సూర్యోదయ, సూర్యాస్తమయాలు ఆ ఊరి అక్షాంశ, రేఖాంశాలతో లెక్కించబడును.",
     discAdvice: "ఇది కేవలం సూచన కొరకు మాత్రమే. శుభకార్యములు, ముహూర్తముల కొరకు తప్పక మీ సిద్ధాంతులను లేదా పండితులను సంప్రదించండి.",
     goodNoteTitle: "శుభ సమయాలు (హోర పట్టీపై ఆకుపచ్చ గీతలు)",
     goodSetTitle: "శుభ సమయాల నియమాలు",
@@ -911,12 +911,13 @@ const I18N = {
     gnAllT: "అన్ని తిథులు", gnNone: "ఏదీ ఎంచుకోలేదు – శుభ సమయాలు చూపబడవు", gnMin: (m) => `కనీసం ${m} నిమిషాలు ఉండే సమయాలు మాత్రమే చూపబడతాయి.`,
     cleanNo: (l) => `${l.join(", ")} ${l.length > 1 ? "లేవు" : "లేదు"}`,
     noteTitle: "దేశాంతర కాలము",
-    note: "భూమి పడమర నుండి తూర్పుకు తిరుగుతుంది కాబట్టి తూర్పున ఉన్న ఊర్లలో సూర్యుడు ముందుగా, పడమర ఊర్లలో ఆలస్యంగా ఉదయిస్తాడు; రేఖాంశంలో ఒక్కో డిగ్రీకి సుమారు 4 నిమిషాల తేడా. ఈ తేడాయే దేశాంతరం. ఈ పేజీలో రాజమండ్రి ప్రామాణికం: ‘+’ అంటే రాజమండ్రి కంటే ముందు, ‘−’ అంటే ఆలస్యం. ఉదాహరణకు రాజమండ్రిలో సూర్యోదయం ఉ.\u00a06.20 అయిన రోజు విశాఖపట్నంలో (+6 ని॥) ఉ.\u00a06.14కి, హైదరాబాద్‌లో (−13 ని॥) ఉ.\u00a06.33కి సూర్యోదయం అవుతుంది. (అక్షాంశం వల్ల వచ్చే చిన్న తేడాను ఈ సులభ పద్ధతి లెక్కలోకి తీసుకోదు.)",
+    note: "భూమి పడమర నుండి తూర్పుకు తిరుగుతుంది కాబట్టి తూర్పున ఉన్న ఊర్లలో సూర్యుడు ముందుగా, పడమర ఊర్లలో ఆలస్యంగా ఉదయిస్తాడు; రేఖాంశంలో ఒక్కో డిగ్రీకి సుమారు 4 నిమిషాల తేడా. ఈ తేడాయే దేశాంతరం. ఈ పేజీలో రాజమండ్రి ప్రామాణికం: ‘+’ అంటే రాజమండ్రి కంటే ముందు, ‘−’ అంటే ఆలస్యం. ఉదాహరణకు రాజమండ్రిలో సూర్యోదయం ఉ.\u00a06.20 అయిన రోజు విశాఖపట్నంలో (+6 ని॥) ఉ.\u00a06.14కి, హైదరాబాద్‌లో (−13 ని॥) ఉ.\u00a06.33కి సూర్యోదయం అవుతుంది. తెలుగు రాష్ట్రాల ఊర్లకు ఈ సులభ పద్ధతినే వాడతాం; దూరంగా ఉండే ఇతర రాష్ట్రాల ఊర్లకు అక్షాంశం వల్ల వచ్చే తేడా కూడా కలిపి, ఆ ఊరి సూర్యోదయ, సూర్యాస్తమయాలు లెక్కిస్తాం.",
     noteWhen: "దేశాంతరము సూర్యోదయ, సూర్యాస్తమయ, హోర, దుర్ముహూర్త, రాహుకాల, యమగండ, అభిజిత్ ముహూర్త, లగ్న సమయములకు కలుపబడును; ఇవి ఆ ఊరి సూర్యోదయమును బట్టి మారును. తిథి, నక్షత్ర, వర్జ్య, అమృతకాల, యోగ, కరణ సమయములకు కలుపబడదు; ఇవి ఆకాశములో సూర్య చంద్రుల స్థితిని బట్టి ఏర్పడును గనుక అన్ని ఊర్లలో ఒకే క్షణమున మారును. కావలసినచో పైన గల గడిని ఎంచి వీటికి కూడా కలుపుకొనవచ్చును.",
     vara: (v, l, wd) => `వారం: <b>${v}</b> (${VASARA[wd]}) · మొదటి హోర ${l}`,
     till: (t) => `<span class="when">${t}</span>`,
     purti: "పూర్తి",
     range: (a, b) => `సూర్యోదయం నుండి సూర్యోదయం · ${a} – ${b}`,
+    grpTe: "తెలుగు రాష్ట్రాలు", grpIn: "ఇతర రాష్ట్రాలు", grpAb: "ఇతర దేశాలు", latNote: " · సూర్యోదయ, సూర్యాస్తమయాలు ఈ ఊరి అక్షాంశంతో",
     stdOff: (a) => `నిర్ణీత ${a} ని॥`, stdOffYou: (a, b) => `నిర్ణీత ${a}, మీరు ${b}`,
     rel: (v) => v === 0 ? "రాజమండ్రి సమయమే" : `రాజమండ్రి కంటే ${Math.abs(v)} ని॥ ${v > 0 ? "ముందు" : "ఆలస్యం"}`,
     hm: (h, m) => `${h} గం ${m} ని`, ms: (m, s) => `${m} ని ${s} సె`,
@@ -962,7 +963,7 @@ const I18N = {
     noVarj: "No Varjyam today", pending: "Press Recalculate to apply", nearest: " · nearest to you",
     errFill: "Fill in the date, sunrise, sunset and town offset.", errSet: "Sunset must be later than sunrise. Check the sunset time.",
     discTitle: "Note",
-    discHow: "All times on this page are calculated with Surya Siddhanta mathematics, fitted to Rajahmundry reference times. For other towns the desantara minutes are applied. Sunrise and sunset use the Sun's centre. Some times may differ from other panchangams by a few minutes.",
+    discHow: "All times on this page are calculated with Surya Siddhanta mathematics, fitted to Rajahmundry reference times. For other towns the desantara minutes are applied. Sunrise and sunset use the Sun's centre. Some times may differ from other panchangams by a few minutes. These times follow the traditional Surya Siddhanta method, so tithi, nakshatra and other times can differ by a few minutes, occasionally more, from websites and apps that use modern astronomical (drik) calculation. For towns in other states, sunrise and sunset are worked out from the town's own latitude and longitude.",
     discAdvice: "This is for reference only. For auspicious events, functions and muhurtams, please consult your siddhanti or pandit.",
     goodNoteTitle: "Good times (green bars on the hora band)",
     goodSetTitle: "Good-time rules",
@@ -979,12 +980,13 @@ const I18N = {
     gnAllT: "any tithi", gnNone: "none chosen, so no good times are shown", gnMin: (m) => `Only windows of at least ${m} minutes are shown.`,
     cleanNo: (l) => `No ${l.length > 1 ? `${l.slice(0, -1).join(", ")} or ${l[l.length - 1]}` : l[0]}`,
     noteTitle: "Town offset (desantara)",
-    note: "The Earth turns from west to east, so the Sun rises earlier in towns to the east and later in towns to the west: about 4 minutes for each degree of longitude. This difference is the desantara. This page uses Rajahmundry as the standard: ‘+’ means earlier than Rajahmundry, ‘−’ later. For example, on a day when sunrise at Rajahmundry is 06:20\u00a0AM, it is 06:14\u00a0AM at Visakhapatnam (+6 min) and 06:33\u00a0AM at Hyderabad (−13 min). (This simple method leaves out the small extra difference caused by latitude.)",
+    note: "The Earth turns from west to east, so the Sun rises earlier in towns to the east and later in towns to the west: about 4 minutes for each degree of longitude. This difference is the desantara. This page uses Rajahmundry as the standard: ‘+’ means earlier than Rajahmundry, ‘−’ later. For example, on a day when sunrise at Rajahmundry is 06:20\u00a0AM, it is 06:14\u00a0AM at Visakhapatnam (+6 min) and 06:33\u00a0AM at Hyderabad (−13 min). Towns in the Telugu states use this simple method; for the more distant towns in other states, the difference caused by latitude is included too, so their own sunrise and sunset are used.",
     noteWhen: "The offset is applied to sunrise, sunset, horas, durmuhurtham, Rahu kalam, Yamagandam, Abhijit muhurtham and lagnam, because these depend on the sunrise of the place. It is not applied to tithi, nakshatra, varjyam, amrutakalam, yogam and karanam, because they depend on the Sun and Moon positions in the sky and change at the same instant in every town. If you wish, tick the box above to apply it to these as well.",
     vara: (v, l) => `Vara: <b>${v}</b> · first hora ${l}`,
     till: (t) => `till <span class="when">${t}</span>`,
     purti: "all day",
     range: (a, b) => `sunrise to sunrise · ${a} – ${b}`,
+    grpTe: "Telugu states", grpIn: "Other states", grpAb: "Other countries", latNote: " · sunrise and sunset from this town's latitude",
     stdOff: (a) => `Standard offset ${a} min`, stdOffYou: (a, b) => `Standard offset ${a}, you set ${b}`,
     rel: (v) => v === 0 ? "Same as Rajahmundry" : `${Math.abs(v)} min ${v > 0 ? "earlier" : "later"} than Rajahmundry`,
     hm: (h, m) => `${h}h ${m}m`, ms: (m, s) => `${m}m ${s}s`,
@@ -1614,37 +1616,129 @@ const hhmm = (min) => { const r = Math.round(min); return `${pad(Math.floor(r / 
 let manual = { sunrise: false, sunset: false };
 
 // "Desantara kalamu": minutes from Rajahmundry (+ earlier, - later), Telugu name as printed, approximate coordinates
+// [English, Telugu, standard offset (min, + = earlier than Rajahmundry), lat, lon, group]
+// group: te = Telugu states (offsets from the reference table), in = other Indian states, ab = other countries.
+// Offsets for added cities: 4 minutes per degree of longitude from Rajahmundry (81.78 E).
 const TOWNS = [
-  ["Rajahmundry", "రాజమండ్రి", 0, 17.00, 81.80],
-  ["Adilabad", "ఆదిలాబాద్", -13, 19.66, 78.53], ["Adoni", "ఆదోని", -18, 15.63, 77.27], ["Agra", "ఆగ్రా", -14, 27.18, 78.01],
-  ["Anakapalli", "అనకాపల్లి", 5, 17.69, 83.00], ["Anantapur", "అనంతపురం", -16, 14.68, 77.60], ["Bapatla", "బాపట్ల", -5, 15.90, 80.47],
-  ["Bellary", "బళ్ళారి", -29, 15.14, 76.92], ["Bengaluru", "బెంగుళూరు", -13, 12.97, 77.59], ["Berhampur", "బరంపురం", 16, 19.31, 84.79],
-  ["Bhadrachalam", "భద్రాచలం", -3, 17.67, 80.89], ["Bhubaneswar", "భువనేశ్వరం", 16, 20.30, 85.82], ["Bobbili", "బొబ్బిలి", 6, 18.57, 83.36],
-  ["Chennai", "చెన్నై", -6, 13.08, 80.27], ["Chirala", "చీరాల", -5, 15.82, 80.35], ["Chittoor", "చిత్తూరు", -10, 13.22, 79.10],
-  ["Eluru", "ఏలూరు", -3, 16.71, 81.10], ["Gangavathi", "గంగావతి", -20, 15.43, 76.53], ["Gudivada", "గుడివాడ", -3, 16.43, 80.99],
-  ["Gudur", "గూడూరు", -13, 14.15, 79.85], ["Guntakal", "గుంతకల్లు", -18, 15.17, 77.37], ["Guntur", "గుంటూరు", -5, 16.31, 80.44],
-  ["Hindupur", "హిందూపురం", -17, 13.83, 77.49], ["Howrah", "హౌరా", 26, 22.59, 88.26], ["Hyderabad", "హైదరాబాద్", -13, 17.39, 78.49],
-  ["Ichchapuram", "ఇచ్ఛాపురం", 11, 19.11, 84.69], ["Jaggayyapeta", "జగ్గయ్యపేట", -1, 16.89, 80.10], ["Kadapa", "కడప", -12, 14.47, 78.82],
-  ["Kadiri", "కదిరి", -15, 14.11, 78.16], ["Kakinada", "కాకినాడ", 2, 16.99, 82.25], ["Kandukur", "కందుకూరు", -7, 15.22, 79.90],
-  ["Karimnagar", "కరీంనగర్", -11, 18.44, 79.13], ["Kavali", "కావలి", -7, 14.91, 79.99], ["Khammam", "ఖమ్మం", -6, 17.25, 80.15],
-  ["Kothagudem", "కొత్తగూడెం", -5, 17.55, 80.62], ["Kurnool", "కర్నూలు", -15, 15.83, 78.04], ["Lucknow", "లక్నో", -3, 26.85, 80.95],
-  ["Macherla", "మాచర్ల", -10, 16.48, 79.44], ["Machilipatnam", "మచిలీపట్నం", -2, 16.19, 81.14], ["Mahabubnagar", "మహబూబ్‌నగర్", -16, 16.74, 77.99],
-  ["Mangalagiri", "మంగళగిరి", -4, 16.43, 80.57], ["Medak", "మెదక్", -14, 18.05, 78.26], ["Mumbai", "ముంబాయి", -33, 19.08, 72.88],
-  ["Mysuru", "మైసూర్", -22, 12.30, 76.64], ["Nagarjuna Sagar", "నాగార్జునసాగర్", -1, 16.57, 79.31], ["Nagpur", "నాగపూర్", -10, 21.15, 79.09],
-  ["Nalgonda", "నల్గొండ", -10, 17.05, 79.27], ["Nandigama", "నందిగామ", -6, 16.77, 80.29], ["Nandyal", "నంద్యాల", -14, 15.48, 78.48],
-  ["Nellore", "నెల్లూరు", -8, 14.44, 79.99], ["New Delhi", "న్యూఢిల్లీ", -19, 28.61, 77.21], ["Ongole", "ఒంగోలు", -7, 15.50, 80.05],
-  ["Parvathipuram", "పార్వతీపురం", 6, 18.78, 83.43], ["Podili", "పొదిలి", -9, 15.60, 79.61], ["Proddatur", "ప్రొద్దుటూరు", -13, 14.75, 78.55],
-  ["Pune", "పూనా", -31, 18.52, 73.86], ["Puri", "పూరి", 16, 19.81, 85.83], ["Rameswaram", "రామేశ్వరం", -11, 9.29, 79.31],
-  ["Rangoon (Yangon)", "రంగూన్", 54, 16.87, 96.20], ["Repalle", "రేపల్లె", -4, 16.02, 80.83], ["Saluru", "సాలూరు", 5, 18.53, 83.21],
-  ["Sattenapalli", "సత్తెనపల్లి", -7, 16.39, 80.15], ["Secunderabad", "సికింద్రాబాద్", -12, 17.44, 78.50], ["Singapore", "సింగపూర్", 4, 1.35, 103.82],
-  ["Singareni", "సింగరేణి", -6, 17.59, 80.32], ["Sirpur", "సిర్పూరు", -9, 19.33, 79.47], ["Srikakulam", "శ్రీకాకుళం", 7, 18.30, 83.90],
-  ["Srikalahasti", "కాళహస్తి", -9, 13.75, 79.70], ["Sriharikota", "శ్రీహరికోట", -6, 13.72, 80.23], ["Sringeri", "శృంగేరి", -27, 13.42, 75.25],
-  ["Srisailam", "శ్రీశైలము", -12, 16.07, 78.87], ["Srungavarapukota", "శృంగవరపుకోట", 6, 18.11, 83.07], ["Suryapet", "సూర్యాపేట", -9, 17.14, 79.62],
-  ["Tekkali", "టెక్కలి", 10, 18.61, 84.23], ["Tenali", "తెనాలి", -5, 16.24, 80.64], ["Tirupati", "తిరుపతి", -10, 13.63, 79.42],
-  ["Varanasi", "వారణాశి", 4, 25.32, 82.97], ["Venkatagiri", "వెంకటగిరి", -8, 13.96, 79.58], ["Vijayawada", "విజయవాడ", -5, 16.51, 80.65],
-  ["Visakhapatnam", "విశాఖపట్నం", 6, 17.69, 83.22], ["Vizianagaram", "విజయనగరం", 6, 18.11, 83.40], ["Vuyyuru", "ఉయ్యూరు", -4, 16.37, 80.85],
+  ["Rajahmundry", "రాజమండ్రి", 0, 17.00, 81.80, "te"],
+  ["Adilabad", "ఆదిలాబాద్", -13, 19.66, 78.53, "te"],
+  ["Adoni", "ఆదోని", -18, 15.63, 77.27, "te"],
+  ["Agra", "ఆగ్రా", -14, 27.18, 78.01, "in"],
+  ["Anakapalli", "అనకాపల్లి", 5, 17.69, 83.00, "te"],
+  ["Anantapur", "అనంతపురం", -16, 14.68, 77.60, "te"],
+  ["Bapatla", "బాపట్ల", -5, 15.90, 80.47, "te"],
+  ["Bellary", "బళ్ళారి", -29, 15.14, 76.92, "in"],
+  ["Bengaluru", "బెంగుళూరు", -13, 12.97, 77.59, "in"],
+  ["Berhampur", "బరంపురం", 16, 19.31, 84.79, "in"],
+  ["Bhadrachalam", "భద్రాచలం", -3, 17.67, 80.89, "te"],
+  ["Bhubaneswar", "భువనేశ్వరం", 16, 20.30, 85.82, "in"],
+  ["Bobbili", "బొబ్బిలి", 6, 18.57, 83.36, "te"],
+  ["Chennai", "చెన్నై", -6, 13.08, 80.27, "in"],
+  ["Chirala", "చీరాల", -5, 15.82, 80.35, "te"],
+  ["Chittoor", "చిత్తూరు", -10, 13.22, 79.10, "te"],
+  ["Eluru", "ఏలూరు", -3, 16.71, 81.10, "te"],
+  ["Gangavathi", "గంగావతి", -20, 15.43, 76.53, "in"],
+  ["Gudivada", "గుడివాడ", -3, 16.43, 80.99, "te"],
+  ["Gudur", "గూడూరు", -13, 14.15, 79.85, "te"],
+  ["Guntakal", "గుంతకల్లు", -18, 15.17, 77.37, "te"],
+  ["Guntur", "గుంటూరు", -5, 16.31, 80.44, "te"],
+  ["Hindupur", "హిందూపురం", -17, 13.83, 77.49, "te"],
+  ["Howrah", "హౌరా", 26, 22.59, 88.26, "in"],
+  ["Hyderabad", "హైదరాబాద్", -13, 17.39, 78.49, "te"],
+  ["Ichchapuram", "ఇచ్ఛాపురం", 11, 19.11, 84.69, "te"],
+  ["Jaggayyapeta", "జగ్గయ్యపేట", -1, 16.89, 80.10, "te"],
+  ["Kadapa", "కడప", -12, 14.47, 78.82, "te"],
+  ["Kadiri", "కదిరి", -15, 14.11, 78.16, "te"],
+  ["Kakinada", "కాకినాడ", 2, 16.99, 82.25, "te"],
+  ["Kandukur", "కందుకూరు", -7, 15.22, 79.90, "te"],
+  ["Karimnagar", "కరీంనగర్", -11, 18.44, 79.13, "te"],
+  ["Kavali", "కావలి", -7, 14.91, 79.99, "te"],
+  ["Khammam", "ఖమ్మం", -6, 17.25, 80.15, "te"],
+  ["Kothagudem", "కొత్తగూడెం", -5, 17.55, 80.62, "te"],
+  ["Kurnool", "కర్నూలు", -15, 15.83, 78.04, "te"],
+  ["Lucknow", "లక్నో", -3, 26.85, 80.95, "in"],
+  ["Macherla", "మాచర్ల", -10, 16.48, 79.44, "te"],
+  ["Machilipatnam", "మచిలీపట్నం", -2, 16.19, 81.14, "te"],
+  ["Mahabubnagar", "మహబూబ్‌నగర్", -16, 16.74, 77.99, "te"],
+  ["Mangalagiri", "మంగళగిరి", -4, 16.43, 80.57, "te"],
+  ["Medak", "మెదక్", -14, 18.05, 78.26, "te"],
+  ["Mumbai", "ముంబాయి", -33, 19.08, 72.88, "in"],
+  ["Mysuru", "మైసూర్", -22, 12.30, 76.64, "in"],
+  ["Nagarjuna Sagar", "నాగార్జునసాగర్", -1, 16.57, 79.31, "te"],
+  ["Nagpur", "నాగపూర్", -10, 21.15, 79.09, "in"],
+  ["Nalgonda", "నల్గొండ", -10, 17.05, 79.27, "te"],
+  ["Nandigama", "నందిగామ", -6, 16.77, 80.29, "te"],
+  ["Nandyal", "నంద్యాల", -14, 15.48, 78.48, "te"],
+  ["Nellore", "నెల్లూరు", -8, 14.44, 79.99, "te"],
+  ["New Delhi", "న్యూఢిల్లీ", -19, 28.61, 77.21, "in"],
+  ["Ongole", "ఒంగోలు", -7, 15.50, 80.05, "te"],
+  ["Parvathipuram", "పార్వతీపురం", 6, 18.78, 83.43, "te"],
+  ["Podili", "పొదిలి", -9, 15.60, 79.61, "te"],
+  ["Proddatur", "ప్రొద్దుటూరు", -13, 14.75, 78.55, "te"],
+  ["Pune", "పూనా", -31, 18.52, 73.86, "in"],
+  ["Puri", "పూరి", 16, 19.81, 85.83, "in"],
+  ["Rameswaram", "రామేశ్వరం", -11, 9.29, 79.31, "in"],
+  ["Rangoon (Yangon)", "రంగూన్", 54, 16.87, 96.20, "ab"],
+  ["Repalle", "రేపల్లె", -4, 16.02, 80.83, "te"],
+  ["Saluru", "సాలూరు", 5, 18.53, 83.21, "te"],
+  ["Sattenapalli", "సత్తెనపల్లి", -7, 16.39, 80.15, "te"],
+  ["Secunderabad", "సికింద్రాబాద్", -12, 17.44, 78.50, "te"],
+  ["Singapore", "సింగపూర్", 4, 1.35, 103.82, "ab"],
+  ["Singareni", "సింగరేణి", -6, 17.59, 80.32, "te"],
+  ["Sirpur", "సిర్పూరు", -9, 19.33, 79.47, "te"],
+  ["Srikakulam", "శ్రీకాకుళం", 7, 18.30, 83.90, "te"],
+  ["Srikalahasti", "కాళహస్తి", -9, 13.75, 79.70, "te"],
+  ["Sriharikota", "శ్రీహరికోట", -6, 13.72, 80.23, "te"],
+  ["Sringeri", "శృంగేరి", -27, 13.42, 75.25, "in"],
+  ["Srisailam", "శ్రీశైలము", -12, 16.07, 78.87, "te"],
+  ["Srungavarapukota", "శృంగవరపుకోట", 6, 18.11, 83.07, "te"],
+  ["Suryapet", "సూర్యాపేట", -9, 17.14, 79.62, "te"],
+  ["Tekkali", "టెక్కలి", 10, 18.61, 84.23, "te"],
+  ["Tenali", "తెనాలి", -5, 16.24, 80.64, "te"],
+  ["Tirupati", "తిరుపతి", -10, 13.63, 79.42, "te"],
+  ["Varanasi", "వారణాశి", 4, 25.32, 82.97, "in"],
+  ["Venkatagiri", "వెంకటగిరి", -8, 13.96, 79.58, "te"],
+  ["Vijayawada", "విజయవాడ", -5, 16.51, 80.65, "te"],
+  ["Visakhapatnam", "విశాఖపట్నం", 6, 17.69, 83.22, "te"],
+  ["Vizianagaram", "విజయనగరం", 6, 18.11, 83.40, "te"],
+  ["Vuyyuru", "ఉయ్యూరు", -4, 16.37, 80.85, "te"],
+  ["Ahmedabad", "అహ్మదాబాద్", -37, 23.03, 72.58, "in"],
+  ["Amritsar", "అమృత్‌సర్", -28, 31.63, 74.87, "in"],
+  ["Ayodhya", "అయోధ్య", 2, 26.80, 82.20, "in"],
+  ["Bhopal", "భోపాల్", -17, 23.26, 77.41, "in"],
+  ["Chandigarh", "చండీగఢ్", -20, 30.73, 76.78, "in"],
+  ["Coimbatore", "కోయంబత్తూరు", -19, 11.02, 76.96, "in"],
+  ["Dehradun", "డెహ్రాడూన్", -15, 30.32, 78.03, "in"],
+  ["Dwarka", "ద్వారక", -51, 22.24, 68.97, "in"],
+  ["Guwahati", "గౌహతి", 40, 26.14, 91.74, "in"],
+  ["Haridwar", "హరిద్వార్", -14, 29.95, 78.16, "in"],
+  ["Hubballi", "హుబ్బళ్లి", -27, 15.36, 75.12, "in"],
+  ["Indore", "ఇండోర్", -24, 22.72, 75.86, "in"],
+  ["Jaipur", "జైపూర్", -24, 26.91, 75.79, "in"],
+  ["Kanchipuram", "కాంచీపురం", -8, 12.83, 79.70, "in"],
+  ["Kanpur", "కాన్పూర్", -6, 26.45, 80.33, "in"],
+  ["Kochi", "కొచ్చి", -22, 9.93, 76.27, "in"],
+  ["Kolkata", "కోల్‌కతా", 26, 22.57, 88.36, "in"],
+  ["Madurai", "మదురై", -15, 9.93, 78.12, "in"],
+  ["Mangaluru", "మంగళూరు", -28, 12.91, 74.86, "in"],
+  ["Mathura", "మథుర", -16, 27.49, 77.67, "in"],
+  ["Nashik", "నాసిక్", -32, 20.00, 73.79, "in"],
+  ["Panaji (Goa)", "పణజి (గోవా)", -32, 15.49, 73.83, "in"],
+  ["Patna", "పాట్నా", 13, 25.59, 85.14, "in"],
+  ["Prayagraj", "ప్రయాగ్‌రాజ్", 0, 25.44, 81.85, "in"],
+  ["Puducherry", "పుదుచ్చేరి", -8, 11.93, 79.83, "in"],
+  ["Raipur", "రాయ్‌పూర్", -1, 21.25, 81.63, "in"],
+  ["Ranchi", "రాంచీ", 14, 23.34, 85.31, "in"],
+  ["Shirdi", "షిర్డీ", -29, 19.77, 74.48, "in"],
+  ["Srinagar", "శ్రీనగర్", -28, 34.08, 74.80, "in"],
+  ["Surat", "సూరత్", -36, 21.17, 72.83, "in"],
+  ["Thiruvananthapuram", "తిరువనంతపురం", -19, 8.52, 76.94, "in"],
+  ["Tiruchirappalli", "తిరుచిరాపల్లి", -12, 10.79, 78.70, "in"],
+  ["Udupi", "ఉడుపి", -28, 13.34, 74.75, "in"],
+  ["Ujjain", "ఉజ్జయిని", -24, 23.18, 75.78, "in"],
+  ["Vadodara", "వడోదర", -34, 22.31, 73.18, "in"],
 ];
-const T_OFF = 2, T_LAT = 3, T_LON = 4;
+const T_OFF = 2, T_LAT = 3, T_LON = 4, T_GRP = 5;
 const townName = (t) => (LANG === "te" ? t[1] : t[0]);
 const signed = (n) => (n > 0 ? "+" + n : n < 0 ? "−" + Math.abs(n) : "0");
 let appliedOffset = -13; // standard convention: local time = Rajahmundry time - offset
@@ -1652,14 +1746,17 @@ let nearestNote = false;
 
 function fillTowns() {
   const sel = $("city"), keep = sel.value;
-  const order = TOWNS.map((t, i) => i).slice(1).sort((a, b) => townName(TOWNS[a]).localeCompare(townName(TOWNS[b]), LANG));
-  sel.innerHTML = [0, ...order].map((i) => `<option value="${i}">${townName(TOWNS[i])} (${signed(TOWNS[i][T_OFF])})</option>`).join("");
+  const opt = (i) => `<option value="${i}">${townName(TOWNS[i])} (${signed(TOWNS[i][T_OFF])})</option>`;
+  const group = (g) => TOWNS.map((t, i) => i).filter((i) => i > 0 && TOWNS[i][T_GRP] === g)
+    .sort((a, b) => townName(TOWNS[a]).localeCompare(townName(TOWNS[b]), LANG)).map(opt).join("");
+  sel.innerHTML = `<optgroup label="${L().grpTe}">${opt(0)}${group("te")}</optgroup>` +
+    `<optgroup label="${L().grpIn}">${group("in")}</optgroup><optgroup label="${L().grpAb}">${group("ab")}</optgroup>`;
   if (keep !== "") sel.value = keep;
 }
 function townNote() {
   const t = TOWNS[+$("city").value];
   const v = appliedOffset;
-  $("cityNote").textContent = (v === t[T_OFF] ? L().stdOff(signed(v)) : L().stdOffYou(signed(t[T_OFF]), signed(v))) + (nearestNote ? L().nearest : "");
+  $("cityNote").textContent = (v === t[T_OFF] ? L().stdOff(signed(v)) : L().stdOffYou(signed(t[T_OFF]), signed(v))) + (t[T_GRP] === "in" ? L().latNote : "") + (nearestNote ? L().nearest : "");
   $("offNote").textContent = L().rel(v);
 }
 function pendingState() {
@@ -1729,7 +1826,7 @@ function selectedDate() {
 }
 function fillSun() {
   const d = selectedDate(); if (!d) return;
-  const s = daySun(d.Y, d.M, d.D);
+  const s = daySun(d.Y, d.M, d.D, true);
   if (!manual.sunrise) $("sunrise").value = hhmm(s.sunrise);
   if (!manual.sunset) $("sunset").value = hhmm(s.sunset);
   markManual();
@@ -1784,8 +1881,9 @@ function compute() {
   const d = selectedDate(), sr = $("sunrise").value, ss = $("sunset").value;
   const off = -appliedOffset; // minutes added to Rajahmundry times
   if (!d || !sr || !ss || isNaN(off)) return { error: L().errFill };
-  const sunrise = toMin(sr), sunset = toMin(ss);
-  if (sunset <= sunrise) return { error: L().errSet };
+  if (toMin(ss) <= toMin(sr)) return { error: L().errSet };
+  const lc = bookFor(istMidnight(d.Y, d.M, d.D)) ? { dr: 0, ds: 0 } : latCorr(d.Y, d.M, d.D);
+  const sunrise = toMin(sr) + lc.dr, sunset = toMin(ss) + lc.ds;
   const dayLen = sunset - sunrise, nightLen = 1440 - dayLen;
   const dayHora = dayLen / 12, nightHora = nightLen / 12;
   const wd = new Date(Date.UTC(d.Y, d.M - 1, d.D)).getUTCDay();
@@ -2169,12 +2267,24 @@ function dayDur(base, wd, srMin, ssMin, off) {
   return PJ.durmuhurtham(wd, rise, set, rise + 1440 * 60000);
 }
 // Rajahmundry sunrise/sunset for a date in minutes: pasted if given, else calculated
-function daySun(Y, M, D) {
+// Towns in other Indian states lie far north or south of Rajahmundry, so moving its sunrise by the longitude
+// offset alone can be 30+ minutes out. For them the sunrise and sunset come from the town's own latitude and
+// longitude; the correction is expressed as minutes added to the Rajahmundry values, so "+ offset" still works.
+function curTown() { const i = +$("city").value; return TOWNS[isNaN(i) || !TOWNS[i] ? 0 : i]; }
+function latCorr(Y, M, D) {
+  const t = curTown();
+  if (t[T_GRP] !== "in") return { dr: 0, ds: 0 };
+  const base = istMidnight(Y, M, D), r = PJ.sunEvents(Y, M, D, REF.lat, REF.lon), c = PJ.sunEvents(Y, M, D, t[T_LAT], t[T_LON]);
+  const m = (x) => (x - base) / 60000;
+  return { dr: Math.round(m(c.rise) + t[T_OFF] - m(r.rise)), ds: Math.round(m(c.set) + t[T_OFF] - m(r.set)) };
+}
+function daySun(Y, M, D, raw) {
   const base = istMidnight(Y, M, D), b = bookFor(base), ev = PJ.sunEvents(Y, M, D, REF.lat, REF.lon);
+  const c = raw || b ? { dr: 0, ds: 0 } : latCorr(Y, M, D);
   return {
     base,
-    sunrise: b && b.sr !== null ? b.sr : Math.round((ev.rise - base) / 60000),
-    sunset: b && b.ss !== null ? b.ss : Math.round((ev.set - base) / 60000),
+    sunrise: (b && b.sr !== null ? b.sr : Math.round((ev.rise - base) / 60000)) + c.dr,
+    sunset: (b && b.ss !== null ? b.ss : Math.round((ev.set - base) / 60000)) + c.ds,
     pasted: !!b,
   };
 }

@@ -176,7 +176,7 @@ const check = (ok, msg) => { if (!ok) { failures++; console.log("  FAIL " + msg)
     check(past === 0, `tara marked as current on a past date (${past})`);
     await ctx.close();
   }
-  // Current tara at fixed times (fake clock), desktop, default town Hyderabad, janma Ashwini.
+  // Current tara at fixed times (fake clock), desktop, town set to Hyderabad, janma Ashwini.
   // 1 Nov 2026: Punarvasu ends 10.32 (book time); with "apply to all" the shown end moves to 10.45.
   // At 06.08 Hyderabad's sunrise (06.15) has not come, so the page opens 31 Oct, still in Punarvasu.
   console.log("current tara (fixed clock)");
@@ -186,6 +186,7 @@ const check = (ok, msg) => { if (!ok) { failures++; console.log("  FAIL " + msg)
     await page.clock.install({ time: new Date(`2026-11-01T${hm}:00+05:30`) });
     await page.addInitScript(() => { try { localStorage.clear(); } catch (e) {} });
     await page.goto(URL);
+    await page.evaluate(() => { chooseTown(TOWNS.findIndex((t) => t[0] === "Hyderabad")); render(); });
     await page.selectOption("#janma", "0");
     if (adj) await page.check("#adjAll");
     if (wantDate) await page.evaluate(() => jumpToNow());
@@ -308,18 +309,36 @@ const check = (ok, msg) => { if (!ok) { failures++; console.log("  FAIL " + msg)
     check(await page.inputValue("#date") === "2026-12-25", "a date picked by hand must not be replaced by the refresh");
     await ctx.close();
   }
+  console.log("first visit: Rajahmundry, blinking, never asks for location");
+  {
+    const ctx = await browser.newContext({ ...VIEWS[0], timezoneId: "Asia/Kolkata", geolocation: { latitude: 28.6, longitude: 77.2 } }), page = await ctx.newPage();
+    await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+    await page.addInitScript(() => { try { if (!sessionStorage.getItem("seen")) { localStorage.clear(); sessionStorage.setItem("seen", "1"); } } catch (e) {} window.__geo = 0; navigator.geolocation.getCurrentPosition = () => { window.__geo++; }; navigator.geolocation.watchPosition = () => { window.__geo++; }; });
+    await page.goto(URL);
+    check(await page.evaluate(() => TOWNS[+document.getElementById("city").value][0]) === "Rajahmundry", "first visit should default to Rajahmundry");
+    check(await page.evaluate(() => document.getElementById("city").classList.contains("attn")), "town box should blink on first visit");
+    check(await page.evaluate(() => window.__geo) === 0, "page must not ask for the device location");
+    await page.selectOption("#city", { index: 1 });
+    check(!(await page.evaluate(() => document.getElementById("city").classList.contains("attn"))), "town box should stop blinking after a choice");
+    const chosen = await page.inputValue("#city");
+    await page.reload();
+    check(await page.inputValue("#city") === chosen, "chosen town should be kept on this device");
+    check(!(await page.evaluate(() => document.getElementById("city").classList.contains("attn"))), "town box should not blink once a town is saved");
+    await ctx.close();
+  }
   console.log("town day window");
-  for (const [place, date, adj, want] of [[null, "2026-11-08", false, false], [null, "2026-11-07", false, true], [{ city: 0, offset: 0 }, "2026-11-08", false, true], [null, "2026-11-08", true, true]]) {
+  for (const [place, date, adj, want] of [[null, "2026-11-08", false, true], [null, "2026-11-07", false, true], ["hyd", "2026-11-08", false, false], ["hyd", "2026-11-07", false, true], [null, "2026-11-08", true, true]]) {
     const ctx = await browser.newContext({ ...VIEWS[0], timezoneId: "Asia/Kolkata" }), page = await ctx.newPage();
     await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
-    await page.addInitScript((p) => { try { localStorage.clear(); if (p) localStorage.setItem("hora-place", JSON.stringify(p)); } catch (e) {} }, place);
+    await page.addInitScript((p) => { try { localStorage.clear(); if (p && p !== "hyd") localStorage.setItem("hora-place", JSON.stringify(p)); } catch (e) {} }, place);
     await page.goto(URL);
+    if (place === "hyd") await page.evaluate(() => { chooseTown(TOWNS.findIndex((t) => t[0] === "Hyderabad")); render(); });
     if (adj) await page.check("#adjAll");
     await page.fill("#date", date);
     await page.dispatchEvent("#date", "input");
     await page.waitForTimeout(100);
     const naks = await page.textContent("#pNak");
-    const where = `${place ? "Rajahmundry" : "Hyderabad"} ${date}${adj ? " (apply to all)" : ""}`;
+    const where = `${place === "hyd" ? "Hyderabad" : "Rajahmundry"} ${date}${adj ? " (apply to all)" : ""}`;
     check(naks.includes("చిత్త") === want, `${where}: Chitta ${want ? "missing from" : "listed in"} the nakshatra list (${naks.trim()})`);
     await ctx.close();
   }

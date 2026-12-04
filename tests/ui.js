@@ -51,6 +51,24 @@ const check = (ok, msg) => { if (!ok) { failures++; console.log("  FAIL " + msg)
     check(s.vara.includes(lang === "te" ? "శనివారం" : "Sanivara"), "31-10-2026 should be Saturday: " + s.vara);
     if (lang === "te") check(!/\b(AM|PM)\b/.test(s.panch), "Telugu panchangam shows AM/PM");
     check(s.title === (lang === "te" ? "పంచాంగం - హోర చక్రం" : "Panchangam - Hora Chakram"), "title: " + s.title);
+    // Clock picker: open, pick hour 9 then minute 30 on the dial, PM, OK -> value 21:30, no sideways scroll
+    await page.click("#sunset");
+    await page.waitForSelector(".clk-dial");
+    const dial = async () => { const b = await page.locator(".clk-dial").boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2, r: b.width / 2 * 0.78, w: b.width }; };
+    let dl = await dial();
+    await page.screenshot({ path: path.join(OUT, `clock-${v.name}-${lang}.png`) });
+    const cb = await page.evaluate(() => { const r = document.querySelector(".clk-box").getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: window.innerWidth, h: window.innerHeight, ov: document.documentElement.scrollWidth - window.innerWidth }; });
+    check(cb.l >= 0 && cb.r <= cb.w && cb.t >= 0 && cb.b <= cb.h && cb.ov <= 1, `${v.name} ${lang}: clock picker outside the screen or page scrolls sideways`);
+    await page.mouse.click(dl.x - dl.r, dl.y);       // hour 9
+    await page.mouse.click(dl.x, dl.y + dl.r);       // minute 30 (picker switched to minutes after the hour)
+    await page.locator(".clk-ap button").nth(1).click();
+    await page.locator(".clk-btns button").nth(1).click();
+    check((await page.inputValue("#sunset")) === "21:30", `${v.name} ${lang}: clock picker gave ${await page.inputValue("#sunset")}`);
+    check(await page.evaluate(() => document.getElementById("sunset").classList.contains("edited")), `${v.name} ${lang}: sunset not marked edited`);
+    check((await page.locator(".clk-back").count()) === 0, "clock picker still open after OK");
+    await page.click("#sunset"); await page.keyboard.press("Escape");
+    check((await page.locator(".clk-back").count()) === 0 && (await page.inputValue("#sunset")) === "21:30", "Esc should close the picker without change");
+    await page.evaluate(() => document.getElementById("recalc").click()); // back to calculated times
     // ? help icons: every icon shows its help text on hover/focus, inside the viewport
     const qn = await page.locator(".qm").count();
     check(qn >= 20, `${v.name} ${lang}: only ${qn} ? icons`);

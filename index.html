@@ -83,6 +83,22 @@ header p { margin: 6px 0 0; color: var(--muted); max-width: 64ch; }
 .field input.edited, .field input.pending { border-color: var(--accent); }
 .field input:focus-visible, button:focus-visible, .check input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .field small { color: var(--muted); font-size: 0.78rem; }
+.field input[readonly].tpick { cursor: pointer; }
+/* Clock picker (sunrise / sunset): fixed, centred, works inside the artifact frame */
+.clk-back { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.6); padding: 8px; }
+.clk-box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 100%; max-height: 100%; overflow: auto; }
+.clk-box.wide { flex-direction: row; gap: 16px; }
+.clk-side { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.clk-lab { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.clk-read { display: flex; align-items: center; gap: 2px; font: 500 2.2rem var(--font-mono); }
+.clk-read button { font: inherit; padding: 0 8px; border: 1px solid transparent; background: transparent; border-radius: 6px; color: var(--muted); }
+.clk-read button.on { color: var(--ink); background: var(--accent-soft); border-color: var(--accent); }
+.clk-ap { display: flex; gap: 6px; }
+.clk-ap button { padding: 6px 10px; background: transparent; border-color: var(--line); color: var(--muted); font-size: 0.8rem; }
+.clk-ap button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.clk-dial { touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; border-radius: 50%; }
+.clk-dial:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.clk-btns { display: flex; gap: 8px; justify-content: flex-end; width: 100%; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
 .vara { font-size: 0.95rem; }
@@ -483,12 +499,12 @@ button.mini { padding: 3px 10px; font-size: 0.8rem; }
       </div>
       <div class="field sunf">
         <label for="sunrise" data-i18n-html="sunrise">సూర్యోదయం</label>
-        <input type="time" id="sunrise" step="60" required>
+        <input type="text" id="sunrise" readonly inputmode="none" autocomplete="off" aria-haspopup="dialog">
         <small id="srNote"></small>
       </div>
       <div class="field sunf">
         <label for="sunset" data-i18n-html="sunset">సూర్యాస్తమయం</label>
-        <input type="time" id="sunset" step="60" required>
+        <input type="text" id="sunset" readonly inputmode="none" autocomplete="off" aria-haspopup="dialog">
         <small id="ssNote"></small>
       </div>
     </div>
@@ -888,6 +904,7 @@ const I18N = {
   te: {
     title: "పంచాంగం - హోర చక్రం", date: "తేదీ", town: "మీ ఊరు", offset: "రాజమండ్రి నుండి దేశాంతరం (ని॥)", recalc: "మళ్ళీ లెక్కించు",
     sunrise: "సూర్యోదయం", sunset: "సూర్యాస్తమయం", useCalc: "లెక్కించిన సమయం వాడు", jump: "ప్రస్తుత హోర చూపు",
+    clkHour: "గంట", clkMin: "నిమిషం", clkOk: "సరే", clkCancel: "రద్దు", clkAm: "ఉదయం", clkPm: "సాయంత్రం",
     panch: "పంచాంగం", tithi: "తిథి", nak: "నక్షత్రం", varj: "వర్జ్యం", dur: "దుర్ముహూర్తం",
     adjAll: "తిథి, నక్షత్ర, వర్జ్యాలకు కూడా దేశాంతరం కలుపు", dayH: "పగటి హోరలు", nightH: "రాత్రి హోరలు",
     lordH: "హోరాధిపతి", starts: "ప్రారంభం", ends: "ముగింపు", now: "ఇప్పుడు", night: "రాత్రి",
@@ -955,6 +972,7 @@ const I18N = {
   en: {
     title: "Panchangam - Hora Chakram", date: "Date", town: "Your town", offset: "Offset from Rajahmundry (min)", recalc: "Recalculate",
     sunrise: "Sunrise", sunset: "Sunset", useCalc: "Use calculated sunrise", jump: "Jump to current hora",
+    clkHour: "Hour", clkMin: "Minute", clkOk: "OK", clkCancel: "Cancel", clkAm: "AM", clkPm: "PM",
     panch: "Panchangam", tithi: "Tithi", nak: "Nakshatra", varj: "Varjyam", dur: "Durmuhurtham",
     adjAll: "Apply the town offset to tithi, nakshatra and Varjyam too", dayH: "Day horas", nightH: "Night horas",
     lordH: "Hora lord", starts: "Starts", ends: "Ends", now: "Now", night: "night",
@@ -2698,6 +2716,103 @@ fillSun();
 render();
 $("lang").addEventListener("change", () => { LANG = $("lang").value; applyLang(); render(); });
 $("date").addEventListener("input", () => { followNow = false; manual = { sunrise: false, sunset: false }; fillSun(); render(); });
+// Analog clock picker for the sunrise / sunset boxes: pick the hour, then the minutes. .value stays "HH:MM" (24 h).
+function openClock(inp) {
+  if (document.querySelector(".clk-back")) return;
+  const NS = "http://www.w3.org/2000/svg", T = L();
+  const m0 = /^(\d{1,2}):(\d\d)$/.exec(inp.value) || [0, "6", "00"];
+  let hh = +m0[1] % 24, mm = +m0[2] % 60, pm = hh >= 12, h12 = hh % 12 || 12, mode = "h";
+  const wide = window.innerHeight < 500 && window.innerWidth > window.innerHeight;
+  const S = Math.max(150, Math.min(240, window.innerWidth - 56, wide ? window.innerHeight - 40 : window.innerHeight - 190)), R = S / 2;
+  const back = document.createElement("div"); back.className = "clk-back";
+  const box = document.createElement("div"); box.className = "clk-box" + (wide ? " wide" : "");
+  box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+  box.setAttribute("aria-label", document.querySelector(`label[for="${inp.id}"]`).textContent);
+  const side = document.createElement("div"); side.className = "clk-side";
+  const read = document.createElement("div"); read.className = "clk-read";
+  const bH = document.createElement("button"), bM = document.createElement("button"), colon = document.createElement("span");
+  [bH, bM].forEach((b) => b.type = "button"); colon.textContent = ":";
+  bH.setAttribute("aria-label", T.clkHour); bM.setAttribute("aria-label", T.clkMin);
+  read.append(bH, colon, bM);
+  const ap = document.createElement("div"); ap.className = "clk-ap";
+  const bA = document.createElement("button"), bP = document.createElement("button");
+  [bA, bP].forEach((b) => b.type = "button"); bA.textContent = T.clkAm; bP.textContent = T.clkPm;
+  ap.append(bA, bP);
+  const btns = document.createElement("div"); btns.className = "clk-btns";
+  const bC = document.createElement("button"), bO = document.createElement("button");
+  [bC, bO].forEach((b) => b.type = "button"); bC.textContent = T.clkCancel; bO.textContent = T.clkOk;
+  btns.append(bC, bO);
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", `${-R} ${-R} ${S} ${S}`); svg.setAttribute("width", S); svg.setAttribute("height", S);
+  svg.setAttribute("class", "clk-dial"); svg.setAttribute("tabindex", "0"); svg.setAttribute("role", "slider");
+  const g = document.createElementNS(NS, "g"); svg.append(g);
+  if (wide) { side.append(read, ap, btns); box.append(side, svg); } else { box.append(read, ap, svg, btns); }
+  back.append(box); document.body.append(back);
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const el = (tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt !== undefined) e.textContent = txt; return e; };
+  const draw = () => {
+    bH.textContent = h12; bM.textContent = pad2(mm);
+    bH.classList.toggle("on", mode === "h"); bM.classList.toggle("on", mode === "m");
+    bA.classList.toggle("on", !pm); bP.classList.toggle("on", pm);
+    bA.setAttribute("aria-pressed", !pm); bP.setAttribute("aria-pressed", pm);
+    svg.setAttribute("aria-label", mode === "h" ? T.clkHour : T.clkMin);
+    svg.setAttribute("aria-valuenow", mode === "h" ? h12 : mm);
+    g.textContent = "";
+    const rl = R * 0.78, val = mode === "h" ? h12 * 30 : mm * 6, vx = rl * Math.sin(val * Math.PI / 180), vy = -rl * Math.cos(val * Math.PI / 180);
+    g.append(el("circle", { r: R - 1, fill: "var(--bg)", stroke: "var(--line)" }));
+    g.append(el("line", { x1: 0, y1: 0, x2: vx, y2: vy, stroke: "var(--accent)", "stroke-width": 2 }));
+    g.append(el("circle", { r: 3, fill: "var(--accent)" }));
+    const on5 = mode === "h" || mm % 5 === 0;
+    g.append(el("circle", { cx: vx, cy: vy, r: R * 0.14, fill: "var(--accent)" }));
+    if (!on5) g.append(el("circle", { cx: vx, cy: vy, r: 2, fill: "var(--bg)" }));
+    for (let i = 1; i <= 12; i++) {
+      const a = i * 30 * Math.PI / 180, n = mode === "h" ? i : (i % 12) * 5, sel = mode === "h" ? i === h12 : (on5 && n === mm);
+      g.append(el("text", { x: rl * Math.sin(a), y: -rl * Math.cos(a), "text-anchor": "middle", "dominant-baseline": "central", "font-size": R * 0.13, "font-family": "var(--font-mono)", fill: sel ? "var(--bg)" : "var(--ink)" }, n));
+    }
+  };
+  const close = (ok) => {
+    document.removeEventListener("keydown", onKey, true); back.remove();
+    if (ok) { inp.value = pad2((h12 % 12) + (pm ? 12 : 0)) + ":" + pad2(mm); inp.dispatchEvent(new Event("input", { bubbles: true })); }
+    inp.focus();
+  };
+  const onKey = (e) => {
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(false); }
+    else if (e.key === "Tab") { // keep focus inside the dialog
+      const f = [...box.querySelectorAll("button"), svg].filter((x) => x.getAttribute("tabindex") !== "-1");
+      const i = f.indexOf(document.activeElement);
+      if (i < 0 || (e.shiftKey && i === 0) || (!e.shiftKey && i === f.length - 1)) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+    }
+  };
+  document.addEventListener("keydown", onKey, true);
+  const setFrom = (ev) => {
+    const r = svg.getBoundingClientRect(), dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height / 2);
+    const ang = (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360;
+    if (mode === "h") h12 = Math.round(ang / 30) % 12 || 12; else mm = Math.round(ang / 6) % 60;
+    draw();
+  };
+  svg.addEventListener("pointerdown", (ev) => { ev.preventDefault(); svg.setPointerCapture(ev.pointerId); svg.dataset.drag = "1"; svg.focus(); setFrom(ev); });
+  svg.addEventListener("pointermove", (ev) => { if (svg.dataset.drag) setFrom(ev); });
+  const up = () => { if (!svg.dataset.drag) return; delete svg.dataset.drag; if (mode === "h") { mode = "m"; draw(); } };
+  svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", () => { delete svg.dataset.drag; });
+  svg.addEventListener("keydown", (e) => {
+    const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key];
+    if (d) { e.preventDefault(); if (mode === "h") h12 = ((h12 - 1 + d + 12) % 12) + 1; else mm = (mm + d + 60) % 60; draw(); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (mode === "h") { mode = "m"; draw(); } else close(true); }
+  });
+  bH.addEventListener("click", () => { mode = "h"; draw(); });
+  bM.addEventListener("click", () => { mode = "m"; draw(); });
+  bA.addEventListener("click", () => { pm = false; draw(); });
+  bP.addEventListener("click", () => { pm = true; draw(); });
+  bC.addEventListener("click", () => close(false));
+  bO.addEventListener("click", () => close(true));
+  back.addEventListener("pointerdown", (e) => { if (e.target === back) { e.preventDefault(); close(false); } });
+  draw(); svg.focus();
+}
+["sunrise", "sunset"].forEach((id) => {
+  const inp = $(id); inp.classList.add("tpick");
+  inp.addEventListener("click", () => openClock(inp));
+  inp.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openClock(inp); } });
+});
 $("sunrise").addEventListener("input", () => { manual.sunrise = true; markManual(); render(); });
 $("sunset").addEventListener("input", () => { manual.sunset = true; markManual(); render(); });
 $("offset").addEventListener("input", pendingState);

@@ -951,8 +951,8 @@ const I18N = {
     calc: "Calculated", entered: "Entered by you",
     dayLen: "Day length", dayHora: "Day hora duration", nightHora: "Night hora duration", curHora: "Current hora", notIn: "Not in this chart",
     varaL: "Varam", srL: "Sunrise", ssL: "Sunset",
-    moodh: "Moudhyam", moodhName: { guru: "Guru moudhyam", sukra: "Sukra moudhyam" }, moodhNone: "none",
-    moodhRange: (a, b) => `from ${a} to ${b}`, moodhNext: (a, b) => `next from ${a} to ${b}`,
+    moodh: "Moudhyam", moodhName: { guru: "Guru moudhyam", sukra: "Sukra moudhyam" }, moodhNone: "None",
+    moodhRange: (a, b) => `from ${a} to ${b}`, moodhNext: (a, b) => `Next from ${a} to ${b}`,
     yoga: "Yogam", karana: "Karanam", rahu: "Rahu kalam", sunRasi: "Surya rashi", moonRasi: "Chandra rashi",
     amrit: "Amrutakalam", yama: "Yamagandam", noAmrit: "No Amrutakalam today",
     abhijit: "Abhijit muhurtham", abhLagna: "Abhijit lagnam", abhS: "Abhijit",
@@ -960,7 +960,7 @@ const I18N = {
     errFill: "Fill in the date, sunrise, sunset and town offset.", errSet: "Sunset must be later than sunrise. Check the sunset time.",
     discTitle: "Important Note",
     discHow: "All times on this page are calculated with Surya Siddhanta mathematics, fitted to Rajahmundry reference times (Sun's centre). They may differ by a few minutes from websites and apps that use modern (drik) calculation.",
-    discAdvice: "Important note: all information on this page is for reference only. For auspicious events, functions and muhurtams, please consult your siddhanti or pandit.",
+    discAdvice: "Important Note: All Information On This Page Is For Reference Only. For Auspicious Events, Functions And Muhurtams, Please Consult Your Siddhanti Or Pandit.",
     goodSetTitle: "Good-time rules",
     gsHint: "Choose the rules for the green good-time bars, then press Apply. A time is shown as good only when everything you choose holds at once. Your choices are saved on this device.",
     gsHora: "Horas", gsTithi: "Tithis", gsTara: "Taras", gsAvoid: "Leave out",
@@ -1884,7 +1884,7 @@ function moodhamHTML(dayStart, dayEnd) {
     const cur = MOODHAM[k].find(([a, b]) => a < dayEnd && b > dayStart);
     if (cur) return `${name}<span>${L().moodhRange(w(cur[0]), w(cur[1]))}</span>`;
     const next = MOODHAM[k].find(([a]) => a >= dayEnd);
-    return `${name}<span>${L().moodhNone}</span>${next ? `<span class="muted">· ${L().moodhNext(w(next[0]), w(next[1]))}</span>` : ""}`;
+    return `${name}<span>${L().moodhNone}</span>${next ? `<span class="muted">${L().moodhNext(w(next[0]), w(next[1]))}</span>` : ""}`;
   });
 }
 

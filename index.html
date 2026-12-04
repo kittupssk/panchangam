@@ -583,7 +583,7 @@ button.mini { padding: 3px 10px; font-size: 0.8rem; }
     <div class="tbl-wrap"><table id="nightTbl"></table></div>
   </section>
 
-  <details class="ref" id="goodRef"><summary data-i18n="goodSetTitle">శుభ సమయాల నియమాలు</summary><div class="ref-body" id="goodSet"></div></details>
+  <details class="ref" id="goodRef"><summary data-i18n="goodSetTitle">శుభ సమయాల నియమాలు</summary><div class="ref-body"><div class="good-note" id="goodNoteBody"></div><div id="goodSet"></div></div></details>
   <details class="ref" id="daysRef"><summary id="daysTitle">10 రోజుల పంచాంగం</summary><div class="days tip-host" id="daysBody"></div></details>
   <details class="ref" id="horaRef"><summary data-i18n="horaRef">హోరాధిపతులు - ఫలితములు</summary><div class="ref-body" id="horaRefBody"></div></details>
   <details class="ref" id="taraRef"><summary data-i18n="taraRef">తారలు, అధిపతులు - ఫలితాలు, శాంతులు</summary><div class="ref-body" id="taraRefBody"></div></details>
@@ -591,7 +591,6 @@ button.mini { padding: 3px 10px; font-size: 0.8rem; }
   <details class="ref" id="guideRef"><summary data-i18n="guideRef">సూచనలు</summary><div class="ref-body" id="guideRefBody"></div></details>
 
   <div class="note">
-    <div class="note-sec good-note"><h3 class="sub-h" data-i18n="goodNoteTitle"></h3><div id="goodNoteBody"></div></div>
     <div class="note-sec disclaimer"><h3 class="sub-h" data-i18n="discTitle"></h3><p data-i18n="note"></p><p data-i18n="discHow"></p><p class="imp-note" role="note" data-i18n="discAdvice"></p></div>
   </div>
 </div>
@@ -905,7 +904,6 @@ const I18N = {
     discTitle: "ముఖ్య గమనిక",
     discHow: "ఈ పేజీలోని సమయాలు సూర్య సిద్ధాంత గణితముతో, రాజమండ్రి ప్రామాణిక సమయాలకు అనుగుణంగా లెక్కించబడినవి (సూర్య బింబ కేంద్రం ఆధారంగా). ఆధునిక (దృక్) గణితం వాడే వెబ్‌సైట్లు, యాప్‌లతో కొన్ని నిమిషాలు తేడా ఉండవచ్చు.",
     discAdvice: "ముఖ్య గమనిక: ఈ పేజీలోని సమస్త సమాచారం కేవలం సూచన కొరకు మాత్రమే. శుభకార్యములు, ముహూర్తముల కొరకు తప్పక మీ సిద్ధాంతులను లేదా పండితులను సంప్రదించండి.",
-    goodNoteTitle: "శుభ సమయాలు (హోర పట్టీపై ఆకుపచ్చ గీతలు)",
     goodSetTitle: "శుభ సమయాల నియమాలు",
     gsHint: "హోర పట్టీపై ఆకుపచ్చ గీతలు ఏ నియమాలతో చూపాలో ఇక్కడ ఎంచుకుని ‘వర్తింపజేయి’ నొక్కండి. ఎంచుకున్నవన్నీ ఒకేసారి వర్తించే సమయాలే శుభ సమయాలుగా చూపబడతాయి. మీ ఎంపికలు ఈ పరికరంలో భద్రపరచబడతాయి.",
     gsHora: "హోరలు", gsTithi: "తిథులు", gsTara: "తారలు", gsAvoid: "వదిలివేయవలసినవి",
@@ -914,10 +912,10 @@ const I18N = {
     gsNoDur: "దుర్ముహూర్తం ఉన్న సమయం వదిలేయి", gsNoVarj: "వర్జ్యం ఉన్న సమయం వదిలేయి", gsNoYama: "యమగండం ఉన్న సమయం వదిలేయి", gsNoRahu: "రాహుకాలం ఉన్న సమయం వదిలేయి",
     gsAll: "అన్నీ", gsNone: "ఏదీ వద్దు", gsReset: "సాధారణ నియమాలు",
     gsApply: "వర్తింపజేయి", gsPending: "మార్పులు అమలు కావడానికి ‘వర్తింపజేయి’ నొక్కండి", gsApplied: "నియమాలు వర్తింపజేయబడ్డాయి",
-    gnIntro: (own) => `క్రింది నియమాలన్నీ ఒకేసారి వర్తించే సమయాలను శుభ సమయాలుగా చూపుతాము. ${own ? "ఇవి మీరు ఎంచుకున్న నియమాలు" : "ఇవి సాధారణ నియమాలు"}; వీటిని ‘శుభ సమయాల నియమాలు’ విభాగంలో మార్చుకోవచ్చు:`,
-    gnHora: (l) => `<b>హోర:</b> ${l} హోరలు.`, gnTithi: (l) => `<b>తిథి:</b> ${l}.`, gnTara: (l) => `<b>తారాబలం:</b> జన్మ నక్షత్రం నుండి ${l}. జన్మ నక్షత్రం ఎంచుకుంటేనే ఈ నియమం వర్తిస్తుంది.`,
-    gnNo: (l) => `${l.join(", ")} లేని సమయం.`,
-    gnAllT: "అన్ని తిథులు", gnNone: "ఏదీ ఎంచుకోలేదు – శుభ సమయాలు చూపబడవు", gnMin: (m) => `కనీసం ${m} నిమిషాలు ఉండే సమయాలు మాత్రమే చూపబడతాయి.`,
+    gnIntro: (own) => own ? "ప్రస్తుత నియమాలు (మీరు ఎంచుకున్నవి):" : "ప్రస్తుత నియమాలు (సాధారణమైనవి):",
+    gnHora: (l) => `<b>హోర:</b> ${l} హోరలు.`, gnTithi: (l) => `<b>తిథి:</b> ${l}.`, gnTara: (l) => `<b>తార:</b> ${l}.`,
+    gnNo: (l) => `<b>లేనివి:</b> ${l.join(", ")}.`,
+    gnAllT: "అన్ని తిథులు", gnNone: "ఏదీ ఎంచుకోలేదు – శుభ సమయాలు చూపబడవు", gnMin: (m) => `కనీసం ${m} నిమిషాల సమయాలు మాత్రమే.`,
     cleanNo: (l) => `${l.join(", ")} ${l.length > 1 ? "లేవు" : "లేదు"}`,
     note: "రేఖాంశంలో ఒక్కో డిగ్రీకి సుమారు 4 నిమిషాల తేడాతో తూర్పు ఊర్లలో సూర్యోదయం ముందుగా, పడమర ఊర్లలో ఆలస్యంగా అవుతుంది; దీనినే దేశాంతరం అంటారు. రాజమండ్రి ప్రామాణికం: ‘+’ అంటే ముందు, ‘−’ అంటే ఆలస్యం. ఇది సూర్యోదయ, సూర్యాస్తమయ, హోర, దుర్ముహూర్త, రాహుకాల, యమగండ, అభిజిత్, లగ్న సమయములకు కలుపబడును; తిథి, నక్షత్ర, వర్జ్య, అమృతకాల, యోగ, కరణములకు కలుపబడదు (పైన గడిని ఎంచితే కలుపబడును). ఇతర రాష్ట్రాల ఊర్లకు ఆ ఊరి అక్షాంశ, రేఖాంశాలతో లెక్కిస్తాం.",
     vara: (v, l, wd) => `వారం: <b>${v}</b> (${VASARA[wd]}) · మొదటి హోర ${l}`,
@@ -925,6 +923,7 @@ const I18N = {
     purti: "పూర్తి",
     range: (a, b) => `సూర్యోదయం నుండి సూర్యోదయం · ${a} – ${b}`,
     grpTe: "తెలుగు రాష్ట్రాలు", grpIn: "ఇతర రాష్ట్రాలు", latNote: " · సూర్యోదయ, సూర్యాస్తమయాలు ఈ ఊరి అక్షాంశంతో",
+    noneNote: "మీ ఊరు లేకపోతే, కింద గడిలో దేశాంతర నిమిషాలు ఇచ్చి మళ్ళీ లెక్కించు నొక్కండి",
     stdOff: (a) => `నిర్ణీత ${a} ని॥`, stdOffYou: (a, b) => `నిర్ణీత ${a}, మీరు ${b}`,
     rel: (v) => v === 0 ? "రాజమండ్రి సమయమే" : `రాజమండ్రి కంటే ${Math.abs(v)} ని॥ ${v > 0 ? "ముందు" : "ఆలస్యం"}`,
     hm: (h, m) => `${h} గం ${m} ని`, ms: (m, s) => `${m} ని ${s} సె`,
@@ -972,7 +971,6 @@ const I18N = {
     discTitle: "Important Note",
     discHow: "All times on this page are calculated with Surya Siddhanta mathematics, fitted to Rajahmundry reference times (Sun's centre). They may differ by a few minutes from websites and apps that use modern (drik) calculation.",
     discAdvice: "Important note: all information on this page is for reference only. For auspicious events, functions and muhurtams, please consult your siddhanti or pandit.",
-    goodNoteTitle: "Good times (green bars on the hora band)",
     goodSetTitle: "Good-time rules",
     gsHint: "Choose the rules for the green good-time bars, then press Apply. A time is shown as good only when everything you choose holds at once. Your choices are saved on this device.",
     gsHora: "Horas", gsTithi: "Tithis", gsTara: "Taras", gsAvoid: "Leave out",
@@ -981,10 +979,10 @@ const I18N = {
     gsNoDur: "Leave out Durmuhurtham", gsNoVarj: "Leave out Varjyam", gsNoYama: "Leave out Yamagandam", gsNoRahu: "Leave out Rahu kalam",
     gsAll: "All", gsNone: "None", gsReset: "Default rules",
     gsApply: "Apply", gsPending: "Press Apply for the changes to take effect", gsApplied: "Rules applied",
-    gnIntro: (own) => `A time is shown as good only when all of these rules hold at once. ${own ? "These are the rules you chose" : "These are the default rules"}; you can change them under ‘Good-time rules’:`,
-    gnHora: (l) => `<b>Hora:</b> ${l} hora.`, gnTithi: (l) => `<b>Tithi:</b> ${l}.`, gnTara: (l) => `<b>Tarabalam:</b> ${l} counted from the birth nakshatra. This applies only when a birth nakshatra is chosen.`,
-    gnNo: (l) => `No ${l.length > 1 ? `${l.slice(0, -1).join(", ")} or ${l[l.length - 1]}` : l[0]}.`,
-    gnAllT: "any tithi", gnNone: "none chosen, so no good times are shown", gnMin: (m) => `Only windows of at least ${m} minutes are shown.`,
+    gnIntro: (own) => own ? "Current rules (your choice):" : "Current rules (default):",
+    gnHora: (l) => `<b>Hora:</b> ${l} hora.`, gnTithi: (l) => `<b>Tithi:</b> ${l}.`, gnTara: (l) => `<b>Tara:</b> ${l}.`,
+    gnNo: (l) => `<b>Without:</b> ${l.join(", ")}.`,
+    gnAllT: "any tithi", gnNone: "none chosen, so no good times are shown", gnMin: (m) => `Only windows of ${m}+ minutes.`,
     cleanNo: (l) => `No ${l.length > 1 ? `${l.slice(0, -1).join(", ")} or ${l[l.length - 1]}` : l[0]}`,
     note: "The Sun rises earlier in towns to the east and later in towns to the west, by about 4 minutes per degree of longitude; this is the desantara. Rajahmundry is the standard: ‘+’ means earlier, ‘−’ later. The offset is applied to sunrise, sunset, horas, durmuhurtham, Rahu kalam, Yamagandam, Abhijit and lagnam; not to tithi, nakshatra, varjyam, amrutakalam, yogam and karanam (unless you tick the box above). Towns in other states use their own latitude and longitude.",
     vara: (v, l) => `Vara: <b>${v}</b> · first hora ${l}`,
@@ -992,6 +990,7 @@ const I18N = {
     purti: "all day",
     range: (a, b) => `sunrise to sunrise · ${a} – ${b}`,
     grpTe: "Telugu states", grpIn: "Other states", latNote: " · sunrise and sunset from this town's latitude",
+    noneNote: "If your town is not listed, enter your offset in minutes below and press Recalculate",
     stdOff: (a) => `Standard offset ${a} min`, stdOffYou: (a, b) => `Standard offset ${a}, you set ${b}`,
     rel: (v) => v === 0 ? "Same as Rajahmundry" : `${Math.abs(v)} min ${v > 0 ? "earlier" : "later"} than Rajahmundry`,
     hm: (h, m) => `${h}h ${m}m`, ms: (m, s) => `${m}m ${s}s`,
@@ -1582,6 +1581,7 @@ const TOWNS = [
   ["Udupi", "ఉడుపి", -28, 13.34, 74.75, "in"],
   ["Ujjain", "ఉజ్జయిని", -24, 23.18, 75.78, "in"],
   ["Vadodara", "వడోదర", -34, 22.31, 73.18, "in"],
+  ["None", "ఏది లేదు", 0, 17.00, 81.80, "none"], // town not listed: reader types own offset; Rajahmundry times, no latitude correction
 ];
 const T_OFF = 2, T_LAT = 3, T_LON = 4, T_GRP = 5;
 const townName = (t) => (LANG === "te" ? t[1] : t[0]);
@@ -1595,13 +1595,14 @@ function fillTowns() {
   const group = (g) => TOWNS.map((t, i) => i).filter((i) => i > 0 && TOWNS[i][T_GRP] === g)
     .sort((a, b) => townName(TOWNS[a]).localeCompare(townName(TOWNS[b]), LANG)).map(opt).join("");
   sel.innerHTML = `<optgroup label="${L().grpTe}">${opt(0)}${group("te")}</optgroup>` +
-    `<optgroup label="${L().grpIn}">${group("in")}</optgroup>`;
+    `<optgroup label="${L().grpIn}">${group("in")}</optgroup>` +
+    `<option value="${TOWNS.length - 1}">${townName(TOWNS[TOWNS.length - 1])}</option>`;
   if (keep !== "") sel.value = keep;
 }
 function townNote() {
   const t = TOWNS[+$("city").value];
   const v = appliedOffset;
-  $("cityNote").textContent = (v === t[T_OFF] ? L().stdOff(signed(v)) : L().stdOffYou(signed(t[T_OFF]), signed(v))) + (t[T_GRP] === "in" ? L().latNote : "");
+  $("cityNote").textContent = t[T_GRP] === "none" ? L().noneNote : (v === t[T_OFF] ? L().stdOff(signed(v)) : L().stdOffYou(signed(t[T_OFF]), signed(v))) + (t[T_GRP] === "in" ? L().latNote : "");
   $("city").classList.toggle("attn", !placeChosen);
   $("offNote").textContent = L().rel(v);
 }

@@ -35,6 +35,17 @@ const check = (ok, m) => { if (!ok) { failures++; console.log("  FAIL " + m); } 
     return r.sunrise - raw.sunrise;
   });
   check(hyd === 0, "Hyderabad should use the standard offset only");
+  // "None" (town not listed): Rajahmundry times plus the offset the reader types, no latitude correction
+  const none = await page.evaluate(() => {
+    const s = document.getElementById("city"), last = s.lastElementChild;
+    s.value = s.lastElementChild.value; s.dispatchEvent(new Event("change"));
+    const o = document.getElementById("offset"); o.value = "-20"; o.dispatchEvent(new Event("input"));
+    document.getElementById("apply").click();
+    const r = compute(), raw = daySun(2026, 12, 21, true);
+    return { label: last.textContent, tag: last.tagName, d: r.sunrise - raw.sunrise, off: r.off };
+  });
+  check(none.tag === "OPTION" && none.label === "None", "last entry should be the None option: " + none.label);
+  check(none.d === 0 && none.off === 20, `None should use Rajahmundry plus the typed offset (${none.d}/${none.off})`);
   check(errors.length === 0, "page errors: " + errors.join(" | "));
   await browser.close();
   console.log(failures ? `${failures} town check(s) failed` : "All town checks passed");

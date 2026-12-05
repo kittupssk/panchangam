@@ -341,6 +341,20 @@ html.land-phone .band div, html.land-phone[lang="te"] .band div { font-size: 0.9
 .band-wrap.mini .nowline { height: calc(9px + var(--bh) + 4px); }
 @media (max-width: 520px) { .band-wrap.mini .band div { font-size: 0.5rem; letter-spacing: -0.04em; } .drow { grid-template-columns: 3.6rem minmax(0, 1fr); gap: 8px; padding-inline: 10px; } }
 .gtip.wide { max-width: min(380px, 100%); }
+/* Good-time finder: form, then day bands built like the 10-day rows, a one-line header above each band */
+.ffields { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)) auto; gap: 12px; align-items: end; }
+@media (max-width: 760px) { .ffields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ffields .field:first-child { grid-column: 1 / -1; } }
+.ffields .field input[type="date"] { font-family: var(--font-body); }
+#finderOut { position: relative; }
+.fhead-title { padding: 12px 18px 6px; border-top: 1px solid var(--line); }
+.frow { border-top: 1px solid var(--line); }
+.frow .drow { border-top: 0; padding-top: 0; }
+.fhead { position: sticky; left: 0; box-sizing: border-box; width: var(--fw, 100%); padding: 9px 14px 0; font-size: 0.9rem; line-height: 1.5; overflow-wrap: anywhere; }
+.fdate { font: 600 0.9rem var(--font-mono); padding: 1px 8px; border-radius: 4px; }
+html[lang="te"] .fdate { font-family: var(--font-te), var(--font-mono); }
+.fmore { padding: 10px 14px; border-top: 1px solid var(--line); }
+.ref-foot { margin: 0; padding: 10px 18px 16px; font-size: 0.85rem; line-height: 1.6; }
+@media (max-width: 520px) { .fhead { padding-inline: 10px; } .fhead-title { padding-inline: 10px; } .ref-foot { padding-inline: 10px; } }
 .gtip .day { padding: 0; border: 0; background: none; gap: 4px; }
 .gtip .day-row { grid-template-columns: 6.5rem minmax(0, 1fr); }
 .gtip .chip { font-size: 0.6rem; padding: 1px 5px; vertical-align: middle; }
@@ -595,6 +609,23 @@ button.mini { padding: 3px 10px; font-size: 0.8rem; }
   <details class="ref" id="taraRef"><summary data-i18n="taraRef">తారలు, అధిపతులు - ఫలితాలు, శాంతులు</summary><div class="ref-body" id="taraRefBody"></div></details>
 
   <details class="ref" id="guideRef"><summary data-i18n="guideRef">సూచనలు</summary><div class="ref-body" id="guideRefBody"></div></details>
+
+  <details class="ref" id="finderRef"><summary data-i18n="finderRef">శుభ సమయం వెతకండి</summary>
+    <div class="ref-body">
+      <div class="ffields">
+        <div class="field"><label for="fNeed" data-i18n="fNeed">అవసరం</label><select id="fNeed"></select></div>
+        <div class="field"><label for="fDate" data-i18n="fFrom">నుండి</label><input type="date" id="fDate"></div>
+        <div class="field"><label for="fLen" data-i18n="fLen">వ్యవధి</label><select id="fLen"></select></div>
+        <div class="field"><label>&nbsp;</label><button type="button" id="fFind" data-i18n="fFind">వెతకండి</button></div>
+      </div>
+      <p class="muted" id="fHint" data-i18n="fHint"></p>
+    </div>
+    <div id="finderRes" hidden>
+      <h3 class="sub-h fhead-title" id="finderHead"></h3>
+      <div class="days tip-host" id="finderOut"></div>
+      <p class="ref-foot muted" data-i18n="fDisc"></p>
+    </div>
+  </details>
 
   <div class="note">
     <div class="note-sec disclaimer"><h3 class="sub-h" data-i18n="discTitle"></h3><p data-i18n="note"></p><p data-i18n="discHow"></p><p class="imp-note" role="note" data-i18n="discAdvice"></p></div>
@@ -955,6 +986,15 @@ const I18N = {
     taraTitle: "తారాబలం", janma: "జన్మ నక్షత్రం", choose: "ఎంచుకోండి", taraHint: "జన్మ నక్షత్రం ఎంచుకుంటే, ఈ రోజు నక్షత్రాలకు తారాబలం చూపుతుంది.",
     good: "మంచిది", bad: "చెడ్డది", avoid: "పూర్తిగా విసర్జించాలి", masa: "మాసఫలం",
     guideRef: "సూచనలు",
+    finderRef: "శుభ సమయం వెతకండి", fNeed: "అవసరం", fFrom: "నుండి", fLen: "వ్యవధి", fFind: "వెతకండి",
+    fLenOpt: (n) => `${n} రోజులు`,
+    fNeeds: { land: "స్థలం / ఇల్లు రిజిస్ట్రేషన్", gold: "బంగారం కొనడం", vehicle: "కొత్త వాహనం", travel: "ప్రయాణం", job: "ఉద్యోగం / వ్యాపారం ప్రారంభం", study: "చదువు మొదలుపెట్టడం" },
+    fHint: "తారాబలం కూడా చూడాలంటే తారాబలం విభాగంలో జన్మ నక్షత్రం ఎంచుకోండి; లేకపోతే తార చూడకుండా వెతుకుతుంది.",
+    fHead: (d, n) => `${pad(d.D)}/${pad(d.M)} నుండి ${n} రోజుల్లో శుభ దినాలు`,
+    fMore: (n) => `+${n} మరిన్ని రోజులు`,
+    fNone: (n) => `ఈ ${n} రోజులలో ఈ అవసరానికి శుభ సమయం దొరకలేదు. ఎక్కువ రోజుల వ్యవధి ఎంచుకుని చూడండి.`,
+    fAbh: "అభిజిత్ ముహూర్తం", fGuruPushya: "గురుపుష్య యోగం",
+    fDisc: "ఇవి సాధారణ సూచనలు మాత్రమే; ముఖ్యమైన కార్యాలకు సిద్ధాంతి / పండితుని సంప్రదించండి.",
     horaRef: "హోరాధిపతులు - ఫలితాలు", taraRef: "తారలు, అధిపతులు - ఫలితాలు, శాంతులు", masaRef: "మాసఫలం చూసే పద్ధతి",
     count: (n, nav) => `జన్మ నక్షత్రం నుండి ${n}వ నక్షత్రం · ${nav}వ నవకం`,
     padyami: (d, t, nk) => `శుద్ధ పాడ్యమి ప్రవేశం ${d} ${t} · ${nk} నక్షత్రం`,
@@ -1023,6 +1063,15 @@ const I18N = {
     taraTitle: "Tarabalam", janma: "Birth nakshatra", choose: "Choose…", taraHint: "Choose a birth nakshatra to see the tara for each of today's nakshatras.",
     good: "Good", bad: "Bad", avoid: "Avoid completely", masa: "Month's result",
     guideRef: "Guidance",
+    finderRef: "Find a good time", fNeed: "Need", fFrom: "From", fLen: "Length", fFind: "Find",
+    fLenOpt: (n) => `${n} days`,
+    fNeeds: { land: "Land / house registration", gold: "Buying gold", vehicle: "New vehicle", travel: "Travel", job: "Joining a job / starting a business", study: "Starting study" },
+    fHint: "To use tara as well, choose your birth nakshatra in the Tarabalam section; otherwise the search ignores tara.",
+    fHead: (d, n) => `Good days in ${n} days from ${pad(d.D)}/${pad(d.M)}`,
+    fMore: (n) => `+${n} more days`,
+    fNone: (n) => `No good time found for this need in these ${n} days. Try a longer range.`,
+    fAbh: "Abhijit muhurtham", fGuruPushya: "Guru Pushya yoga",
+    fDisc: "These are general suggestions only; consult a siddhanti / pandit for important events.",
     horaRef: "Hora lords – results", taraRef: "Taras, lords – results and remedies", masaRef: "How to see the month's result",
     count: (n, nav) => `${n}${["th","st","nd","rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : (n % 10 < 4 ? n % 10 : 0)]} from birth nakshatra · set ${nav} of 3`,
     padyami: (d, t, nk) => `Shukla Padyami began ${d} ${t} in ${nk}`,
@@ -1082,6 +1131,7 @@ const TIPS = {
     horaRef: "ఏడు హోరాధిపతుల ఫలితాలు.",
     taraRef: "తారలు, వాటి అధిపతులు, ఫలితాలు, చేయవలసిన శాంతులు.",
     guideRef: "ప్రయాణం, ఇంటి పనుల కొరకు సాంప్రదాయ సూచనలు.",
+    finderRef: "అవసరాన్ని ఎంచుకుంటే రాబోయే రోజులలో దానికి శుభ సమయాలు ఉన్న రోజులు చూపబడతాయి.",
     pasteTitle: "వాట్సాప్ పంచాంగం సందేశాన్ని అతికించి ఆ తేదీకి వాడవచ్చు.",
   },
   en: {
@@ -1118,6 +1168,7 @@ const TIPS = {
     horaRef: "Results of the seven hora lords.",
     taraRef: "Taras, their lords, results and the remedies to do.",
     guideRef: "Traditional guidance for travel and household work.",
+    finderRef: "Pick what you need and see the coming days that have good times for it.",
     pasteTitle: "Paste the WhatsApp panchangam message to use it for that date.",
   },
 };
@@ -1168,11 +1219,58 @@ function applyLang() {
   $("lang").value = LANG;
   fillTowns();
   fillJanma();
+  if (typeof fillFinder === "function") try { fillFinder(); } catch (e) {}
   buildRefs();
   if (typeof buildGood === "function" && $("goodSet")) try { buildGood(); } catch (e) {}
   markManual();
   pendingState();
 }
+// ---------- Needs for the good-time finder and the Guidance section: ONE rules table ----------
+// All index lists are 0-based: nakshatra (NAK), weekday (0 = Sunday), hora lord (LORDS), tithi (0-14 Shukla, 15-29 Bahula).
+// A missing list means "no restriction". The Guidance texts below are built from this table, so the two never disagree.
+const T_STD = [1, 2, 4, 6, 9, 10, 12];   // Vidiya, Tadiya, Panchami, Saptami, Dashami, Ekadashi, Trayodashi within a paksha
+const RIKTA = [3, 8, 13];                 // Chavithi, Navami, Chaturdashi
+const range30 = (a, b) => Array.from({ length: b - a }, (_, i) => a + i);
+const NEEDS = {
+  land: { nakBest: [3, 11, 20, 25], nakGood: [4, 7, 13, 14, 16, 22, 23, 26], vara: [1, 3, 4, 5], hora: [5, 1, 2, 3], tithi: range30(0, 14).filter((i) => !RIKTA.includes(i)) },
+  gold: { vara: [4, 5], hora: [5, 1], star: 7 },
+  vehicle: { nakBest: [6, 14, 21, 22, 23], nakGood: [0, 3, 4, 7, 12, 13, 16, 26], vara: [1, 3, 4, 5], hora: [2, 5, 1], tithi: range30(0, 30).filter((i) => !RIKTA.includes(i % 15) && i !== 29) },
+  travel: { nak: [0, 4, 6, 7, 12, 16, 21, 22, 26], nakAvoid: [1, 2, 5, 8, 17, 18], vara: [1, 3, 4, 5], hora: [5, 1, 2, 3], tithi: [...T_STD, ...T_STD.map((i) => i + 15), 15] },
+  job: { hora: [5, 2, 1, 3] },
+  study: { vara: [3, 4], hora: [2, 5], tithi: T_STD },
+};
+const NEED_ORDER = ["land", "gold", "vehicle", "travel", "job", "study"];
+NEED_ORDER.forEach((id) => { const n = NEEDS[id]; if (!n.nak && n.nakBest) n.nak = [...n.nakBest, ...n.nakGood]; });
+// Wording of each need's rules (Telugu first, English as its translation), built from the table above
+const gJoin = (a, k) => k === "te" || a.length < 2 ? a.join(", ") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+const EN_DAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const gNak = (a, k) => gJoin(a.map((i) => NAK[i][k === "te" ? 1 : 0]), k);
+const gTithi = (a, k) => gJoin(a.map((i) => TITHI[i][k === "te" ? 1 : 0]), k);
+const gVara = (a, k) => k === "te" ? a.map((i, n) => VARA.te[i].replace(/వారం$/, n === a.length - 1 ? "వారాలు" : "")).join(", ") : gJoin(a.map((i) => EN_DAY[i]), k);
+const gHora = (a, k) => k === "te" ? gJoin(a.map((i) => LORDS[i].te), k) + " హోరలు" : "the " + gJoin(a.map((i) => LORDS[i].n), k) + " horas";
+const NEED_TX = {
+  te: {
+    travelNak: () => `${gNak(NEEDS.travel.nak, "te")} ప్రయాణానికి ఉత్తమం. ${gNak(NEEDS.travel.nakAvoid, "te")} నక్షత్రాలలో, మీ జన్మ నక్షత్రం రోజున దూర ప్రయాణం మొదలుపెట్టవద్దు.`,
+    travelTithi: () => `రెండు పక్షాలలోని ${gTithi(T_STD, "te")}; బహుళ పాడ్యమి కూడా మంచిది.`,
+    travelVara: () => `${gVara(NEEDS.travel.vara, "te")}; ${gHora(NEEDS.travel.hora, "te")}. రాహుకాలం, యమగండం, వర్జ్యం, దుర్ముహూర్తం, విష్టి (భద్ర) కరణం ఉన్నప్పుడు బయలుదేరవద్దు.`,
+    vehicle: () => `${gNak(NEEDS.vehicle.nakBest, "te")} నక్షత్రాలు ఉత్తమం; ${gNak(NEEDS.vehicle.nakGood, "te")} కూడా మంచివి. ${gVara(NEEDS.vehicle.vara, "te")}; ${gHora(NEEDS.vehicle.hora, "te")}. రిక్త తిథులు (${gTithi(RIKTA, "te")}), అమావాస్య, రాహుకాలం వదలాలి.`,
+    land: () => `స్థిర నక్షత్రాలైన ${gNak(NEEDS.land.nakBest, "te")} ఉత్తమం; ${gNak(NEEDS.land.nakGood, "te")} కూడా మంచివి. ${gVara(NEEDS.land.vara, "te")}, శుక్ల పక్షం మంచిది; ${gHora(NEEDS.land.hora, "te")} మంచివి. రిక్త తిథులు, అమావాస్య, పౌర్ణమి రోజు రిజిస్ట్రేషన్ వదలాలి.`,
+    gold: () => `${gVara(NEEDS.gold.vara, "te")}, ${gHora(NEEDS.gold.hora, "te")} మంచివి. ${NAK[NEEDS.gold.star][1]} నక్షత్రం, అందులోనూ గురువారం పుష్యమి (గురుపుష్య యోగం) చాలా ప్రశస్తం.`,
+    study: () => `${gVara(NEEDS.study.vara, "te")}, ${gHora(NEEDS.study.hora, "te")}; శుక్ల పక్ష ${gTithi(NEEDS.study.tithi, "te")} మంచివి.`,
+    job: () => `${LORDS[NEEDS.job.hora[0]].te} హోర ఉత్తమం; ${gJoin(NEEDS.job.hora.slice(1).map((i) => LORDS[i].te), "te")} హోరలు కూడా మంచివి. ఆ రోజు మీ తార సంపత్, క్షేమ, సాధన, మిత్ర, పరమమిత్ర లలో ఒకటైతే మరింత శుభం.`,
+  },
+  en: {
+    travelNak: () => `${gNak(NEEDS.travel.nak, "en")} are best for travel. Do not start a long journey in ${gNak(NEEDS.travel.nakAvoid, "en")}, or on the day of your own birth nakshatra.`,
+    travelTithi: () => `${gTithi(T_STD, "en")} of both pakshas; Bahula Padyami is good too.`,
+    travelVara: () => `${gVara(NEEDS.travel.vara, "en")}; ${gHora(NEEDS.travel.hora, "en")}. Do not set out during Rahu kalam, Yamagandam, Varjyam, Durmuhurtham or Vishti (Bhadra) karanam.`,
+    vehicle: () => `${gNak(NEEDS.vehicle.nakBest, "en")} are best; ${gNak(NEEDS.vehicle.nakGood, "en")} are also good. ${gVara(NEEDS.vehicle.vara, "en")}; ${gHora(NEEDS.vehicle.hora, "en")}. Avoid the rikta tithis (${gTithi(RIKTA, "en")}), Amavasya and Rahu kalam.`,
+    land: () => `The fixed nakshatras ${gNak(NEEDS.land.nakBest, "en")} are best; ${gNak(NEEDS.land.nakGood, "en")} are also good. ${gVara(NEEDS.land.vara, "en")} and Shukla paksha are good; ${gHora(NEEDS.land.hora, "en")} are good. Avoid registering on rikta tithis, Amavasya or Purnima.`,
+    gold: () => `${gVara(NEEDS.gold.vara, "en")}, and ${gHora(NEEDS.gold.hora, "en")}, are good. ${NAK[NEEDS.gold.star][0]} nakshatra, especially Pushyami on a Thursday (Guru Pushya yoga), is highly prized.`,
+    study: () => `${gVara(NEEDS.study.vara, "en")}, ${gHora(NEEDS.study.hora, "en")}, and the Shukla paksha ${gTithi(NEEDS.study.tithi, "en")} are good.`,
+    job: () => `${LORDS[NEEDS.job.hora[0]].n} hora is best; ${gJoin(NEEDS.job.hora.slice(1).map((i) => LORDS[i].n), "en")} horas are also good. Better still if your tara that day is Sampat, Kshema, Sadhana, Mitra or Parama Mitra.`,
+  },
+};
+
 // Reference pages "ప్రయాణమునకు శుభ సమయములు" and "గృహోపయోగ విషయ శుభాశుభములు" (data/book-pages/p092, p106).
 // The source numbers the household list 1, 2, 3, 5, 6 (no 4); the page numbers it 1-5.
 // Summarised from several panchangams and astrology references (not copied from any one source).
@@ -1183,15 +1281,15 @@ const GUIDE = {
       "paras": [
         [
           "శుభ నక్షత్రాలు :-",
-          "అశ్విని, మృగశిర, పునర్వసు, పుష్యమి, హస్త, అనూరాధ, శ్రవణం, ధనిష్ఠ, రేవతి ప్రయాణానికి ఉత్తమం. భరణి, కృత్తిక, ఆర్ద్ర, ఆశ్లేష, జ్యేష్ఠ, మూల నక్షత్రాలలో, మీ జన్మ నక్షత్రం రోజున దూర ప్రయాణం మొదలుపెట్టవద్దు."
+          NEED_TX.te.travelNak()
         ],
         [
           "శుభ తిథులు :-",
-          "రెండు పక్షాలలోని విదియ, తదియ, పంచమి, సప్తమి, దశమి, ఏకాదశి, త్రయోదశి; బహుళ పాడ్యమి కూడా మంచిది."
+          NEED_TX.te.travelTithi()
         ],
         [
           "శుభ వారాలు, హోరలు :-",
-          "సోమ, బుధ, గురు, శుక్రవారాలు; గురు, శుక్ర, బుధ, చంద్ర హోరలు. రాహుకాలం, వర్జ్యం, దుర్ముహూర్తం, విష్టి (భద్ర) కరణం ఉన్నప్పుడు బయలుదేరవద్దు."
+          NEED_TX.te.travelVara()
         ]
       ],
       "table": {
@@ -1246,23 +1344,23 @@ const GUIDE = {
       "list": [
         [
           "కొత్త వాహనం కొనడానికి, వాడడం మొదలుపెట్టడానికి :",
-          "పునర్వసు, స్వాతి, శ్రవణం, ధనిష్ఠ, శతభిషం నక్షత్రాలు ఉత్తమం; అశ్విని, రోహిణి, మృగశిర, పుష్యమి, హస్త, చిత్త, అనూరాధ, రేవతి కూడా మంచివి. సోమ, బుధ, గురు, శుక్రవారాలు; బుధ, గురు, శుక్ర హోరలు. రిక్త తిథులు (చవితి, నవమి, చతుర్దశి), అమావాస్య, రాహుకాలం వదలాలి."
+          NEED_TX.te.vehicle()
         ],
         [
           "ఇల్లు, స్థలం కొనడానికి, రిజిస్ట్రేషన్‌కు :",
-          "స్థిర నక్షత్రాలైన రోహిణి, ఉత్తర, ఉత్తరాషాఢ, ఉత్తరాభాద్ర ఉత్తమం; మృగశిర, పుష్యమి, చిత్త, స్వాతి, అనూరాధ, ధనిష్ఠ, శతభిషం, రేవతి కూడా మంచివి. సోమ, బుధ, గురు, శుక్రవారాలు, శుక్ల పక్షం మంచిది. రిక్త తిథులు, అమావాస్య, పౌర్ణమి రోజు రిజిస్ట్రేషన్ వదలాలి."
+          NEED_TX.te.land()
         ],
         [
           "బంగారం, నగలు, విలువైన వస్తువులు కొనడానికి :",
-          "గురు, శుక్రవారాలు, గురు, శుక్ర హోరలు మంచివి. పుష్యమి నక్షత్రం, అందులోనూ గురువారం పుష్యమి (గురుపుష్య యోగం) చాలా ప్రశస్తం."
+          NEED_TX.te.gold()
         ],
         [
           "చదువు, కొత్త విద్య, రాత పనులు మొదలుపెట్టడానికి :",
-          "బుధ, గురువారాలు, బుధ, గురు హోరలు; శుక్ల పక్ష విదియ, తదియ, పంచమి, సప్తమి, దశమి, ఏకాదశి, త్రయోదశి మంచివి."
+          NEED_TX.te.study()
         ],
         [
           "ఉద్యోగంలో చేరడానికి, కొత్త వ్యాపారానికి :",
-          "గురు హోర ఉత్తమం; బుధ, శుక్ర, చంద్ర హోరలు కూడా మంచివి. ఆ రోజు మీ తార సంపత్, క్షేమ, సాధన, మిత్ర, పరమమిత్ర లలో ఒకటైతే మరింత శుభం."
+          NEED_TX.te.job()
         ]
       ]
     },
@@ -1287,15 +1385,15 @@ const GUIDE = {
       "paras": [
         [
           "Good nakshatras :-",
-          "Ashwini, Mrigashira, Punarvasu, Pushyami, Hasta, Anuradha, Shravanam, Dhanishta and Revati are best for travel. Do not start a long journey in Bharani, Krittika, Ardra, Ashlesha, Jyeshtha or Moola, or on the day of your own birth nakshatra."
+          NEED_TX.en.travelNak()
         ],
         [
           "Good tithis :-",
-          "Vidiya, Tadiya, Panchami, Saptami, Dashami, Ekadashi and Trayodashi of both pakshas; Bahula Padyami is good too."
+          NEED_TX.en.travelTithi()
         ],
         [
           "Good weekdays and horas :-",
-          "Somavara (Mon), Budhavara (Wed), Guruvara (Thu) and Sukravara (Fri); the Guru, Sukra, Budha and Chandra horas. Do not set out during Rahu kalam, Varjyam, Durmuhurtham or Vishti (Bhadra) karanam."
+          NEED_TX.en.travelVara()
         ]
       ],
       "table": {
@@ -1350,23 +1448,23 @@ const GUIDE = {
       "list": [
         [
           "To buy or start using a new vehicle :",
-          "Punarvasu, Swati, Shravanam, Dhanishta and Shatabhisham are best; Ashwini, Rohini, Mrigashira, Pushyami, Hasta, Chitta, Anuradha and Revati are also good. Monday, Wednesday, Thursday and Friday; the Budha, Guru and Sukra horas. Avoid the rikta tithis (Chavithi, Navami, Chaturdashi), Amavasya and Rahu kalam."
+          NEED_TX.en.vehicle()
         ],
         [
           "To buy or register a house or land :",
-          "The fixed nakshatras Rohini, Uttara, Uttarashadha and Uttarabhadra are best; Mrigashira, Pushyami, Chitta, Swati, Anuradha, Dhanishta, Shatabhisham and Revati are also good. Monday, Wednesday, Thursday, Friday and Shukla paksha are good. Avoid registering on rikta tithis, Amavasya or Purnima."
+          NEED_TX.en.land()
         ],
         [
           "To buy gold, jewellery or valuables :",
-          "Thursday and Friday, and the Guru and Sukra horas, are good. Pushyami nakshatra, especially Pushyami on a Thursday (Guru Pushya yoga), is highly prized."
+          NEED_TX.en.gold()
         ],
         [
           "To begin study, a new skill or writing :",
-          "Wednesday and Thursday, the Budha and Guru horas, and the Shukla paksha Vidiya, Tadiya, Panchami, Saptami, Dashami, Ekadashi and Trayodashi are good."
+          NEED_TX.en.study()
         ],
         [
           "To join a job or start a business :",
-          "Guru hora is best; Budha, Sukra and Chandra horas are also good. Better still if your tara that day is Sampat, Kshema, Sadhana, Mitra or Parama Mitra."
+          NEED_TX.en.job()
         ]
       ]
     },
@@ -2286,6 +2384,7 @@ function render() {
   try { live = panchangam(r); } catch (e) { console.error(e); }
   try { renderTara(r); } catch (e) { console.error(e); }
   try { renderDays(); } catch (e) { console.error(e); }
+  try { renderFinder(); } catch (e) { console.error(e); }
 
   // Current hora is shown only when the selected date is the current panchangam day (sunrise to sunrise)
   const isToday = sameDay(r, currentDay()), isCal = sameDay(r, istParts(Date.now()));
@@ -2578,6 +2677,32 @@ function dayInfoHTML(Y, M, D, isToday, nowMs = Date.now()) {
   return html;
 }
 let daysKey = "", daysToday = null, todayTaraEdges = [];
+// One day row (date label + hora band + green bars); used by the 10-day section and the good-time finder
+const drowHTML = (x, i) => `<div class="drow${x.today ? " today" : ""}" data-i="${i}">
+      <div class="dlabel"><b>${pad(x.r.D)}/${pad(x.r.M)}</b><span>${L().varaS[x.r.wd]}</span>${x.today ? `<small>${L().today}</small>` : ""}${x.r.pasted ? `<small class="src">${L().pasted}</small>` : ""}</div>
+      <div class="band-wrap mini">
+        <div class="band">${x.r.horas.map((h) => `<div class="${h.isDay ? "d" : "n"} ${qual(h.lord)}"><span>${abbr(h.lord)}</span><span class="bt">${bandTime(h.start)}</span></div>`).join("")}</div>
+        <div class="gtrack">${barsHTML(x.list, x.r)}</div>
+        ${x.today ? `<div class="nowline" hidden></div>` : ""}
+      </div>
+    </div>`;
+// Tooltips, now line and sideways scroll for rows built with drowHTML (days[i] = { r, list, tips, info, today })
+function bindRows(body, days, today) {
+  body.querySelectorAll(".drow").forEach((row) => {
+    const x = days[+row.dataset.i];
+    [row.querySelector(".dlabel"), row.querySelector(".band")].forEach((el) => { el.dataset.tip = x.info; el.dataset.wide = "1"; });
+    row.querySelectorAll(".gbar").forEach((b) => { b.dataset.tip = x.tips[+b.dataset.k]; });
+  });
+  bindTips(body);
+  if (today) placeNowLine(today.line, today.r);
+  // On phones the bands scroll sideways together; start near the current time when today is shown, else at sunrise
+  const sc = body.querySelector(".days-scroll"), band0 = body.querySelector(".drow .band");
+  sc.addEventListener("scroll", () => { if (!body.querySelector(".gtip").hidden) hideTip(); }, { passive: true });
+  if (sc.scrollWidth > sc.clientWidth + 4 && today && !today.line.hidden) {
+    const x = band0.offsetLeft + band0.offsetWidth * parseFloat(today.line.style.left) / 100;
+    sc.scrollLeft = Math.max(0, x - sc.clientWidth / 2);
+  }
+}
 function placeNowLine(line, r) {
   const now = (Date.now() - r.base) / 60000, i = r.horas.findIndex((h) => now >= h.start && now < h.end);
   if (i < 0) { line.hidden = true; return; }
@@ -2617,30 +2742,156 @@ function renderDays() {
   TE_SUNRISE = keepSunrise;
   daysKey = keyOf();   // after dayInfoHTML has refreshed todayTaraEdges
   const body = $("daysBody");
-  body.innerHTML = `<div class="days-scroll"><div class="days-inner">` + days.map((x, i) => `<div class="drow${x.today ? " today" : ""}" data-i="${i}">
-      <div class="dlabel"><b>${pad(x.r.D)}/${pad(x.r.M)}</b><span>${L().varaS[x.r.wd]}</span>${x.today ? `<small>${L().today}</small>` : ""}${x.r.pasted ? `<small class="src">${L().pasted}</small>` : ""}</div>
-      <div class="band-wrap mini">
-        <div class="band">${x.r.horas.map((h) => `<div class="${h.isDay ? "d" : "n"} ${qual(h.lord)}"><span>${abbr(h.lord)}</span><span class="bt">${bandTime(h.start)}</span></div>`).join("")}</div>
-        <div class="gtrack">${barsHTML(x.list, x.r)}</div>
-        ${x.today ? `<div class="nowline" hidden></div>` : ""}
-      </div>
-    </div>`).join("") + `</div></div><div class="gtip" role="tooltip" hidden></div>`;
-  body.querySelectorAll(".drow").forEach((row) => {
-    const x = days[+row.dataset.i];
-    [row.querySelector(".dlabel"), row.querySelector(".band")].forEach((el) => { el.dataset.tip = x.info; el.dataset.wide = "1"; });
-    row.querySelectorAll(".gbar").forEach((b) => { b.dataset.tip = x.tips[+b.dataset.k]; });
-  });
-  bindTips(body);
+  body.innerHTML = `<div class="days-scroll"><div class="days-inner">` + days.map(drowHTML).join("") + `</div></div><div class="gtip" role="tooltip" hidden></div>`;
   const td = days.find((x) => x.today);
   daysToday = td ? { r: td.r, line: body.querySelector(".nowline") } : null;
-  if (daysToday) placeNowLine(daysToday.line, daysToday.r);
-  // On phones the bands scroll sideways together; start near the current time when today is shown, else at sunrise
-  const sc = body.querySelector(".days-scroll"), band0 = body.querySelector(".drow .band");
-  sc.addEventListener("scroll", () => { if (!body.querySelector(".gtip").hidden) hideTip(); }, { passive: true });
-  if (sc.scrollWidth > sc.clientWidth + 4 && daysToday && !daysToday.line.hidden) {
-    const x = band0.offsetLeft + band0.offsetWidth * parseFloat(daysToday.line.style.left) / 100;
-    sc.scrollLeft = Math.max(0, x - sc.clientWidth / 2);
+  bindRows(body, days, daysToday);
+}
+
+// ---------- Good-time finder ----------
+// For one need (NEEDS table), lists the days in a range that have good windows: day hora of a good lord, good nakshatra,
+// tithi and weekday, clear of Rahu kalam, Yamagandam, Durmuhurtham and Varjyam, tara not 1/3/5/7 when a birth star is set,
+// at least F_MIN minutes, daytime only. Each day is worked out once (finderDay) and reused for every need.
+const F_MIN = 15;
+let finderState = null, finderKey = "", finderMore = false, finderToday = null, finderEdges = [], fCacheKey = "", fCache = new Map();
+function finderDay(Y, M, D) {
+  const ck = [appliedOffset, $("adjAll").checked, $("city").value, JSON.stringify(BOOKDATA).length].join("|");
+  if (ck !== fCacheKey) { fCacheKey = ck; fCache = new Map(); }
+  const id = Y * 10000 + M * 100 + D;
+  let d = fCache.get(id);
+  if (d) return d;
+  const r = dayChart(Y, M, D), { rise, next, riseMin } = dayWindow(r.base, r.sunrise, r.off);
+  const shift = $("adjAll").checked ? r.off : 0, toLocal = (ms) => (ms - r.base) / 60000 + shift;
+  const naks = dayNaks(r.base, rise, next), tithis = dayTithis(r.base, rise, next);
+  const seg = (s) => ({ index: s.index, s: toLocal(s.start), e: toLocal(s.end) });
+  const bad = dayVarj(r.base, naks, riseMin).map((v) => [toLocal(v.start), toLocal(v.end)]);
+  [dayDur, dayYama, dayRahu].forEach((fn) => fn(r.base, r.wd, r.sunrise, r.sunset, r.off).forEach((x) => bad.push([(x.start - r.base) / 60000, (x.end - r.base) / 60000])));
+  const part = (r.sunset - r.sunrise) / 15, a = r.sunrise + r.off + 7 * part;
+  d = { r, naks: naks.map(seg), tithis: tithis.map(seg), bad, abh: [a, a + part], amrit: dayAmrit(r.base, naks, riseMin).map((v) => [toLocal(v.start), toLocal(v.end)]) };
+  fCache.set(id, d);
+  return d;
+}
+// Good windows of one need on one day: { s, e, i (hora), lord, naks[], tithis[] }, minutes like the horas
+function finderWindows(need, d, useTara) {
+  const n = NEEDS[need], r = d.r, out = [], EPS = 1e-6;
+  if (n.vara && !n.vara.includes(r.wd)) return out;
+  const at = (list, m) => list.find((x) => x.s <= m && m < x.e);
+  r.horas.forEach((hr) => {
+    if (!hr.isDay || !n.hora.includes(LORDS.indexOf(hr.lord))) return;
+    let segs = [[hr.start, hr.end]];
+    d.bad.forEach(([a, b]) => { segs = segs.flatMap(([s, e]) => (b <= s || a >= e) ? [[s, e]] : [...(a > s ? [[s, a]] : []), ...(b < e ? [[b, e]] : [])]); });
+    segs.forEach(([s, e]) => {
+      const cuts = [s, ...[...d.naks, ...d.tithis].flatMap((x) => [x.s, x.e]).filter((m) => m > s && m < e), e].sort((p, q) => p - q);
+      let cur = null;
+      for (let k = 0; k < cuts.length - 1; k++) {
+        const a = cuts[k], b = cuts[k + 1];
+        if (b - a < EPS) continue;
+        const m = (a + b) / 2, nk = at(d.naks, m), tt = at(d.tithis, m);
+        const ok = nk && tt && (!n.nak || n.nak.includes(nk.index)) && (!n.tithi || n.tithi.includes(tt.index)) && !(useTara && !TARA_GOOD[taraOf(nk.index).t]);
+        if (!ok) { cur = null; continue; }
+        if (cur && Math.abs(cur.e - a) < EPS) {
+          cur.e = b;
+          if (!cur.naks.includes(nk.index)) cur.naks.push(nk.index);
+          if (!cur.tithis.includes(tt.index)) cur.tithis.push(tt.index);
+        } else { cur = { s: a, e: b, i: hr.i, lord: hr.lord, naks: [nk.index], tithis: [tt.index] }; out.push(cur); }
+      }
+    });
+  });
+  return out.filter((w) => w.e - w.s >= F_MIN);
+}
+const taraTxt = (naks) => [...new Set(naks.map((k) => taraOf(k).t))].map((t) => `${TARA_NAME[LANG][t]} (${t + 1})`).join(", ");
+const overlaps = (w, [a, b]) => w.s < b && w.e > a;
+// Tip on a green bar: time range, hora and the extras the window overlaps, then nakshatra, tithi and tara
+function finderTipHTML(w, d, need) {
+  const extra = [];
+  if (overlaps(w, d.abh)) extra.push(L().fAbh);
+  if (d.amrit.some((a) => overlaps(w, a))) extra.push(L().amrit);
+  if (need === "gold" && d.r.wd === 4 && w.naks.includes(NEEDS.gold.star)) extra.push(L().fGuruPushya);
+  return `<div class="t">${rangeHTML(w.s, w.e)} · ${L().minsF(w.e - w.s)}</div>
+    <div class="sec"><b>${HORA_TITLE[LANG][LORDS.indexOf(w.lord)]}</b>${extra.map((x) => ` · ${x}`).join("")}</div>
+    <div>${L().nak}: <b>${w.naks.map(nakName).join(", ")}</b> · ${L().tithi}: <b>${w.tithis.map(tShort).join(", ")}</b>${janma >= 0 ? ` · ${L().taraL}: <b>${taraTxt(w.naks)}</b>` : ""}</div>`;
+}
+// One line above a band: weekday dd/mm · nakshatras · tithis · taras (only those that apply during the windows)
+function finderHeadHTML(x) {
+  const all = (k) => [...new Set(x.list.flatMap((w) => w[k]))];
+  const naks = all("naks"), parts = [naks.map(nakName).join(", "), all("tithis").map(tShort).join(", ")];
+  if (janma >= 0) parts.push(taraTxt(naks));
+  return `<button type="button" class="fdate" data-iso="${x.r.Y}-${pad(x.r.M)}-${pad(x.r.D)}">${L().varaS[x.r.wd]} ${pad(x.r.D)}/${pad(x.r.M)}</button> · ${parts.join(" · ")}`;
+}
+function fillFinder() {
+  $("fNeed").innerHTML = NEED_ORDER.map((id) => `<option value="${id}">${L().fNeeds[id]}</option>`).join("");
+  $("fLen").innerHTML = [7, 15, 30, 60].map((n) => `<option value="${n}">${L().fLenOpt(n)}</option>`).join("");
+  if (finderState) { $("fNeed").value = finderState.need; $("fLen").value = String(finderState.len); }
+  else $("fLen").value = "30";
+}
+function renderFinder() {
+  $("fHint").hidden = janma >= 0;
+  const out = $("finderOut"), res = $("finderRes");
+  if (!$("finderRef").open) return;
+  res.hidden = !finderState;
+  if (!finderState) return;
+  const st = finderState, sd = currentDay(), nowMs = Date.now();
+  const key = [JSON.stringify(st), LANG, janma, appliedOffset, $("adjAll").checked, $("city").value, JSON.stringify(BOOKDATA).length, isoDate(sd), finderMore, finderEdges.filter((e) => nowMs >= e).length].join("|");
+  if (key === finderKey) { if (finderToday) placeNowLine(finderToday.line, finderToday.r); return; }
+  const keepSunrise = TE_SUNRISE, keepEdges = todayTaraEdges, days = [];
+  for (let i = 0; i < st.len; i++) {
+    const t = new Date(Date.UTC(st.start.Y, st.start.M - 1, st.start.D + i));
+    const d = finderDay(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()), list = finderWindows(st.need, d, janma >= 0);
+    if (list.length) days.push({ r: d.r, d, list, today: sameDay(d.r, sd) });
   }
+  const shown = finderMore ? days : days.slice(0, 10);
+  finderEdges = [];
+  shown.forEach((x) => {   // card, tips and header only for the days on screen
+    TE_SUNRISE = x.r.sunrise + x.r.off;
+    x.info = dayInfoHTML(x.r.Y, x.r.M, x.r.D, x.today, nowMs);
+    if (x.today) finderEdges = todayTaraEdges;
+    x.tips = x.list.map((w) => finderTipHTML(w, x.d, st.need));
+    x.head = finderHeadHTML(x);
+  });
+  TE_SUNRISE = keepSunrise; todayTaraEdges = keepEdges;
+  finderKey = key;
+  $("finderHead").textContent = L().fHead(st.start, st.len);
+  if (!days.length) {
+    out.innerHTML = `<p class="hint">${L().fNone(st.len)}</p>`;
+    finderToday = null;
+  } else {
+    out.innerHTML = `<div class="days-scroll"><div class="days-inner">` + shown.map((x, i) => `<div class="frow"><div class="fhead">${x.head}</div>${drowHTML(x, i)}</div>`).join("") + `</div></div><div class="gtip" role="tooltip" hidden></div>` +
+      (shown.length < days.length ? `<div class="fmore"><button type="button" class="ghost" id="fMore">${L().fMore(days.length - shown.length)}</button></div>` : "");
+    const td = shown.find((x) => x.today);
+    finderToday = td ? { r: td.r, line: out.querySelector(".nowline") } : null;
+    bindRows(out, shown, finderToday);
+    fitFinderHeads();
+  }
+}
+// Header lines stay as wide as the visible area while the bands scroll sideways on phones
+function fitFinderHeads() {
+  const sc = $("finderOut").querySelector(".days-scroll");
+  if (sc) $("finderOut").style.setProperty("--fw", sc.clientWidth + "px");
+}
+function runFinder() {
+  const v = $("fDate").value, [Y, M, D] = (v || isoDate(currentDay())).split("-").map(Number);
+  finderState = { need: $("fNeed").value, start: { Y, M, D }, len: +$("fLen").value };
+  finderMore = false; finderKey = "";
+  renderFinder();
+}
+let fDateTouched = false;
+function initFinder() {
+  $("fFind").addEventListener("click", runFinder);
+  $("fDate").value = isoDate(currentDay());
+  $("fDate").addEventListener("input", () => { fDateTouched = true; });
+  $("finderRef").addEventListener("toggle", () => {
+    if ($("finderRef").open && !fDateTouched && !finderState) $("fDate").value = isoDate(currentDay());
+    try { renderFinder(); } catch (e) { console.error(e); }
+  });
+  $("finderOut").addEventListener("click", (e) => {
+    if (e.target.closest("#fMore")) { finderMore = true; renderFinder(); return; }
+    const b = e.target.closest(".fdate");
+    if (!b) return;
+    $("date").value = b.dataset.iso; followNow = false; manual = { sunrise: false, sunset: false };
+    fillSun(); render();
+    $("date").scrollIntoView({ block: "center" });
+  });
+  window.addEventListener("resize", fitFinderHeads);
 }
 
 // Horas of the day before the selected date, from calculated sunrise/sunset, for the pre-sunrise "now" card
@@ -2704,6 +2955,7 @@ loadPrefs();
 $("date").value = isoDate(currentDay());
 fillSun();
 render();
+initFinder();
 $("lang").addEventListener("change", () => { LANG = $("lang").value; applyLang(); render(); });
 $("date").addEventListener("input", () => { followNow = false; manual = { sunrise: false, sunset: false }; fillSun(); render(); });
 // Analog clock picker for the sunrise / sunset boxes: pick the hour, then the minutes. .value stays "HH:MM" (24 h).

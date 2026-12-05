@@ -181,6 +181,23 @@ const verify = (page, need, janmaOn) => page.evaluate(([need, janmaOn]) => {
     await ctx.close();
   }
 
+  // Rules link: every need leads to its own Guidance entry, both languages
+  for (const lang of ["te", "en"]) {
+    const { ctx, page } = await open(browser, lang);
+    for (const need of ["land", "gold", "vehicle", "travel", "job", "study"]) {
+      const r = await page.evaluate((n) => {
+        document.getElementById("guideRef").open = false;
+        document.getElementById("fNeed").value = n; document.getElementById("fLen").value = "60"; document.getElementById("fFind").click();
+        const btn = document.getElementById("fRules"), vis = !!btn.offsetParent;
+        btn.click();
+        const t = document.getElementById("g-" + n);
+        return { vis, open: document.getElementById("guideRef").open, found: !!t, inGuide: !!t && document.getElementById("guideRefBody").contains(t), txt: btn.textContent };
+      }, need);
+      check(r.vis && r.open && r.found && r.inGuide, `rules link ${need} (${lang}): ${JSON.stringify(r)}`);
+    }
+    await ctx.close();
+  }
+
   // Speed: a 60-day search, then every need on the cached days
   {
     const { ctx, page } = await open(browser, "en");

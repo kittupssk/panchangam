@@ -11,7 +11,7 @@ Owner: Krishna. Users read it mostly in Telugu, often on phones.
 | `index.html` | **Built file. Never edit by hand.** `npm run build` wraps `src/hora-chart.html` in a full HTML document. GitHub Pages serves it. |
 | `data/book-data.js` | Times transcribed from the reference book (30 Oct 2026 – 7 Apr 2027): tithi, nakshatra, yogam end times, varjyam starts, sunrise/sunset, lagna end times (14 Oct 2026 – 6 Apr 2027). |
 | `data/book-pages/` | Photos of the book pages the data came from. Check these when a book value looks wrong. |
-| `tests/` | `accuracy.js` (engine vs book), `ui.js` (layout/behaviour on desktop, phone, phone sideways, te/en), `paste.js` (WhatsApp paste), `towns.js` (town groups, latitude sunrise for other states). |
+| `tests/` | `accuracy.js` (engine vs book), `ui.js` (layout/behaviour on desktop, phone, phone sideways, te/en), `paste.js` (WhatsApp paste), `towns.js` (town groups, latitude sunrise for other states), `finder.js` (good-time finder rules, completeness, tara, town offset, both languages). |
 | `tools/build.js` | Build / `--check` that `index.html` matches the source. |
 | `tools/moodham-gen.js` | Regenerates the Guru/Sukra moudhyam table (uses `astronomy-engine`). |
 
@@ -20,7 +20,7 @@ Owner: Krishna. Users read it mostly in Telugu, often on phones.
 ```
 npm install && npx playwright install chromium   # once
 npm run build        # src/hora-chart.html -> index.html
-npm test             # build check + accuracy + UI + paste; must pass before any commit
+npm test             # build check + accuracy + UI + paste + towns + finder; must pass before any commit
 ```
 Screenshots from `npm run test:ui` land in `test-output/` (git-ignored). Look at them after any visual change.
 
@@ -50,6 +50,16 @@ Screenshots from `npm run test:ui` land in `test-output/` (git-ignored). Look at
 - Day hora = (sunset − sunrise)/12; night hora = (next sunrise − sunset)/12. First hora lord = weekday lord, then Chaldean order: Surya, Sukra, Budha, Chandra, Sani, Guru, Kuja.
 - Lord labels: Telugu first syllable; English two letters (Sk for Sukra). Guru/Sukra green, Sani/Kuja red.
 - Good times (green bars) use the user's rules from "శుభ సమయాల నియమాలు" (saved per device, take effect only on **Apply**). Defaults: Guru/Sukra/Budha/Chandra hora; no durmuhurtham or varjyam (optional extra checkboxes leave out Yamagandam and Rahu kalam too, off by default, same offset as the panchangam rows); tithi 2,3,5,7,10,11,13 of both pakshas + Shukla Chaturdashi, Purnima, Bahula Padyami; tara 2,4,6,8,9 when a janma nakshatra is set; windows ≥ 5 min.
+
+## Good-time finder (శుభ సమయం వెతకండి / Find a good time)
+
+- Fold-out right after సూచనలు / Guidance. The reader picks a need (land / house registration, gold, new vehicle, travel, job / business, study), a start date (default: the current panchangam day) and a length of 7, 15, 30 or 60 days (default 30), then presses Find; nothing runs before that. No marriage, griha pravesham, upanayanam, medicine, haircut or oil-bath needs.
+- **One rules table, `NEEDS`** (nakshatra, weekday, hora lord, tithi lists per need; a missing list = no restriction). The Guidance texts for travel, vehicle, land, gold, study and job (`NEED_TX`) are built from it, so the two never disagree. Change a rule in `NEEDS` only. (Land had no hora rule before; it uses Guru, Sukra, Budha, Chandra.)
+- A window = inside one **daytime** hora (sunrise to sunset, the selected town's own times) of an allowed lord, on an allowed weekday, with allowed nakshatra and tithi, clear of Rahu kalam, Yamagandam, Durmuhurtham and Varjyam, at least 15 min (`F_MIN`). With a birth star set, tara 1, 3, 5, 7 are left out; without one tara is ignored and a hint says so. Windows in the same hora that touch (nakshatra/tithi change between two good ones) are merged. The general శుభ సమయాల నియమాలు rules are **not** used here.
+- Each day is worked out once (`finderDay`, cached per town/offset/"apply to all"/pasted data) and reused for every need; a 60-day search takes tens of milliseconds. The card, tips and header are built only for the days on screen.
+- Results: days with at least one window, in date order, drawn with the 10-day row code (`drowHTML`, `bindRows`: same size, horas, sideways scroll on upright phones, day card). First 10 days, then a "+N more days" button. One header line above each band: weekday dd/mm · nakshatras · tithis · taras that apply during the windows; tapping the date sets the page date. A green bar's tip: time range, hora, Abhijit muhurtham / Amrutakalam (/ Guru Pushya yoga for gold) when overlapped, nakshatra, tithi, tara. Today label, highlight and now line only on the current panchangam day's row. Heading `dd/mm నుండి N రోజుల్లో శుభ దినాలు`; no result gives a plain message suggesting a longer range; a general-suggestions-only line sits under the results.
+- Results refresh by themselves when the town, offset, language, birth star or "apply to all" change.
+- `tests/finder.js` (part of `npm test`) checks the rules against an independent minute-by-minute scan, tara, completeness, the town offset, the more button, the empty result and both languages; `tests/ui.js` checks band size against the 10-day bands, no sideways page scroll and takes the phone screenshots (`test-output/finder-*.png`).
 
 ## Telugu text conventions (follow the book everywhere)
 

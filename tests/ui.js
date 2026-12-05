@@ -284,6 +284,34 @@ const check = (ok, msg) => { if (!ok) { failures++; console.log("  FAIL " + msg)
     if (v.name === "phone") check(s.scroll > 0, `${v.name} jumpToNow: bands should start near the current time (scrollLeft ${s.scroll})`);
     await ctx.close();
   }
+  // Good-time finder: bands as tall as the 10-day bands, no sideways page scroll, phone screenshot
+  console.log("good-time finder layout (fixed clock)");
+  for (const v of [VIEWS[0], VIEWS[1], VIEWS[2]]) for (const lang of ["te", "en"]) {
+    const ctx = await browser.newContext({ ...v, timezoneId: "Asia/Kolkata" }), page = await ctx.newPage();
+    await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+    await page.clock.install({ time: new Date("2026-12-05T12:00:00+05:30") });
+    await page.addInitScript((l) => { try { localStorage.clear(); localStorage.setItem("hora-lang", l); localStorage.setItem("hora-place", JSON.stringify({ city: 0, offset: 0 })); } catch (e) {} }, lang);
+    await page.goto(URL);
+    await page.evaluate(() => { for (const id of ["daysRef", "finderRef"]) { const d = document.getElementById(id); d.open = true; d.dispatchEvent(new Event("toggle")); }
+      document.getElementById("fNeed").value = "job"; document.getElementById("fLen").value = "30"; document.getElementById("fFind").click(); });
+    const m = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      fh: Math.round(document.querySelector("#finderOut .band").getBoundingClientRect().height),
+      dh: Math.round(document.querySelector("#daysBody .band").getBoundingClientRect().height),
+      fw: Math.round(document.querySelector("#finderOut .band").getBoundingClientRect().width),
+      dw: Math.round(document.querySelector("#daysBody .band").getBoundingClientRect().width),
+      rows: document.querySelectorAll("#finderOut .frow").length,
+      headOut: [...document.querySelectorAll("#finderOut .fhead")].filter((h) => h.scrollWidth > h.clientWidth + 1).length,
+      formOut: [...document.querySelectorAll("#finderRef .ffields > *")].filter((e) => e.getBoundingClientRect().right > window.innerWidth + 1).length,
+      sections: document.querySelectorAll("#guideRef + #finderRef").length,
+    }));
+    check(m.overflow <= 1, `finder ${v.name} ${lang}: page scrolls sideways by ${m.overflow}px`);
+    check(m.fh === m.dh && m.fw === m.dw, `finder ${v.name} ${lang}: band ${m.fw}x${m.fh} differs from the 10-day band ${m.dw}x${m.dh}`);
+    check(m.rows > 0 && m.headOut === 0 && m.formOut === 0, `finder ${v.name} ${lang}: rows ${m.rows}, headers cut ${m.headOut}, form outside ${m.formOut}`);
+    check(m.sections === 1, `finder ${v.name} ${lang}: should come right after Guidance`);
+    if (v.name !== "phone-sideways") await page.locator("#finderRef").screenshot({ path: path.join(OUT, `finder-${v.name}-${lang}.png`) });
+    await ctx.close();
+  }
   // The day runs from the town's sunrise. Chitta ends about 06.06 on 8 Nov 2026: after Rajahmundry's
   // sunrise (06.04) but before Hyderabad's (06.17), so for Hyderabad it belongs to 7 Nov's day.
   // With "apply to all" the shown times move by the offset, so the Rajahmundry day is kept.

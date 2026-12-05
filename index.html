@@ -362,9 +362,13 @@ html.land-phone .band div, html.land-phone[lang="te"] .band div { font-size: 0.9
 .fhead { position: sticky; left: 0; box-sizing: border-box; width: var(--fw, 100%); padding: 9px 14px 0; font-size: 0.9rem; line-height: 1.5; overflow-wrap: anywhere; }
 .fdate { font: 600 0.9rem var(--font-mono); padding: 1px 8px; border-radius: 4px; }
 html[lang="te"] .fdate { font-family: var(--font-te), var(--font-mono); }
+.frules { margin: 0; padding: 0 18px 10px; font-size: 0.92rem; }
+.linkbtn { background: none; border: 0; padding: 0; min-height: 0; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; text-align: start; }
+.guide-hit { animation: guidehit 2.4s ease-out; }
+@keyframes guidehit { from { background: var(--accent-soft); } to { background: transparent; } }
 .fmore { padding: 10px 14px; border-top: 1px solid var(--line); }
 .ref-foot { margin: 0; padding: 10px 18px 16px; font-size: 0.85rem; line-height: 1.6; }
-@media (max-width: 520px) { .fhead { padding-inline: 10px; } .fhead-title { padding-inline: 10px; } .ref-foot { padding-inline: 10px; } }
+@media (max-width: 520px) { .fhead { padding-inline: 10px; } .fhead-title { padding-inline: 10px; } .ref-foot { padding-inline: 10px; } .frules { padding-inline: 10px; } }
 .gtip .day { padding: 0; border: 0; background: none; gap: 4px; }
 .gtip .day-row { grid-template-columns: 6.5rem minmax(0, 1fr); }
 .gtip .chip { font-size: 0.6rem; padding: 1px 5px; vertical-align: middle; }
@@ -632,6 +636,7 @@ button.mini { padding: 3px 10px; font-size: 0.8rem; }
     </div>
     <div id="finderRes" hidden>
       <h3 class="sub-h fhead-title" id="finderHead"></h3>
+      <p class="frules"><button type="button" class="linkbtn" id="fRules"></button></p>
       <div class="days tip-host" id="finderOut"></div>
       <p class="ref-foot muted" data-i18n="fDisc"></p>
     </div>
@@ -1002,6 +1007,7 @@ const I18N = {
     fHint: "తారాబలం కూడా చూడాలంటే తారాబలం విభాగంలో జన్మ నక్షత్రం ఎంచుకోండి; లేకపోతే తార చూడకుండా వెతుకుతుంది.",
     fHead: (d, n) => `${pad(d.D)}/${pad(d.M)} నుండి ${n} రోజుల్లో శుభ దినాలు`,
     fMore: (n) => `+${n} మరిన్ని రోజులు`,
+    fRules: (n) => `“${n}” కు వాడిన నియమాలు: సూచనలలో చూడండి`,
     fNone: (n) => `ఈ ${n} రోజులలో ఈ అవసరానికి శుభ సమయం దొరకలేదు. ఎక్కువ రోజుల వ్యవధి ఎంచుకుని చూడండి.`,
     fAbh: "అభిజిత్ ముహూర్తం", fGuruPushya: "గురుపుష్య యోగం",
     fDisc: "ఇవి సాధారణ సూచనలు మాత్రమే; ముఖ్యమైన కార్యాలకు సిద్ధాంతి / పండితుని సంప్రదించండి.",
@@ -1079,6 +1085,7 @@ const I18N = {
     fHint: "To use tara as well, choose your birth nakshatra in the Tarabalam section; otherwise the search ignores tara.",
     fHead: (d, n) => `Good days in ${n} days from ${pad(d.D)}/${pad(d.M)}`,
     fMore: (n) => `+${n} more days`,
+    fRules: (n) => `Rules used for “${n}”: see Guidance`,
     fNone: (n) => `No good time found for this need in these ${n} days. Try a longer range.`,
     fAbh: "Abhijit muhurtham", fGuruPushya: "Guru Pushya yoga",
     fDisc: "These are general suggestions only; consult a siddhanti / pandit for important events.",
@@ -1497,9 +1504,10 @@ const GUIDE = {
 function guideHTML(k) {
   const tbl = (t) => `<p class="sub-h">${t.cap}</p><div class="tbl-wrap"><table class="btbl"><thead><tr>${t.head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead>` +
     `<tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  return GUIDE[k].map((g) => `<h3>${g.title}</h3>` +
+  const LI_IDS = { 1: ["vehicle", "land", "gold", "study", "job"] };   // household list items, in NEEDS order
+  return GUIDE[k].map((g, gi) => `<h3${gi === 0 ? ' id="g-travel"' : ""}>${g.title}</h3>` +
     (g.paras || []).map(([h, t]) => `<p><b>${h}</b> ${t}</p>`).join("") +
-    (g.list ? `<ol>${g.list.map(([h, t]) => `<li><b>${h}</b> ${t}</li>`).join("")}</ol>` : "") +
+    (g.list ? `<ol>${g.list.map(([h, t], li) => `<li${LI_IDS[gi] ? ` id="g-${LI_IDS[gi][li]}"` : ""}><b>${h}</b> ${t}</li>`).join("")}</ol>` : "") +
     (g.table ? tbl(g.table) : "") + (g.after ? `<p>${g.after}</p>` : "")).join("");
 }
 let janma = -1;
@@ -2861,6 +2869,7 @@ function renderFinder() {
   TE_SUNRISE = keepSunrise; todayTaraEdges = keepEdges;
   finderKey = key;
   $("finderHead").textContent = L().fHead(st.start, st.len);
+  $("fRules").textContent = L().fRules(L().fNeeds[st.need]);
   if (!days.length) {
     out.innerHTML = `<p class="hint">${L().fNone(st.len)}</p>`;
     finderToday = null;
@@ -2886,6 +2895,13 @@ function runFinder() {
 }
 let fDateTouched = false;
 function initFinder() {
+  $("fRules").addEventListener("click", () => {
+    const g = $("guideRef"), t = document.getElementById("g-" + finderState.need);
+    g.open = true;
+    if (!t) return;
+    t.classList.remove("guide-hit"); void t.offsetWidth; t.classList.add("guide-hit");
+    t.scrollIntoView({ block: "center", behavior: "smooth" });
+  });
   $("fFind").addEventListener("click", runFinder);
   $("fDate").value = isoDate(currentDay());
   $("fDate").addEventListener("input", () => { fDateTouched = true; });
